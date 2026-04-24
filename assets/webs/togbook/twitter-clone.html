@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Xwitter</title>
+<link href="https://fonts.googleapis.com/css2?family=Chirp:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#000;
+  --surface:#0a0a0a;
+  --surface2:#111;
+  --surface3:#1a1a1a;
+  --border:#2f3336;
+  --text:#e7e9ea;
+  --muted:#71767b;
+  --blue:#1d9bf0;
+  --blue-hover:#1a8cd8;
+  --blue-dim:rgba(29,155,240,.12);
+  --red:#f4212e;
+  --red-dim:rgba(244,33,46,.12);
+  --green:#00ba7c;
+  --green-dim:rgba(0,186,124,.12);
+  --orange:#ff7a00;
+  --orange-dim:rgba(255,122,0,.12);
+  --sidebar-w:275px;
+  --right-w:350px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;justify-content:center}
+
+/* ── LAYOUT ── */
+.layout{display:flex;width:100%;max-width:1280px;min-height:100vh}
+
+/* ── LEFT SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar-w);flex-shrink:0;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  padding:0 12px;display:flex;flex-direction:column;
+  scrollbar-width:none;border-right:1px solid var(--border);
+}
+.sidebar::-webkit-scrollbar{display:none}
+
+.logo-btn{padding:12px;border-radius:50%;display:flex;cursor:pointer;margin:4px 0 4px 4px;transition:background .2s;width:52px;height:52px;align-items:center;justify-content:center}
+.logo-btn:hover{background:var(--surface3)}
+.logo-btn svg{width:28px;height:28px;fill:var(--text)}
+
+.nav-list{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.nav-item{
+  display:flex;align-items:center;gap:20px;
+  padding:12px 16px;border-radius:9999px;cursor:pointer;
+  font-size:20px;font-weight:500;transition:background .15s;
+  width:fit-content;
+}
+.nav-item:hover{background:var(--surface3)}
+.nav-item.active .nav-label{font-weight:800}
+.nav-icon{font-size:24px;width:28px;text-align:center}
+.nav-label{font-size:20px}
+.nav-notif{background:var(--blue);color:#fff;font-size:12px;font-weight:800;border-radius:9999px;padding:0 6px;min-width:20px;text-align:center;line-height:20px}
+
+.tweet-btn{
+  background:var(--blue);color:#fff;border:none;
+  border-radius:9999px;font-size:17px;font-weight:700;
+  padding:16px 32px;cursor:pointer;margin-top:4px;margin-left:12px;
+  width:calc(100% - 24px);transition:background .15s;
+}
+.tweet-btn:hover{background:var(--blue-hover)}
+
+.sidebar-profile{
+  margin-top:auto;margin-bottom:12px;
+  display:flex;align-items:center;gap:12px;
+  padding:12px;border-radius:9999px;cursor:pointer;transition:background .15s;
+}
+.sidebar-profile:hover{background:var(--surface3)}
+.sp-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700}
+.sp-info{flex:1;min-width:0}
+.sp-name{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-handle{font-size:15px;color:var(--muted);white-space:nowrap}
+.sp-more{color:var(--muted);font-size:18px}
+
+/* ── MAIN FEED ── */
+.main{
+  flex:1;min-width:0;
+  border-right:1px solid var(--border);
+  max-width:600px;
+}
+
+/* Feed header */
+.feed-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.feed-tabs{display:flex}
+.feed-tab{
+  flex:1;padding:16px;text-align:center;font-size:15px;font-weight:600;
+  cursor:pointer;color:var(--muted);transition:background .15s;position:relative;
+}
+.feed-tab:hover{background:rgba(255,255,255,.05)}
+.feed-tab.active{color:var(--text)}
+.feed-tab.active::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:56px;height:4px;background:var(--blue);border-radius:9999px}
+
+/* Compose box */
+.compose{
+  display:flex;gap:12px;padding:12px 16px;
+  border-bottom:1px solid var(--border);
+}
+.compose-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.compose-right{flex:1}
+.compose-input{
+  width:100%;background:none;border:none;outline:none;color:var(--text);
+  font-size:20px;font-family:inherit;resize:none;min-height:52px;
+  placeholder-color:var(--muted);
+}
+.compose-input::placeholder{color:var(--muted)}
+.compose-actions{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);margin-top:8px}
+.compose-icons{display:flex;gap:4px}
+.compose-icon{background:none;border:none;color:var(--blue);font-size:18px;padding:8px;border-radius:50%;cursor:pointer;transition:background .15s}
+.compose-icon:hover{background:var(--blue-dim)}
+.post-btn{background:var(--blue);color:#fff;border:none;border-radius:9999px;font-size:15px;font-weight:700;padding:8px 20px;cursor:pointer;transition:background .15s}
+.post-btn:hover{background:var(--blue-hover)}
+
+/* ── TWEET ── */
+.tweet{
+  display:flex;gap:12px;padding:12px 16px;
+  border-bottom:1px solid var(--border);cursor:pointer;
+  transition:background .15s;position:relative;
+}
+.tweet:hover{background:rgba(255,255,255,.03)}
+.tweet.pinned::before{content:'📌 Fijado';display:block;color:var(--muted);font-size:13px;font-weight:600;position:absolute;top:8px;left:60px}
+.tweet.pinned{padding-top:26px}
+
+.tweet-thread-line{width:2px;background:var(--border);margin:4px auto 0;flex-shrink:0;align-self:stretch}
+
+.t-left{display:flex;flex-direction:column;align-items:center;width:40px;flex-shrink:0}
+.t-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.t-right{flex:1;min-width:0}
+
+.t-header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t-name{font-size:15px;font-weight:700}
+.t-verified{color:var(--blue);font-size:16px}
+.t-handle{color:var(--muted);font-size:15px}
+.t-dot{color:var(--muted);font-size:14px}
+.t-time{color:var(--muted);font-size:15px}
+.t-more{margin-left:auto;background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 8px;border-radius:50%;transition:background .15s,color .15s}
+.t-more:hover{background:var(--blue-dim);color:var(--blue)}
+
+.t-body{font-size:15px;line-height:1.5;margin-top:4px;word-break:break-word}
+.t-body .hashtag{color:var(--blue)}
+.t-body .mention{color:var(--blue)}
+
+/* media */
+.t-media{margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.t-media img{width:100%;display:block;max-height:300px;object-fit:cover}
+.t-media-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.t-media-grid img{width:100%;height:150px;object-fit:cover;display:block}
+
+/* quote tweet */
+.t-quote{margin-top:10px;border:1px solid var(--border);border-radius:12px;padding:12px;transition:background .15s}
+.t-quote:hover{background:var(--surface3)}
+.t-quote-header{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.t-quote-avatar{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.t-quote-name{font-size:14px;font-weight:700}
+.t-quote-handle{font-size:14px;color:var(--muted)}
+.t-quote-body{font-size:14px;color:var(--text);line-height:1.4}
+
+/* poll */
+.t-poll{margin-top:12px}
+.poll-option{
+  border:1px solid var(--blue);border-radius:9999px;
+  padding:10px 16px;margin-bottom:8px;font-size:15px;font-weight:500;
+  position:relative;overflow:hidden;cursor:pointer;transition:background .15s;
+}
+.poll-option:hover{background:var(--blue-dim)}
+.poll-bar{position:absolute;left:0;top:0;bottom:0;background:var(--blue-dim);border-radius:9999px;transition:width .5s}
+.poll-label{position:relative;display:flex;justify-content:space-between}
+.poll-pct{font-weight:700;color:var(--blue)}
+.poll-meta{color:var(--muted);font-size:13px;margin-top:4px}
+
+/* actions */
+.t-actions{display:flex;justify-content:space-between;margin-top:12px;max-width:420px}
+.t-action{display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 8px;border-radius:9999px;font-size:13px;color:var(--muted);border:none;background:none;transition:color .15s,background .15s}
+.t-action:hover.reply{background:var(--blue-dim);color:var(--blue)}
+.t-action:hover.retweet{background:var(--green-dim);color:var(--green)}
+.t-action:hover.like{background:var(--red-dim);color:var(--red)}
+.t-action:hover.views{background:var(--blue-dim);color:var(--blue)}
+.t-action:hover.share{background:var(--blue-dim);color:var(--blue)}
+.t-action.liked{color:var(--red)}
+.t-action.retweeted{color:var(--green)}
+.action-icon{font-size:18px}
+.action-count{font-size:13px}
+
+/* ── RIGHT PANEL ── */
+.right-panel{
+  width:var(--right-w);flex-shrink:0;
+  padding:0 16px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  scrollbar-width:none;
+}
+.right-panel::-webkit-scrollbar{display:none}
+
+/* search */
+.search-box{
+  position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:10;
+}
+.search-inner{
+  background:var(--surface2);border-radius:9999px;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid transparent;transition:border-color .2s,background .2s;
+}
+.search-inner:focus-within{background:var(--bg);border-color:var(--blue)}
+.search-inner input{background:none;border:none;outline:none;color:var(--text);font-size:15px;flex:1}
+.search-inner input::placeholder{color:var(--muted)}
+.search-inner .s-icon{color:var(--muted);font-size:18px}
+
+/* widgets */
+.widget{background:var(--surface2);border-radius:16px;margin-bottom:16px;overflow:hidden}
+.widget-title{font-size:20px;font-weight:800;padding:16px}
+
+/* trends */
+.trend-item{padding:12px 16px;cursor:pointer;transition:background .15s}
+.trend-item:hover{background:var(--surface3)}
+.trend-cat{font-size:13px;color:var(--muted)}
+.trend-name{font-size:15px;font-weight:700;margin:2px 0}
+.trend-count{font-size:13px;color:var(--muted)}
+.trend-more{color:var(--muted);font-size:14px;float:right;margin-top:-36px}
+.show-more-btn{padding:16px;color:var(--blue);font-size:15px;cursor:pointer;display:block}
+.show-more-btn:hover{background:var(--surface3)}
+
+/* who to follow */
+.follow-item{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;transition:background .15s}
+.follow-item:hover{background:var(--surface3)}
+.fo-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700}
+.fo-info{flex:1;min-width:0}
+.fo-name{font-size:15px;font-weight:700}
+.fo-handle{font-size:15px;color:var(--muted)}
+.follow-btn{
+  background:var(--text);color:var(--bg);border:none;border-radius:9999px;
+  font-size:14px;font-weight:700;padding:7px 16px;cursor:pointer;flex-shrink:0;
+  transition:background .15s;
+}
+.follow-btn:hover{background:#ccc}
+.follow-btn.following{background:transparent;color:var(--text);border:1px solid var(--border)}
+.follow-btn.following:hover{background:var(--red-dim);color:var(--red);border-color:var(--red)}
+
+/* ── MODALS ── */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--bg);border-radius:16px;width:100%;max-width:600px;
+  max-height:90vh;overflow-y:auto;transform:scale(.95);transition:transform .2s;
+}
+.modal-bg.open .modal{transform:scale(1)}
+.modal-header{display:flex;align-items:center;gap:16px;padding:16px;border-bottom:1px solid var(--border)}
+.modal-close{background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;padding:8px;border-radius:50%;transition:background .15s}
+.modal-close:hover{background:var(--surface3)}
+.modal-title{font-size:20px;font-weight:800}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){.right-panel{display:none}}
+@media(max-width:700px){
+  .sidebar{width:72px}
+  .nav-label,.sidebar-profile .sp-info,.sidebar-profile .sp-more,.tweet-btn-text{display:none}
+  .tweet-btn{width:52px;padding:16px;border-radius:50%;font-size:22px}
+  .nav-item{padding:12px;justify-content:center}
+}
+@media(max-width:480px){
+  .sidebar{display:none}
+  .main{max-width:100%;border:none}
+}
+
+/* animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.tweet{animation:fadeIn .3s ease both}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ── LEFT SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="logo-btn">
+    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.258 5.63 5.907-5.63Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+  </div>
+  <nav class="nav-list">
+    <div class="nav-item active"><span class="nav-icon">🏠</span><span class="nav-label">Inicio</span></div>
+    <div class="nav-item"><span class="nav-icon">🔍</span><span class="nav-label">Explorar</span></div>
+    <div class="nav-item"><span class="nav-icon">🔔</span><span class="nav-label">Notificaciones</span><span class="nav-notif">9</span></div>
+    <div class="nav-item"><span class="nav-icon">✉️</span><span class="nav-label">Mensajes</span></div>
+    <div class="nav-item"><span class="nav-icon">📋</span><span class="nav-label">Listas</span></div>
+    <div class="nav-item"><span class="nav-icon">🔖</span><span class="nav-label">Guardados</span></div>
+    <div class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">Perfil</span></div>
+    <div class="nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Más opciones</span></div>
+  </nav>
+  <button class="tweet-btn" onclick="openCompose()"><span class="tweet-btn-text">Postear</span><span style="display:none" class="tweet-btn-icon">✏️</span></button>
+  <div class="sidebar-profile">
+    <div class="sp-avatar" style="background:linear-gradient(135deg,#6e40c9,#ff6a00);color:white;font-size:16px">Tú</div>
+    <div class="sp-info">
+      <div class="sp-name">Mi Cuenta</div>
+      <div class="sp-handle">@miusuario</div>
+    </div>
+    <div class="sp-more">···</div>
+  </div>
+</aside>
+
+<!-- ── MAIN FEED ── -->
+<main class="main">
+  <div class="feed-header">
+    <div class="feed-tabs">
+      <div class="feed-tab active" onclick="switchTab(this)">Para ti</div>
+      <div class="feed-tab" onclick="switchTab(this)">Siguiendo</div>
+    </div>
+  </div>
+
+  <!-- Compose -->
+  <div class="compose">
+    <div class="compose-avatar" style="background:linear-gradient(135deg,#6e40c9,#ff6a00);color:white">Tú</div>
+    <div class="compose-right">
+      <textarea class="compose-input" placeholder="¿Qué está pasando?" id="composeText" rows="2"></textarea>
+      <div class="compose-actions">
+        <div class="compose-icons">
+          <button class="compose-icon" title="Imagen">🖼️</button>
+          <button class="compose-icon" title="GIF">GIF</button>
+          <button class="compose-icon" title="Poll">📊</button>
+          <button class="compose-icon" title="Emoji">😊</button>
+          <button class="compose-icon" title="Schedule">📅</button>
+        </div>
+        <button class="post-btn" onclick="postTweet()">Postear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feed -->
+  <div id="feed"></div>
+</main>
+
+<!-- ── RIGHT PANEL ── -->
+<aside class="right-panel">
+  <div class="search-box">
+    <div class="search-inner">
+      <span class="s-icon">🔍</span>
+      <input type="text" placeholder="Buscar en X"/>
+    </div>
+  </div>
+
+  <div class="widget">
+    <div class="widget-title">Tendencias para ti</div>
+    <div id="trendsWidget"></div>
+    <div class="show-more-btn">Mostrar más</div>
+  </div>
+
+  <div class="widget">
+    <div class="widget-title">A quién seguir</div>
+    <div id="followWidget"></div>
+    <div class="show-more-btn">Mostrar más</div>
+  </div>
+</aside>
+</div>
+
+<!-- COMPOSE MODAL -->
+<div class="modal-bg" id="composeModal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeCompose()">✕</button>
+      <div style="flex:1"></div>
+      <button class="post-btn" onclick="postTweet();closeCompose()">Postear</button>
+    </div>
+    <div class="compose" style="border:none;padding:16px">
+      <div class="compose-avatar" style="background:linear-gradient(135deg,#6e40c9,#ff6a00);color:white">Tú</div>
+      <div class="compose-right">
+        <textarea class="compose-input" placeholder="¿Qué está pasando?" id="composeModal2" rows="5" style="font-size:18px"></textarea>
+        <div class="compose-actions">
+          <div class="compose-icons">
+            <button class="compose-icon">🖼️</button>
+            <button class="compose-icon">GIF</button>
+            <button class="compose-icon">📊</button>
+            <button class="compose-icon">😊</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──
+const USERS = [
+  {name:"Elon Musk",handle:"elonmusk",color:"#1d9bf0",verified:true,avatar:"EM"},
+  {name:"OpenAI",handle:"OpenAI",color:"#10a37f",verified:true,avatar:"OA"},
+  {name:"NASA",handle:"NASA",color:"#0b3d91",verified:true,avatar:"NA"},
+  {name:"The Verge",handle:"verge",color:"#e5193a",verified:true,avatar:"TV"},
+  {name:"Sam Altman",handle:"sama",color:"#6366f1",verified:true,avatar:"SA"},
+  {name:"Satya Nadella",handle:"satyanadella",color:"#00a4ef",verified:true,avatar:"SN"},
+  {name:"Tim Cook",handle:"tim_cook",color:"#555",verified:true,avatar:"TC"},
+  {name:"Paul Graham",handle:"paulg",color:"#ff6600",verified:false,avatar:"PG"},
+  {name:"Lex Fridman",handle:"lexfridman",color:"#222",verified:true,avatar:"LF"},
+  {name:"MKBHD",handle:"MKBHD",color:"#1d9bf0",verified:true,avatar:"MK"},
+];
+
+const TWEETS_RAW = [
+  {user:0,text:"La IA va a transformar cada industria en los próximos 5 años. La pregunta no es si va a pasar, sino qué tan rápido.",time:"2h",likes:48200,retweets:8100,replies:2340,views:"12.4M",liked:false,retweeted:false,pinned:true},
+  {user:1,text:"Presentamos GPT-5 🚀\n\nMás inteligente, más rápido, más seguro.\n\nPruébalo ahora en chat.openai.com",time:"4h",likes:124000,retweets:31000,replies:8900,views:"42.1M",liked:false,retweeted:false,media:"https://picsum.photos/seed/gpt5/600/300"},
+  {user:2,text:"¡Histórico! El telescopio James Webb captura la imagen más lejana jamás tomada del universo 🔭✨\n\n#JWST #Espacio #Astronomía",time:"6h",likes:89300,retweets:27400,replies:4120,views:"28.9M",liked:false,retweeted:false,media:"https://picsum.photos/seed/jwst_space/600/300"},
+  {user:3,text:"Apple acaba de anunciar el iPhone 17 con chip M4, batería que dura 3 días, y cámara de 200MP.\n\nEl futuro llegó.",time:"8h",likes:32100,retweets:9800,replies:5600,views:"8.7M",liked:false,retweeted:false,
+    quote:{user:6,text:"Llevamos un año trabajando en esto. No podemos esperar a mostrárselos. Mañana. #AppleEvent",time:"1d"}},
+  {user:4,text:"¿Cuál es el mayor obstáculo para la AGI?\n\n🗳️ Vota:",time:"10h",likes:18400,retweets:4200,replies:7800,views:"5.1M",liked:false,retweeted:false,
+    poll:[{label:"Datos de entrenamiento",pct:38},{label:"Potencia de cómputo",pct:21},{label:"Alineación / Seguridad",pct:31},{label:"Regulación / Política",pct:10}]},
+  {user:5,text:"La computación en la nube ya no es el futuro — es la infraestructura de hoy.\n\nAzure tiene ahora más de 1 millón de empresas. Gracias a todos nuestros clientes y socios 🙏",time:"12h",likes:14700,retweets:3100,replies:890,views:"3.4M",liked:false,retweeted:false},
+  {user:7,text:"El mejor consejo que le doy a los fundadores:\n\n1. Haz algo que la gente quiera\n2. Habla con tus usuarios\n3. Crece\n4. Repite\n\nSimple. No fácil.",time:"14h",likes:67800,retweets:18200,replies:3400,views:"15.6M",liked:false,retweeted:false},
+  {user:8,text:"Ilya Sutskever me dijo algo que nunca olvidaré: 'La consciencia no es un misterio — es el problema más profundo de la física.'\n\nEpisodio completo disponible ahora 🎙️",time:"1d",likes:42100,retweets:7600,replies:2900,views:"9.2M",liked:false,retweeted:false,media:"https://picsum.photos/seed/podcast_lex/600/300"},
+  {user:9,text:"Review: Samsung Galaxy S25 Ultra\n\n📱 Pantalla: 10/10\n⚡ Rendimiento: 9.5/10\n📷 Cámara: 9/10\n🔋 Batería: 8.5/10\n💰 Precio: 7/10\n\n¿Vale la pena? Hilo 🧵👇",time:"1d",likes:28900,retweets:5400,replies:1800,views:"6.1M",liked:false,retweeted:false,
+    medias:["https://picsum.photos/seed/s25ultra1/300/300","https://picsum.photos/seed/s25ultra2/300/300","https://picsum.photos/seed/s25ultra3/300/300","https://picsum.photos/seed/s25ultra4/300/300"]},
+  {user:0,text:"Starship completó su 10° vuelo orbital con éxito. La humanidad se convierte en multiplanetaria.\n\n¡Marte nos espera! 🚀🔴",time:"2d",likes:210000,retweets:47000,replies:18400,views:"89.3M",liked:false,retweeted:false,media:"https://picsum.photos/seed/starship_mars/600/280"},
+  {user:1,text:"Hoy lanzamos la API de GPT-5 para desarrolladores. Límite gratuito: 1M tokens/mes.\n\nBuilt different. 🛠️\n\n#OpenAI #GPT5 #Developers",time:"2d",likes:55400,retweets:14200,replies:6700,views:"18.9M",liked:false,retweeted:false},
+  {user:2,text:"Marte tiene agua líquida bajo su superficie polar sur, confirman nuevas mediciones del radar MARSIS 💧🔴\n\n¿Estamos más cerca de encontrar vida extraterrestre?\n\n#Marte #NASA #Ciencia",time:"2d",likes:98200,retweets:31500,replies:9800,views:"35.7M",liked:false,retweeted:false},
+  {user:3,text:"Hilo: Las 7 tendencias tecnológicas que van a dominar 2025 🧵\n\n1/ La IA generativa se integra en TODOS los flujos de trabajo",time:"3d",likes:44100,retweets:12300,replies:2100,views:"11.4M",liked:false,retweeted:false},
+  {user:7,text:"YC W25: Las 50 startups más prometedoras de la hornada.\n\nDe ellas, 31 están usando IA generativa en su core product. El ecosistema cambió para siempre.",time:"3d",likes:31700,retweets:8900,replies:1540,views:"7.8M",liked:false,retweeted:false},
+  {user:4,text:"Riesgo existencial por IA en los próximos 20 años: más alto de lo que la gente cree. No porque la IA 'se vuelva malvada', sino porque los incentivos humanos son los problemas reales.",time:"3d",likes:76300,retweets:19700,replies:14200,views:"22.1M",liked:false,retweeted:false},
+  {user:8,text:"Pasé 4 horas con Claude 3.7. Conclusión: Es el sistema de IA más inteligente con el que he hablado. No es un modelo de lenguaje — es algo diferente.",time:"4d",likes:53800,retweets:16400,replies:8300,views:"14.9M",liked:false,retweeted:false},
+  {user:9,text:"El mejor setup para productividad en 2025:\n\n🖥️ Monitor ultrawide 49\"\n⌨️ Teclado mecánico\n🖱️ Trackball vertical\n💡 Iluminación bias\n📦 Dock Thunderbolt\n\n¿Cuál es el tuyo?",time:"4d",likes:22400,retweets:4800,replies:3600,views:"5.2M",liked:false,retweeted:false},
+  {user:5,text:"Microsoft Copilot ahora integrado en Windows 12.\n\nCada app, cada archivo, cada acción — con IA nativa.\n\nEl sistema operativo del futuro está aquí 💙",time:"5d",likes:39700,retweets:9200,replies:4100,views:"10.3M",liked:false,retweeted:false},
+  {user:6,text:"Una cosa que aprendí en Apple: La mejor feature es la que no notas. La magia está en que todo simplemente funciona.",time:"5d",likes:85600,retweets:21300,replies:6700,views:"24.8M",liked:false,retweeted:false},
+  {user:0,text:"La competencia en IA es la mejor noticia para la humanidad. Más equipos trabajando en el problema = solución más rápida = todos ganan.",time:"6d",likes:34100,retweets:7800,replies:9200,views:"9.7M",liked:false,retweeted:false},
+];
+
+let tweets = TWEETS_RAW.map((t,i)=>({...t,id:i}));
+
+const TRENDS = [
+  {cat:"Tendencia en Tecnología",name:"#GPT5",count:"284K publicaciones"},
+  {cat:"Tendencia en México",name:"#JWST",count:"127K publicaciones"},
+  {cat:"Tendencia en Ciencia",name:"Marte",count:"98.4K publicaciones"},
+  {cat:"Tendencia en Tech",name:"#iPhone17",count:"312K publicaciones"},
+  {cat:"Tendencia en IA",name:"Claude 3.7",count:"74.2K publicaciones"},
+];
+
+const FOLLOW = [
+  {name:"Andrej Karpathy",handle:"karpathy",color:"#10b981",avatar:"AK"},
+  {name:"Sundar Pichai",handle:"sundarpichai",color:"#4285f4",avatar:"SP"},
+  {name:"Demis Hassabis",handle:"demishassabis",color:"#7c3aed",avatar:"DH"},
+];
+
+// ── RENDER ──
+function fmt(n){if(n>=1000000)return(n/1000000).toFixed(1)+'M';if(n>=1000)return(n/1000).toFixed(1)+'K';return n}
+
+function renderTweet(t, idx){
+  const u = USERS[t.user];
+  let mediaHtml = '';
+  if(t.medias){
+    mediaHtml = `<div class="t-media-grid">${t.medias.map(s=>`<img src="${s}" loading="lazy" alt=""/>`).join('')}</div>`;
+  } else if(t.media){
+    mediaHtml = `<div class="t-media"><img src="${t.media}" loading="lazy" alt=""/></div>`;
+  }
+
+  let quoteHtml = '';
+  if(t.quote){
+    const qu = USERS[t.quote.user];
+    quoteHtml = `<div class="t-quote">
+      <div class="t-quote-header">
+        <div class="t-quote-avatar" style="background:${qu.color};color:white">${qu.avatar}</div>
+        <span class="t-quote-name">${qu.name}</span>
+        ${qu.verified?'<span style="color:var(--blue);font-size:14px">✓</span>':''}
+        <span class="t-quote-handle">@${qu.handle}</span>
+        <span style="color:var(--muted);font-size:13px">· ${t.quote.time}</span>
+      </div>
+      <div class="t-quote-body">${t.quote.text}</div>
+    </div>`;
+  }
+
+  let pollHtml = '';
+  if(t.poll){
+    const total = t.poll.reduce((a,b)=>a+b.pct,0);
+    pollHtml = `<div class="t-poll">
+      ${t.poll.map(p=>`
+        <div class="poll-option" onclick="votePoll(${idx},this)">
+          <div class="poll-bar" style="width:${p.pct}%"></div>
+          <div class="poll-label"><span>${p.label}</span><span class="poll-pct">${p.pct}%</span></div>
+        </div>
+      `).join('')}
+      <div class="poll-meta">4,821 votos · 14h restantes</div>
+    </div>`;
+  }
+
+  const bodyText = t.text
+    .replace(/#(\w+)/g,'<span class="hashtag">#$1</span>')
+    .replace(/@(\w+)/g,'<span class="mention">@$1</span>')
+    .replace(/\n/g,'<br/>');
+
+  return `
+    <div class="tweet${t.pinned?' pinned':''}" data-id="${t.id}" style="animation-delay:${idx*0.04}s">
+      <div class="t-left">
+        <div class="t-avatar" style="background:${u.color};color:white">${u.avatar}</div>
+      </div>
+      <div class="t-right">
+        <div class="t-header">
+          <span class="t-name">${u.name}</span>
+          ${u.verified?`<span class="t-verified">✓</span>`:''}
+          <span class="t-handle">@${u.handle}</span>
+          <span class="t-dot">·</span>
+          <span class="t-time">${t.time}</span>
+          <button class="t-more">···</button>
+        </div>
+        <div class="t-body">${bodyText}</div>
+        ${mediaHtml}
+        ${quoteHtml}
+        ${pollHtml}
+        <div class="t-actions">
+          <button class="t-action reply" onclick="replyTweet(${t.id},event)">
+            <span class="action-icon">💬</span>
+            <span class="action-count">${fmt(t.replies)}</span>
+          </button>
+          <button class="t-action retweet${t.retweeted?' retweeted':''}" onclick="toggleRetweet(${t.id},event)">
+            <span class="action-icon">🔁</span>
+            <span class="action-count">${fmt(t.retweets)}</span>
+          </button>
+          <button class="t-action like${t.liked?' liked':''}" onclick="toggleLike(${t.id},event)">
+            <span class="action-icon">${t.liked?'❤️':'🤍'}</span>
+            <span class="action-count">${fmt(t.likes)}</span>
+          </button>
+          <button class="t-action views">
+            <span class="action-icon">📊</span>
+            <span class="action-count">${t.views}</span>
+          </button>
+          <button class="t-action share">
+            <span class="action-icon">↗️</span>
+          </button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderFeed(){
+  document.getElementById('feed').innerHTML = tweets.map((t,i)=>renderTweet(t,i)).join('');
+}
+
+function renderTrends(){
+  document.getElementById('trendsWidget').innerHTML = TRENDS.map(t=>`
+    <div class="trend-item">
+      <div class="trend-cat">${t.cat}</div>
+      <div class="trend-name">${t.name}</div>
+      <div class="trend-count">${t.count}</div>
+    </div>
+  `).join('');
+}
+
+function renderFollow(){
+  document.getElementById('followWidget').innerHTML = FOLLOW.map((f,i)=>`
+    <div class="follow-item">
+      <div class="fo-avatar" style="background:${f.color};color:white">${f.avatar}</div>
+      <div class="fo-info">
+        <div class="fo-name">${f.name}</div>
+        <div class="fo-handle">@${f.handle}</div>
+      </div>
+      <button class="follow-btn" id="fol${i}" onclick="toggleFollow(${i},event)">Seguir</button>
+    </div>
+  `).join('');
+}
+
+// ── ACTIONS ──
+function toggleLike(id, e){
+  e.stopPropagation();
+  const t = tweets.find(t=>t.id===id);
+  t.liked = !t.liked;
+  t.likes += t.liked ? 1 : -1;
+  renderFeed();
+}
+
+function toggleRetweet(id, e){
+  e.stopPropagation();
+  const t = tweets.find(t=>t.id===id);
+  t.retweeted = !t.retweeted;
+  t.retweets += t.retweeted ? 1 : -1;
+  renderFeed();
+}
+
+function replyTweet(id, e){
+  e.stopPropagation();
+  const t = tweets.find(t=>t.id===id);
+  const u = USERS[t.user];
+  document.getElementById('composeText').value = `@${u.handle} `;
+  document.getElementById('composeText').focus();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleFollow(i, e){
+  e.stopPropagation();
+  const btn = document.getElementById('fol'+i);
+  const isFollowing = btn.textContent === 'Siguiendo';
+  btn.textContent = isFollowing ? 'Seguir' : 'Siguiendo';
+  btn.className = 'follow-btn' + (isFollowing ? '' : ' following');
+}
+
+function switchTab(el){
+  document.querySelectorAll('.feed-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function postTweet(){
+  const txt = document.getElementById('composeText').value.trim() ||
+              document.getElementById('composeModal2').value.trim();
+  if(!txt) return;
+  const newTweet = {
+    id: tweets.length,
+    user: -1, // own user
+    text: txt,
+    time: 'ahora',
+    likes:0,retweets:0,replies:0,views:'1',
+    liked:false,retweeted:false,
+  };
+  // Render manually for own user
+  const feed = document.getElementById('feed');
+  const div = document.createElement('div');
+  div.innerHTML = `
+    <div class="tweet" style="animation-delay:0s">
+      <div class="t-left">
+        <div class="t-avatar" style="background:linear-gradient(135deg,#6e40c9,#ff6a00);color:white">Tú</div>
+      </div>
+      <div class="t-right">
+        <div class="t-header">
+          <span class="t-name">Mi Cuenta</span>
+          <span class="t-handle">@miusuario</span>
+          <span class="t-dot">·</span>
+          <span class="t-time">ahora</span>
+          <button class="t-more">···</button>
+        </div>
+        <div class="t-body">${txt.replace(/#(\w+)/g,'<span class="hashtag">#$1</span>').replace(/@(\w+)/g,'<span class="mention">@$1</span>').replace(/\n/g,'<br/>')}</div>
+        <div class="t-actions">
+          <button class="t-action reply"><span class="action-icon">💬</span><span class="action-count">0</span></button>
+          <button class="t-action retweet"><span class="action-icon">🔁</span><span class="action-count">0</span></button>
+          <button class="t-action like"><span class="action-icon">🤍</span><span class="action-count">0</span></button>
+          <button class="t-action views"><span class="action-icon">📊</span><span class="action-count">1</span></button>
+          <button class="t-action share"><span class="action-icon">↗️</span></button>
+        </div>
+      </div>
+    </div>`;
+  feed.insertBefore(div.firstElementChild, feed.firstChild);
+  document.getElementById('composeText').value = '';
+  document.getElementById('composeModal2').value = '';
+}
+
+function openCompose(){document.getElementById('composeModal').classList.add('open')}
+function closeCompose(){document.getElementById('composeModal').classList.remove('open')}
+function closeModal(e){if(e.target===document.getElementById('composeModal'))closeCompose()}
+
+// ── INIT ──
+renderFeed();
+renderTrends();
+renderFollow();
+</script>
+</body>
+</html>

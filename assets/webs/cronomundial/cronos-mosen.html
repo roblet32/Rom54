@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRONOS MUNDIAL — Política · Ilara Mosen, la presidenta en el ojo del huracán</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;0,8..60,700;0,8..60,900;1,8..60,300;1,8..60,600;1,8..60,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --white: #ffffff;
+      --off-white: #f8f7f4;
+      --paper: #f2f0eb;
+      --light-gray: #e8e5de;
+      --mid-gray: #9e9b94;
+      --dark-gray: #3a3830;
+      --ink: #1a1915;
+      --red-alert: #cc2200;
+      --blue-nav: #0c2340;
+      /* Politics — deep navy/slate with gold accent */
+      --pol: #1a3a6a;
+      --pol-light: #eaeff8;
+      --pol-mid: #2a5aaa;
+      --pol-dark: #0d1f3a;
+      --pol-gold: #c8a030;
+      --pol-gold-light: #fdf6e3;
+      --kethara: #8a5a3a;
+      --kethara-light: #f5ede4;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--off-white); color: var(--ink); font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 1.6; }
+    a { color: var(--pol-mid); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* PROGRESS */
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--pol-gold); z-index: 9999; width: 0%; transition: width .1s; }
+
+    /* UTIL */
+    .util-bar { background: var(--ink); color: rgba(255,255,255,.5); font-size: 11px; letter-spacing: .5px; padding: 6px 40px; display: flex; justify-content: space-between; }
+    .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #f04040; margin-right: 6px; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    /* MASTHEAD */
+    .masthead { background: var(--white); border-bottom: 3px solid var(--ink); padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-family: 'Source Serif 4', serif; font-size: 38px; font-weight: 900; color: var(--ink); letter-spacing: -1.5px; line-height: 1; text-transform: uppercase; }
+    .logo span { color: var(--red-alert); }
+    .logo-tagline { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--mid-gray); margin-top: 4px; }
+    .masthead-meta { text-align: right; font-size: 11.5px; color: var(--mid-gray); line-height: 1.7; }
+    .masthead-meta strong { color: var(--dark-gray); }
+
+    /* NAV */
+    nav { background: var(--blue-nav); padding: 0 40px; display: flex; overflow-x: auto; }
+    nav a { color: rgba(255,255,255,.7); font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 13px 18px; display: block; white-space: nowrap; transition: background .2s,color .2s; text-decoration: none; }
+    nav a:hover { background: rgba(255,255,255,.1); color: white; }
+    nav a.active { background: rgba(255,255,255,.12); color: white; border-bottom: 3px solid var(--pol-gold); }
+
+    /* POLITICS STRIP */
+    .pol-strip { background: var(--pol-dark); padding: 0 40px; display: flex; align-items: stretch; overflow: hidden; }
+    .pol-badge { background: var(--pol-gold); color: var(--pol-dark); font-weight: 700; font-size: 10px; letter-spacing: 2px; padding: 11px 16px; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; flex-shrink: 0; display: flex; align-items: center; }
+    .pol-links { display: flex; gap: 0; overflow-x: auto; }
+    .pol-links a { color: rgba(255,255,255,.5); font-size: 11.5px; padding: 12px 16px; border-right: 1px solid rgba(255,255,255,.08); white-space: nowrap; transition: color .2s; text-decoration: none; display: flex; align-items: center; }
+    .pol-links a:hover, .pol-links a.cur { color: var(--pol-gold); }
+
+    /* BREAKING */
+    .breaking { background: var(--red-alert); color: white; padding: 10px 40px; display: flex; align-items: center; gap: 16px; font-size: 13px; overflow: hidden; }
+    .breaking-label { background: white; color: var(--red-alert); font-weight: 700; font-size: 10px; letter-spacing: 2px; padding: 3px 8px; text-transform: uppercase; flex-shrink: 0; }
+    .ticker-wrap { overflow: hidden; flex: 1; }
+    .ticker { display: flex; animation: ticker 34s linear infinite; white-space: nowrap; }
+    .ticker span { margin-right: 80px; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* PAGE */
+    .page { max-width: 1240px; margin: 0 auto; padding: 40px 40px 60px; }
+    .layout { display: grid; grid-template-columns: 1fr 310px; gap: 50px; align-items: start; }
+
+    /* ARTICLE HEADER */
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .badge { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 5px 12px; font-family: 'IBM Plex Mono', monospace; }
+    .badge-pol { background: var(--pol-light); color: var(--pol); }
+    .badge-war { background: #fff0ee; color: var(--red-alert); }
+    .badge-war .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red-alert); animation: pulse 1.5s infinite; }
+    .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 12px; }
+
+    h1.title { font-family: 'Source Serif 4', serif; font-size: clamp(30px,4.5vw,56px); font-weight: 900; line-height: 1.06; color: var(--ink); letter-spacing: -.5px; margin-bottom: 20px; }
+    h1.title em { font-style: italic; color: var(--pol-mid); }
+
+    .deck { font-family: 'Source Serif 4', serif; font-size: 19px; font-weight: 300; line-height: 1.55; color: var(--dark-gray); margin-bottom: 24px; border-left: 4px solid var(--pol-gold); padding-left: 18px; }
+
+    .byline { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--light-gray); border-bottom: 1px solid var(--light-gray); margin-bottom: 28px; font-size: 12.5px; color: var(--dark-gray); flex-wrap: wrap; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 700; flex-shrink: 0; background: linear-gradient(135deg, var(--pol-dark), var(--pol)); }
+    .byline-name { font-weight: 600; color: var(--ink); }
+    .byline-loc { display: flex; align-items: center; gap: 5px; background: var(--pol-light); padding: 4px 10px; font-size: 11px; font-weight: 500; color: var(--pol); margin-left: auto; }
+
+    /* SHARE */
+    .share { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--light-gray); margin-bottom: 28px; flex-wrap: wrap; }
+    .share-lbl { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); font-family: 'IBM Plex Mono', monospace; }
+    .sbtn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; font-size: 11.5px; font-weight: 600; border: 1.5px solid var(--light-gray); color: var(--dark-gray); cursor: pointer; transition: all .2s; text-decoration: none; }
+    .sbtn:hover { border-color: var(--pol); background: var(--pol); color: white; }
+
+    /* ── HERO — presidential portrait ── */
+    .hero { display: grid; grid-template-columns: 1.1fr 1fr; min-height: 460px; margin-bottom: 10px; overflow: hidden; }
+
+    /* Left: portrait side */
+    .hero-portrait-side {
+      position: relative; overflow: hidden;
+      background: linear-gradient(170deg, #0d1a2e 0%, #1a2a40 40%, #2a1a28 70%, #1a0e20 100%);
+    }
+    /* Subtle flag-like stripes at top */
+    .hero-flag-stripe { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #8a5a3a 0%, #8a5a3a 33%, #c8a030 33%, #c8a030 66%, #3a5a8a 66%, #3a5a8a 100%); opacity: .7; }
+    /* Background texture */
+    .hero-bg-tex { position: absolute; inset: 0; background-image: repeating-linear-gradient(135deg, transparent, transparent 30px, rgba(200,160,48,.02) 30px, rgba(200,160,48,.02) 31px); }
+    /* Glow behind figure */
+    .hero-glow-p { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(200,160,48,.12) 0%, transparent 70%); bottom: 0; left: 50%; transform: translateX(-50%); }
+    /* CSS portrait of Mosen */
+    .portrait-wrap { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 220px; display: flex; flex-direction: column; align-items: center; }
+    .p-head { width: 78px; height: 88px; background: linear-gradient(160deg, #d4a882, #b88860); border-radius: 39px 39px 32px 32px; position: relative; margin: 0 auto; }
+    /* Hair */
+    .p-head::before { content:''; position: absolute; top: -8px; left: -6px; right: -6px; height: 36px; background: #2a1a0a; border-radius: 40px 40px 20px 20px; }
+    /* hair detail */
+    .p-head::after { content:''; position: absolute; top: -2px; left: 8px; right: 8px; height: 18px; background: #3a2a1a; border-radius: 20px 20px 0 0; }
+    .p-neck { width: 24px; height: 16px; background: #c89870; margin: 0 auto; }
+    .p-body { width: 170px; height: 220px; background: linear-gradient(160deg, #1a2040, #0d1428); border-radius: 85px 85px 0 0 / 30px 30px 0 0; position: relative; margin: 0 auto; }
+    /* Collar/lapel */
+    .p-body::before { content:''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 50px; height: 50px; background: linear-gradient(160deg, #e8e0d0, #d0c8b8); clip-path: polygon(25% 0%, 75% 0%, 65% 100%, 35% 100%); }
+    /* Decorative pin */
+    .p-pin { position: absolute; top: 40px; left: 30px; width: 14px; height: 14px; border-radius: 50%; background: var(--pol-gold); box-shadow: 0 0 6px rgba(200,160,48,.6); }
+    /* Podium */
+    .p-podium { width: 120px; height: 20px; background: linear-gradient(180deg, #2a2a3a, #1a1a28); border-radius: 4px 4px 0 0; margin: 0 auto; }
+
+    /* Name overlay */
+    .hero-name-block { position: absolute; bottom: 24px; left: 24px; right: 24px; z-index: 2; }
+    .hero-country-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(0,0,0,.5); border: 1px solid rgba(200,160,48,.3); padding: 4px 10px; margin-bottom: 8px; }
+    .hero-country-badge span { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--pol-gold); }
+    .hero-name { font-family: 'Source Serif 4', serif; font-size: 28px; font-weight: 900; color: white; line-height: 1.1; }
+    .hero-name-sub { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.45); margin-top: 5px; }
+
+    /* Right: key stats dark panel */
+    .hero-data { background: var(--pol-dark); display: flex; flex-direction: column; justify-content: space-between; padding: 0; border-left: 1px solid rgba(200,160,48,.12); }
+    .hero-data-header { background: rgba(200,160,48,.08); padding: 16px 24px; border-bottom: 1px solid rgba(200,160,48,.12); }
+    .hero-data-header-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(200,160,48,.6); }
+    .hero-data-header-val { font-family: 'Source Serif 4', serif; font-size: 15px; font-weight: 700; color: white; margin-top: 3px; }
+    .stat-list { flex: 1; display: flex; flex-direction: column; }
+    .stat-row { padding: 14px 24px; border-bottom: 1px solid rgba(255,255,255,.05); display: flex; flex-direction: column; gap: 3px; }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.35); }
+    .stat-val { font-family: 'Source Serif 4', serif; font-size: 15px; color: white; font-weight: 600; }
+    .stat-val.gold { color: var(--pol-gold); }
+    .stat-val.red { color: #ff6050; }
+    .stat-val.green { color: #60cc80; }
+    /* Approval bar */
+    .approval-track { height: 5px; background: rgba(255,255,255,.08); margin-top: 6px; border-radius: 2px; overflow: hidden; }
+    .approval-fill { height: 100%; border-radius: 2px; }
+
+    figcaption { font-size: 11.5px; color: var(--mid-gray); padding: 8px 0 24px; font-style: italic; border-bottom: 1px solid var(--light-gray); margin-bottom: 32px; }
+
+    /* BODY */
+    .body p { font-family: 'Source Serif 4', serif; font-size: 18.5px; line-height: 1.88; color: #252219; margin-bottom: 28px; }
+    .body p:first-child::first-letter { font-size: 4.2em; font-weight: 900; line-height: .78; float: left; margin-right: 8px; margin-top: 6px; color: var(--pol); font-family: 'Source Serif 4', serif; }
+    .body h2 { font-family: 'Source Serif 4', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 48px 0 18px; padding-top: 28px; border-top: 2px solid var(--light-gray); }
+    .body h2 em { font-style: italic; color: var(--pol-mid); }
+
+    /* PULL QUOTE */
+    .pq { margin: 40px 0; padding: 32px 36px; background: var(--pol-dark); position: relative; overflow: hidden; }
+    .pq::after { content:'"'; font-family:'Source Serif 4',serif; font-size:200px; color:rgba(200,160,48,.06); position:absolute; bottom:-60px; right:-10px; line-height:1; pointer-events:none; }
+    .pq p { font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 600; font-style: italic; line-height: 1.45; color: white; margin: 0 0 14px; position: relative; z-index: 1; }
+    .pq p::first-letter { all: unset; }
+    .pq-source { display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; }
+    .pq-line { width: 28px; height: 2px; background: var(--pol-gold); flex-shrink: 0; }
+    .pq cite { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 1.5px; color: rgba(255,255,255,.45); font-style: normal; text-transform: uppercase; }
+
+    /* INFOBOX */
+    .infobox { background: var(--paper); border: 1px solid var(--light-gray); border-left: 4px solid var(--pol); padding: 24px 26px; margin: 36px 0; }
+    .infobox-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--pol); margin-bottom: 16px; }
+    .infobox table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .infobox tr { border-bottom: 1px solid var(--light-gray); }
+    .infobox tr:last-child { border-bottom: none; }
+    .infobox td { padding: 8px 4px; vertical-align: top; font-family: 'IBM Plex Sans', sans-serif; }
+    .infobox td:first-child { color: var(--mid-gray); font-size: 11px; width: 38%; padding-right: 12px; padding-top: 10px; }
+    .infobox td:last-child { font-weight: 500; color: var(--dark-gray); }
+
+    /* TIMELINE */
+    .timeline { margin: 36px 0; }
+    .tl-item { display: grid; grid-template-columns: 80px 1fr; gap: 0; margin-bottom: 0; }
+    .tl-year { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 500; color: var(--pol-gold); text-align: right; padding: 16px 20px 16px 0; border-right: 1px solid var(--light-gray); flex-shrink: 0; }
+    .tl-content { padding: 14px 0 14px 22px; border-bottom: 1px solid var(--light-gray); position: relative; }
+    .tl-content::before { content:''; position: absolute; left: -5px; top: 20px; width: 9px; height: 9px; border-radius: 50%; background: var(--pol-gold); border: 2px solid var(--off-white); }
+    .tl-item:last-child .tl-content { border-bottom: none; }
+    .tl-strong { display: block; font-size: 14.5px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+    .tl-desc { font-family: 'IBM Plex Sans', sans-serif; font-size: 13.5px; line-height: 1.6; color: var(--dark-gray); }
+
+    /* SPEECH EXCERPT */
+    .speech-box { background: var(--pol-gold-light); border: 1px solid rgba(200,160,48,.3); border-top: 3px solid var(--pol-gold); padding: 28px 32px; margin: 36px 0; }
+    .speech-label { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--pol-gold); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .speech-label::before { content:''; display: block; width: 20px; height: 1px; background: var(--pol-gold); }
+    .speech-text { font-family: 'Source Serif 4', serif; font-size: 17px; font-style: italic; line-height: 1.75; color: var(--pol-dark); }
+    .speech-footer { margin-top: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--mid-gray); letter-spacing: 1px; }
+
+    /* APPROVAL METER FULL */
+    .approval-section { background: var(--ink); padding: 32px; margin: 36px 0; }
+    .approval-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--pol-gold); margin-bottom: 24px; }
+    .approval-main { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; margin-bottom: 24px; }
+    .approval-big { font-family: 'Source Serif 4', serif; font-size: 72px; font-weight: 900; color: var(--pol-gold); line-height: 1; }
+    .approval-big span { font-size: 36px; opacity: .7; }
+    .approval-meta { }
+    .approval-trend { font-size: 13px; color: rgba(255,255,255,.55); margin-top: 6px; }
+    .approval-trend strong { color: #80ee90; }
+    .approval-bars { display: flex; flex-direction: column; gap: 10px; }
+    .ab-row { display: grid; grid-template-columns: 120px 1fr 36px; gap: 10px; align-items: center; }
+    .ab-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(255,255,255,.45); letter-spacing: .5px; }
+    .ab-track { height: 6px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+    .ab-fill { height: 100%; border-radius: 2px; }
+    .ab-pct { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(255,255,255,.55); text-align: right; }
+
+    /* CONGRESS TABLE */
+    .congress-box { margin: 36px 0; border: 1px solid var(--light-gray); overflow: hidden; }
+    .congress-head { background: var(--pol-dark); padding: 12px 18px; display: flex; justify-content: space-between; }
+    .congress-head span { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(200,160,48,.7); }
+    .congress-bar { display: flex; height: 32px; }
+    .cb-seg { display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; overflow: hidden; white-space: nowrap; transition: opacity .2s; cursor: default; }
+    .cb-seg:hover { opacity: .8; }
+    .congress-legend { display: flex; gap: 20px; padding: 14px 18px; flex-wrap: wrap; border-top: 1px solid var(--light-gray); }
+    .cl-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--dark-gray); }
+    .cl-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+    .cl-name { font-weight: 500; }
+    .cl-seats { color: var(--mid-gray); font-size: 11px; }
+
+    /* SIDEBAR */
+    .sidebar { display: flex; flex-direction: column; gap: 26px; }
+    .widget { background: var(--white); border: 1px solid var(--light-gray); }
+    .whead { background: var(--ink); color: white; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; padding: 10px 16px; }
+    .whead.pol-color { background: var(--pol-dark); color: var(--pol-gold); }
+
+    /* PROFILE MINI */
+    .profile-mini { padding: 20px 16px; }
+    .pm-portrait { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--pol-dark), var(--pol)); display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 14px; border: 3px solid var(--pol-gold); }
+    .pm-name { font-family: 'Source Serif 4', serif; font-size: 18px; font-weight: 700; text-align: center; color: var(--ink); }
+    .pm-title { font-size: 11.5px; color: var(--mid-gray); text-align: center; margin: 4px 0 14px; line-height: 1.4; }
+    .pm-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--light-gray); font-size: 12.5px; }
+    .pm-row:last-child { border-bottom: none; }
+    .pm-key { color: var(--mid-gray); font-size: 11px; }
+    .pm-val { font-weight: 500; color: var(--dark-gray); }
+
+    /* LIVE */
+    .upd { padding: 13px 16px; border-bottom: 1px solid var(--light-gray); display: grid; grid-template-columns: 50px 1fr; gap: 10px; }
+    .upd:last-child { border-bottom: none; }
+    .upd-time { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--red-alert); font-weight: 500; padding-top: 2px; }
+    .upd-text { font-size: 13px; line-height: 1.5; color: var(--dark-gray); }
+    .upd-text strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+    /* KEY QUOTES */
+    .qitem { padding: 14px 16px; border-bottom: 1px solid var(--light-gray); }
+    .qitem:last-child { border-bottom: none; }
+    .qtext { font-family: 'Source Serif 4', serif; font-style: italic; font-size: 13.5px; line-height: 1.55; color: var(--dark-gray); margin-bottom: 7px; }
+    .qtext::first-letter { all: unset; }
+    .qmeta { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--pol-gold); letter-spacing: 1px; text-transform: uppercase; }
+
+    /* RELATED */
+    .rel { padding: 12px 16px; border-bottom: 1px solid var(--light-gray); display: flex; gap: 12px; align-items: flex-start; cursor: pointer; transition: background .2s; }
+    .rel:last-child { border-bottom: none; }
+    .rel:hover { background: var(--paper); }
+    .rel-thumb { width: 64px; height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .rel-hl { font-family: 'Source Serif 4', serif; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+    .rel-time { font-size: 11px; color: var(--mid-gray); margin-top: 4px; }
+
+    /* FOOTER */
+    footer { background: var(--ink); color: rgba(255,255,255,.4); padding: 40px 40px 24px; margin-top: 60px; }
+    .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-logo { font-family: 'Source Serif 4', serif; font-size: 24px; font-weight: 900; color: white; letter-spacing: -1px; margin-bottom: 10px; }
+    .footer-logo span { color: var(--red-alert); }
+    .footer-about { font-size: 12px; line-height: 1.7; max-width: 280px; }
+    .fcol h4 { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 14px; }
+    .fcol a { display: block; font-size: 12.5px; color: rgba(255,255,255,.4); margin-bottom: 8px; text-decoration: none; transition: color .2s; }
+    .fcol a:hover { color: white; }
+    .footer-bottom { max-width: 1240px; margin: 20px auto 0; display: flex; justify-content: space-between; font-size: 11px; }
+
+    .article-main { animation: fadeIn .6s ease both; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    @media(max-width:900px){
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .masthead,.page { padding-left:20px;padding-right:20px; }
+      nav,.util-bar,.pol-strip,.breaking { padding-left:20px;padding-right:20px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-data { border-left: none; border-top: 1px solid rgba(200,160,48,.12); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .approval-main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<div class="util-bar">
+  <div><span class="live-dot"></span>CONFLICTO EN VIVO · Aldria — Día 47 · Bombardeo del Puerto de Neth-Aldria</div>
+  <div>Miércoles, 4 de marzo de 2026</div>
+</div>
+
+<header class="masthead">
+  <div>
+    <div class="logo">CRONOS<span>MUNDIAL</span></div>
+    <div class="logo-tagline">Periodismo de rigor · Desde 1948</div>
+  </div>
+  <div class="masthead-meta">
+    <div><strong>Sección:</strong> Política Internacional</div>
+    <div>Perfiles de poder · Cobertura especial</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#">Portada</a>
+  <a href="#">Internacional</a>
+  <a href="#" class="active">Política</a>
+  <a href="#">Economía</a>
+  <a href="#">Tecnología</a>
+  <a href="#">Ciencia</a>
+  <a href="#">Opinión</a>
+  <a href="#">Video</a>
+</nav>
+
+<div class="pol-strip">
+  <div class="pol-badge">🏛 Política</div>
+  <div class="pol-links">
+    <a href="#">Kethara</a>
+    <a href="#">Valdoria</a>
+    <a href="#" class="cur">Perfiles de poder</a>
+    <a href="#">Diplomacia</a>
+    <a href="#">Parlamentos</a>
+    <a href="#">Elecciones</a>
+    <a href="#">ONU</a>
+  </div>
+</div>
+
+<div class="breaking">
+  <div class="breaking-label">Urgente</div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>🔴 Mosen convoca sesión de emergencia del Consejo de Seguridad Nacional · Declara toque de queda en tres provincias norteñas · Congreso ketharo debate suspensión de garantías constitucionales · Popularidad de la presidenta sube 12 puntos desde el inicio del conflicto · Aliados internacionales piden moderación · Valdoria exige rendición del norte</span>
+      <span>🔴 Mosen convoca sesión de emergencia del Consejo de Seguridad Nacional · Declara toque de queda en tres provincias norteñas · Congreso ketharo debate suspensión de garantías constitucionales · Popularidad de la presidenta sube 12 puntos desde el inicio del conflicto · Aliados internacionales piden moderación · Valdoria exige rendición del norte</span>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="layout">
+    <article class="article-main">
+
+      <div class="eyebrow">
+        <div class="badge badge-pol">🏛 Perfil Político</div>
+        <div class="badge badge-war"><span class="dot"></span>Guerra en Aldria</div>
+      </div>
+      <div class="kicker">Kethara · Liderazgo en tiempos de guerra · Análisis político</div>
+
+      <h1 class="title">Ilara Mosen: la presidenta que nadie esperaba — y que ahora carga con el peso de una <em>guerra</em> que no eligió</h1>
+
+      <p class="deck">Economista de formación, legisladora por convicción y gobernante por accidente político, Ilara Mosen llegó a la presidencia de Kethara prometiendo reformas fiscales. Cuarenta y siete días después del primer disparo valdoriano, se ha convertido en el símbolo de la resistencia de un país que lucha por su supervivencia.</p>
+
+      <div class="byline">
+        <div class="avatar">OS</div>
+        <div>
+          <div class="byline-name">Orlan Sević</div>
+          <div style="font-size:11.5px;color:var(--mid-gray)">Corresponsal político · Keth-Sura · CronosMundial</div>
+        </div>
+        <span style="color:var(--light-gray)">·</span>
+        <span style="font-size:12px;color:var(--mid-gray)">Miércoles, 4 de marzo de 2026 · 10:30 GMT</span>
+        <div class="byline-loc">🏛 KETH-SURA — PALACIO PRESIDENCIAL</div>
+      </div>
+
+      <div class="share">
+        <span class="share-lbl">Compartir</span>
+        <a class="sbtn" href="#">𝕏 Twitter</a>
+        <a class="sbtn" href="#">f Facebook</a>
+        <a class="sbtn" href="#">in LinkedIn</a>
+        <a class="sbtn" href="#">🔗 Enlace</a>
+      </div>
+
+      <!-- HERO -->
+      <figure>
+        <div class="hero">
+
+          <!-- PORTRAIT SIDE -->
+          <div class="hero-portrait-side">
+            <div class="hero-flag-stripe"></div>
+            <div class="hero-bg-tex"></div>
+            <div class="hero-glow-p"></div>
+            <div class="portrait-wrap">
+              <div class="p-head"></div>
+              <div class="p-neck"></div>
+              <div class="p-body">
+                <div class="p-pin"></div>
+              </div>
+              <div class="p-podium"></div>
+            </div>
+            <div class="hero-name-block">
+              <div class="hero-country-badge">
+                <span>República de Kethara · Presidenta</span>
+              </div>
+              <div class="hero-name">Ilara Mosen</div>
+              <div class="hero-name-sub">En el cargo desde 2022 · Reelegida 2024 · 51 años</div>
+            </div>
+          </div>
+
+          <!-- DATA SIDE -->
+          <div class="hero-data">
+            <div class="hero-data-header">
+              <div class="hero-data-header-lbl">Estado político actual</div>
+              <div class="hero-data-header-val">Presidenta en tiempos de guerra · Día 47</div>
+            </div>
+            <div class="stat-list">
+              <div class="stat-row">
+                <div class="stat-lbl">Aprobación (03/03/2026)</div>
+                <div class="stat-val gold">68%</div>
+                <div class="approval-track"><div class="approval-fill" style="width:68%;background:linear-gradient(90deg,var(--pol-gold),#e8c050)"></div></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-lbl">Partido</div>
+                <div class="stat-val">Alianza Progresista Kethara (APK)</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-lbl">Escaños en Congreso</div>
+                <div class="stat-val">118 / 240 <span style="font-size:12px;color:var(--mid-gray)">(mayoría relativa)</span></div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-lbl">Estado de guerra decretado</div>
+                <div class="stat-val red">16 enero 2026</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-lbl">Aliados internacionales activos</div>
+                <div class="stat-val">7 países · apoyo diplomático</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-lbl">Bajas civiles bajo su mandato</div>
+                <div class="stat-val red">+2,100 confirmadas</div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-lbl">Próximas elecciones</div>
+                <div class="stat-val green">Octubre 2028</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Ilara Mosen durante la alocución del martes en el Palacio Presidencial de Keth-Sura, horas antes del bombardeo de Neth-Aldria. Es la segunda vez en la semana que se dirige al país en cadena nacional. — Archivo / Prensa presidencial de Kethara</figcaption>
+      </figure>
+
+      <!-- BODY -->
+      <div class="body">
+
+        <p>La mañana del 16 de enero de 2026, Ilara Mosen se encontraba en su despacho revisando los borradores de una reforma al sistema tributario ketharo cuando su jefe de gabinete irrumpió sin llamar. Las tropas valdorianas habían cruzado el Grahen en tres puntos simultáneos. La presidenta tardó exactamente cuatro minutos en convocar al Consejo de Seguridad Nacional. En ese momento, según relatan personas presentes en la reunión, dijo una frase que sus colaboradores recuerdan con precisión: "Que nadie espere que yo pida paz a cambio de rendición. No está en mi naturaleza."</p>
+
+        <p>Cuarenta y siete días después, mientras los misiles de crucero valdorianos destruían el Puerto Mayor de Neth-Aldria en las primeras horas del martes, Mosen llevaba ya tres horas despierta. Su gobierno tomó la decisión de activar el protocolo de defensa costera a la 1:12 de la madrugada, más de dos horas antes de que los primeros proyectiles impactaran. Según fuentes del Ministerio de Defensa, la inteligencia kethara había detectado el movimiento de los buques, pero no podían actuar preventivamente "sin desencadenar una escalada mayor". La decisión de esperar costó 34 vidas y dos fragatas.</p>
+
+        <div class="pq">
+          <p>"Kethara no cederá ni un kilómetro de su soberanía. Cada palmo de tierra que Valdoria pretenda tomar, lo pagará. Eso se lo garantizo al pueblo ketharo y al mundo."</p>
+          <div class="pq-source">
+            <div class="pq-line"></div>
+            <cite>Presidenta Ilara Mosen · Discurso al Congreso, 17 de enero de 2026</cite>
+          </div>
+        </div>
+
+        <div class="infobox">
+          <div class="infobox-title">Perfil · Ilara Mosen</div>
+          <table>
+            <tr><td>Nombre completo</td><td>Ilara Deva Mosen-Karić</td></tr>
+            <tr><td>Nacimiento</td><td>3 de abril de 1974 · Vell-Mora, Kethara</td></tr>
+            <tr><td>Formación</td><td>Economía, Universidad de Keth-Sura · Doctorado en Política Fiscal, Instituto Pangea</td></tr>
+            <tr><td>Carrera previa</td><td>Directora del Banco Central de Kethara (2014–2018) · Ministra de Hacienda (2018–2022)</td></tr>
+            <tr><td>Primera elección</td><td>Noviembre 2022 · 54.3% de los votos</td></tr>
+            <tr><td>Reelección</td><td>Octubre 2024 · 58.1% de los votos</td></tr>
+            <tr><td>Partido</td><td>Alianza Progresista Kethara (APK) — centroizquierda</td></tr>
+            <tr><td>Estado civil</td><td>Casada con Andrei Mosen (arquitecto) · dos hijos</td></tr>
+            <tr><td>Idiomas</td><td>Ketharo, Pangéico común, Aldrio continental, Inglés</td></tr>
+          </table>
+        </div>
+
+        <h2>De la economía a la trinchera: una carrera que nadie previó</h2>
+
+        <p>Ilara Mosen no era la candidata más obvia para liderar Kethara. Cuando el Partido Progresista la propuso como candidata presidencial en 2022, muchos analistas políticos de la región la describieron como "demasiado técnica, demasiado discreta, demasiado poco carismática para la política de masas". Era conocida por haber estabilizado el sistema bancario ketharo tras la crisis financiera de 2016 y por haber reducido el déficit fiscal en tres puntos porcentuales durante su gestión en Hacienda. No era el perfil de alguien que arrastrara multitudes.</p>
+
+        <p>Ganó de todas formas, con un discurso construido sobre una sola promesa: competencia. En un país cansado de la corrupción endémica y los escándalos de sus predecesores, la imagen de una funcionaria austera, de mirada directa y expedientes impecables, resultó ser exactamente lo que el electorado ketharo necesitaba en ese momento.</p>
+
+        <p>Nadie —ni ella misma, según ha admitido— esperaba que su segundo mandato comenzaría con una declaración de guerra.</p>
+
+        <!-- TIMELINE -->
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">1974</div>
+            <div class="tl-content"><span class="tl-strong">Nacimiento en Vell-Mora</span><span class="tl-desc">Nace en la ciudad costera del norte, hoy en zona de conflicto activo. Su padre era pescador; su madre, maestra de escuela primaria.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1996</div>
+            <div class="tl-content"><span class="tl-strong">Licenciatura en Economía</span><span class="tl-desc">Se gradúa con honores en la Universidad de Keth-Sura. Comienza carrera en el sector bancario privado.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2014</div>
+            <div class="tl-content"><span class="tl-strong">Directora del Banco Central</span><span class="tl-desc">Nombrada al frente del Banco Central de Kethara. Lidera la respuesta a la crisis financiera de 2016 sin rescates estatales. Su reputación se consolida.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2018</div>
+            <div class="tl-content"><span class="tl-strong">Ministra de Hacienda</span><span class="tl-desc">Primer cargo político. Reduce el déficit fiscal de 6.2% a 3.1% del PIB en cuatro años. Sin escándalos. Primera figura pública real en Kethara en una década.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Nov. 2022</div>
+            <div class="tl-content"><span class="tl-strong">Primera elección presidencial</span><span class="tl-desc">Derrota al candidato conservador con el 54.3% de los votos. El mandato se enfoca en reforma fiscal, salud y lucha anticorrupción.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Oct. 2024</div>
+            <div class="tl-content"><span class="tl-strong">Reelección con más del 58%</span><span class="tl-desc">Segunda victoria consecutiva. El programa de gobierno promete continuar reformas económicas. Nadie habla de guerra.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">16 Ene. 2026</div>
+            <div class="tl-content"><span class="tl-strong">Valdoria cruza el Grahen. Estado de guerra.</span><span class="tl-desc">Mosen convoca al Consejo de Seguridad en cuatro minutos. Declara estado de guerra esa misma tarde. Su gobierno no lo vio venir — o eso dice.</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Hoy</div>
+            <div class="tl-content"><span class="tl-strong">Día 47 del conflicto</span><span class="tl-desc">El norte del país está en llamas. La capital resiste. Su aprobación es del 68%. No ha dormido más de cuatro horas seguidas en semanas.</span></div>
+          </div>
+        </div>
+
+        <h2>El dilema de la <em>presidenta en guerra</em></h2>
+
+        <p>La pregunta que divide a los analistas políticos de Aldria no es si Mosen está gestionando bien la crisis — la mayoría concuerda en que sí, dentro de los márgenes de lo posible — sino si debería estar buscando una salida negociada con más urgencia. Sus aliados en la Unión Pangea han transmitido en privado que la posición de Kethara es "demasiado rígida para permitir cualquier mediación real". Mosen, a través de su canciller, ha respondido que "no se puede negociar la soberanía territorial".</p>
+
+        <p>La crítica más consistente que recibe desde dentro de su propio partido es que la presidenta está dejando que las circunstancias militares conduzcan las decisiones políticas, en lugar de al revés. "Ella sabe de economía como pocos. De guerra, como cualquiera de nosotros: nada", dijo a CronosMundial un diputado de la APK que pidió no ser identificado. "Y eso a veces se nota en sus decisiones."</p>
+
+        <!-- SPEECH BOX -->
+        <div class="speech-box">
+          <div class="speech-label">Discurso en cadena nacional · Martes 3 de marzo, 22:00 h</div>
+          <div class="speech-text">"Esta madrugada, las fuerzas armadas de Valdoria han atacado de forma cobarde y premeditada nuestras instalaciones portuarias del norte. Han matado a nuestros soldados. Han destruido infraestructura civil que tardamos décadas en construir. Sepan que cada uno de esos muertos tiene nombre, tiene familia, tiene una ciudad que lo llora. Y que este gobierno los llora con ellos — pero no se dobla ante quien los mató. Kethara resistirá. Esta presidenta resistirá. Y cuando llegue el día de rendir cuentas ante la historia, que quede claro quién atacó primero y quién defendió su tierra hasta el final."</div>
+          <div class="speech-footer">Fuente: transcripción oficial · Presidencia de la República de Kethara · 03/03/2026</div>
+        </div>
+
+        <h2>Los números del poder: aprobación y Congreso</h2>
+
+        <p>En uno de los fenómenos políticos más documentados en tiempos de guerra —el llamado efecto "rally around the flag"— la popularidad de Mosen ha subido doce puntos porcentuales desde el 16 de enero. Una presidenta que comenzó 2026 con un 56% de aprobación hoy registra el 68%, según la última encuesta del Instituto Electoral de Terrath. Es el valor más alto de su carrera política.</p>
+
+        <p>Sin embargo, quienes estudian estos ciclos advierten que los repuntes de popularidad en tiempo de guerra son tan rápidos como frágiles. Si el conflicto se prolonga, si las bajas civiles aumentan, si el sur del país comienza a sentir el coste económico de la guerra con más intensidad — la curva puede invertirse con la misma velocidad con que subió. Mosen lo sabe. Y eso, según sus colaboradores más cercanos, es lo que la mantiene en vela más que cualquier informe de inteligencia.</p>
+
+        <!-- APPROVAL SECTION -->
+        <div class="approval-section">
+          <div class="approval-title">Aprobación presidencial — Evolución 2026</div>
+          <div class="approval-main">
+            <div>
+              <div class="approval-big">68<span>%</span></div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.4);text-transform:uppercase;margin-top:6px">Marzo 2026</div>
+            </div>
+            <div class="approval-meta">
+              <div style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.6">Máximo histórico del mandato. Impulsado por el efecto de unidad nacional tras el inicio del conflicto armado.</div>
+              <div class="approval-trend">Variación desde enero: <strong>+12 puntos</strong> · Desaprobación: 22% · Sin opinión: 10%</div>
+            </div>
+          </div>
+          <div class="approval-bars">
+            <div class="ab-row">
+              <div class="ab-label">Zona Sur (costa)</div>
+              <div class="ab-track"><div class="ab-fill" style="width:76%;background:linear-gradient(90deg,#2a8a4a,#40cc70)"></div></div>
+              <div class="ab-pct">76%</div>
+            </div>
+            <div class="ab-row">
+              <div class="ab-label">Keth-Sura (capital)</div>
+              <div class="ab-track"><div class="ab-fill" style="width:70%;background:linear-gradient(90deg,#3a7a3a,#60cc60)"></div></div>
+              <div class="ab-pct">70%</div>
+            </div>
+            <div class="ab-row">
+              <div class="ab-label">Zona Central</div>
+              <div class="ab-track"><div class="ab-fill" style="width:65%;background:linear-gradient(90deg,var(--pol-gold),#e8c050)"></div></div>
+              <div class="ab-pct">65%</div>
+            </div>
+            <div class="ab-row">
+              <div class="ab-label">Zona Norte (desplazados)</div>
+              <div class="ab-track"><div class="ab-fill" style="width:58%;background:linear-gradient(90deg,#c07030,#e09040)"></div></div>
+              <div class="ab-pct">58%</div>
+            </div>
+            <div class="ab-row">
+              <div class="ab-label">Oposición conservadora</div>
+              <div class="ab-track"><div class="ab-fill" style="width:28%;background:linear-gradient(90deg,#804040,#c06060)"></div></div>
+              <div class="ab-pct">28%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONGRESS -->
+        <div class="congress-box">
+          <div class="congress-head">
+            <span>Composición del Congreso Nacional · Kethara (240 escaños)</span>
+            <span>Actualizado: nov. 2024</span>
+          </div>
+          <div class="congress-bar">
+            <div class="cb-seg" style="width:49.2%;background:linear-gradient(135deg,#2a5aaa,#1a3a7a);color:rgba(255,255,255,.9)">APK · 118</div>
+            <div class="cb-seg" style="width:22.5%;background:linear-gradient(135deg,#5a3a1a,#7a5a2a);color:rgba(255,255,255,.8)">PKN · 54</div>
+            <div class="cb-seg" style="width:14.6%;background:linear-gradient(135deg,#1a6a2a,#2a8a3a);color:rgba(255,255,255,.8)">VK · 35</div>
+            <div class="cb-seg" style="width:10%;background:linear-gradient(135deg,#6a1a4a,#8a2a6a);color:rgba(255,255,255,.7)">FD · 24</div>
+            <div class="cb-seg" style="width:3.7%;background:#3a3a3a;color:rgba(255,255,255,.5)">Ind · 9</div>
+          </div>
+          <div class="congress-legend">
+            <div class="cl-item"><div class="cl-dot" style="background:#2a5aaa"></div><span class="cl-name">APK</span> <span class="cl-seats">Alianza Progresista · 118 escaños · Oficialismo</span></div>
+            <div class="cl-item"><div class="cl-dot" style="background:#6a4a1a"></div><span class="cl-name">PKN</span> <span class="cl-seats">Partido Ketharo Nacional · 54 · Oposición principal</span></div>
+            <div class="cl-item"><div class="cl-dot" style="background:#1a6a2a"></div><span class="cl-name">VK</span> <span class="cl-seats">Verde Kethara · 35 · Aliado ocasional</span></div>
+            <div class="cl-item"><div class="cl-dot" style="background:#6a1a4a"></div><span class="cl-name">FD</span> <span class="cl-seats">Frente Democrático · 24 · Oposición moderada</span></div>
+            <div class="cl-item"><div class="cl-dot" style="background:#3a3a3a"></div><span class="cl-name">Independientes · 9</span></div>
+          </div>
+        </div>
+
+        <h2>El peso personal de gobernar una guerra</h2>
+
+        <p>Hay una imagen que los fotógrafos de prensa que cubren el Palacio Presidencial de Keth-Sura han documentado en repetidas ocasiones desde enero: Mosen, sola, frente a la ventana del despacho norte que da hacia la bahía, con una taza de café que nunca termina de beber. Dicen que lo hace entre reuniones, durante los breves paréntesis que su agenda le permite. Nadie sabe qué piensa en esos momentos. Nadie le pregunta.</p>
+
+        <p>Lo que sí se sabe, porque ella misma lo ha dicho en voz alta, es que la ciudad donde nació — Vell-Mora, en el norte — está en el corazón del frente activo. Que su prima materna fue evacuada con sus tres hijos hace tres semanas. Y que el puerto que fue bombardeado esta madrugada es el mismo donde su padre atracaba su barca de pesca cuando ella era niña.</p>
+
+        <p>Para Mosen, esta guerra no es solo política exterior. Es también la destrucción sistemática del país que conoció antes de que existiera la política en su vida. Y quizás eso — más que cualquier cálculo estratégico, más que ninguna encuesta de aprobación — es lo que explica la dureza de su posición negociadora. Hay presidentes que defienden territorios en los mapas. Mosen defiende también una memoria.</p>
+
+      </div>
+
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- PROFILE MINI -->
+      <div class="widget">
+        <div class="whead pol-color">Presidenta · Kethara</div>
+        <div class="profile-mini">
+          <div class="pm-portrait">👩‍💼</div>
+          <div class="pm-name">Ilara Mosen</div>
+          <div class="pm-title">Presidenta de la República de Kethara desde nov. 2022</div>
+          <div class="pm-row"><span class="pm-key">Edad</span><span class="pm-val">51 años</span></div>
+          <div class="pm-row"><span class="pm-key">Partido</span><span class="pm-val">APK (centroizquierda)</span></div>
+          <div class="pm-row"><span class="pm-key">Aprobación</span><span class="pm-val" style="color:var(--pol-gold);font-weight:700">68% ▲</span></div>
+          <div class="pm-row"><span class="pm-key">Días en guerra</span><span class="pm-val" style="color:var(--red-alert)">47</span></div>
+          <div class="pm-row"><span class="pm-key">Próx. elecciones</span><span class="pm-val">Octubre 2028</span></div>
+          <div class="pm-row"><span class="pm-key">Formación</span><span class="pm-val">Economista · Dr. Política Fiscal</span></div>
+        </div>
+      </div>
+
+      <!-- LIVE UPDATES -->
+      <div class="widget">
+        <div class="whead" style="display:flex;justify-content:space-between;align-items:center">
+          Últimas acciones
+          <span style="color:#f04040;font-size:10px;display:flex;align-items:center;gap:4px"><span class="live-dot" style="width:5px;height:5px"></span>VIVO</span>
+        </div>
+        <div class="upd"><div class="upd-time">09:45</div><div class="upd-text"><strong>Convoca Consejo de Seguridad</strong>Reunión de emergencia tras el bombardeo del puerto. Tercera en 24 horas.</div></div>
+        <div class="upd"><div class="upd-time">08:20</div><div class="upd-text"><strong>Rechaza mediación de Terrath</strong>Cancillería kethara descarta propuesta mientras Valdoria no retire tropas.</div></div>
+        <div class="upd"><div class="upd-time">06:30</div><div class="upd-text"><strong>Decreta toque de queda</strong>Tres provincias norteñas bajo restricción total de movilidad desde las 20:00 h.</div></div>
+        <div class="upd"><div class="upd-time">03:40</div><div class="upd-text"><strong>Discurso en cadena nacional</strong>"Kethara resistirá. Esta presidenta resistirá." Duración: 11 minutos.</div></div>
+        <div class="upd"><div class="upd-time">01:12</div><div class="upd-text"><strong>Activa protocolo de defensa costera</strong>Respuesta ante movimiento detectado de buques valdorianos. Llegó tarde.</div></div>
+      </div>
+
+      <!-- KEY QUOTES -->
+      <div class="widget">
+        <div class="whead pol-color">Sus Palabras</div>
+        <div class="qitem">
+          <div class="qtext">"La soberanía no se negocia. Se defiende o se pierde."</div>
+          <div class="qmeta">Discurso inaugural de guerra · 16 Ene. 2026</div>
+        </div>
+        <div class="qitem">
+          <div class="qtext">"Nadie en este gobierno dormirá tranquilo mientras haya un soldado ketharo sin apoyo en el frente."</div>
+          <div class="qmeta">Sesión del Congreso · 22 Ene. 2026</div>
+        </div>
+        <div class="qitem">
+          <div class="qtext">"He visto los mapas. Sé lo que puede pasar. Y también sé que ceder ahora es ceder para siempre."</div>
+          <div class="qmeta">Rueda de prensa · 10 Feb. 2026</div>
+        </div>
+        <div class="qitem">
+          <div class="qtext">"El niobio del Estrecho es de Kethara. No de Valdoria. No de Nexacore. No de nadie más."</div>
+          <div class="qmeta">Asamblea General de la ONU · 1 Mar. 2026</div>
+        </div>
+      </div>
+
+      <!-- RELATED -->
+      <div class="widget">
+        <div class="whead">En CronosMundial</div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#1a1a2a,#2a1a1a)">⚔️</div>
+          <div><div class="rel-hl">Bombardeo del Puerto Mayor: el día más oscuro del conflicto</div><div class="rel-time">Hoy · 03:17 GMT</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#1a0a1a,#2a1a2a)">🔲</div>
+          <div><div class="rel-hl">Kael Voss: vendió chips a Kethara y a Valdoria al mismo tiempo</div><div class="rel-time">Hoy · 06:00 GMT</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#0a1a0a,#1a2a1a)">⚗️</div>
+          <div><div class="rel-hl">Niobio: el mineral que desató una guerra</div><div class="rel-time">Hoy · 08:00 GMT</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#1a1a0a,#2a2a1a)">✍️</div>
+          <div><div class="rel-hl">Opinión: ¿Seguir viajando a Kethara? La respuesta incómoda</div><div class="rel-time">Hoy · 09:00 GMT</div></div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CRONOS<span>MUNDIAL</span></div>
+      <p class="footer-about">Periodismo de rigor, análisis profundo y cobertura internacional desde 1948. Sede central en Terrath · Corresponsalías en 40 países. Este artículo es una obra de ficción creada con fines de diseño.</p>
+    </div>
+    <div class="fcol">
+      <h4>Política</h4>
+      <a href="#">Kethara</a>
+      <a href="#">Valdoria</a>
+      <a href="#">Perfiles de poder</a>
+      <a href="#">Diplomacia</a>
+      <a href="#">ONU</a>
+    </div>
+    <div class="fcol">
+      <h4>Internacional</h4>
+      <a href="#">Guerra en Aldria</a>
+      <a href="#">Crisis humanitaria</a>
+      <a href="#">Geopolítica</a>
+      <a href="#">Recursos naturales</a>
+    </div>
+    <div class="fcol">
+      <h4>CronosMundial</h4>
+      <a href="#">Sobre nosotros</a>
+      <a href="#">Política editorial</a>
+      <a href="#">Contacto</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CronosMundial. Todos los derechos reservados.</span>
+    <span>Ficción · Solo fines de diseño</span>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const el = document.documentElement;
+    const pct = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  });
+</script>
+
+</body>
+</html>

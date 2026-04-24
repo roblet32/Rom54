@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQLite & Gestión de Servidores :: TutorialDB.net :: Guía Completa 2006</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Oswald:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f0b;
+      --bg2: #0f140f;
+      --bg3: #141a14;
+      --border: #1e2a1e;
+      --border2: #263326;
+      --green: #00ff41;
+      --green2: #00cc33;
+      --green3: #008822;
+      --amber: #ffcc00;
+      --cyan: #00ffff;
+      --red: #ff4444;
+      --dim: #3a5a3a;
+      --dimmer: #264026;
+      --text: #b0d0b0;
+      --code-bg: #060d06;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Share Tech Mono', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Scanlines */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg,
+          rgba(0, 0, 0, 0.09) 0px, rgba(0, 0, 0, 0.09) 1px,
+          transparent 1px, transparent 3px);
+    }
+
+    /* Matrix rain bg */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 80% at 50% 50%, rgba(0, 30, 0, 0.4) 0%, transparent 70%),
+        var(--bg);
+    }
+
+    /* ============ SCROLLBAR ============ */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #060d06;
+      border-left: 1px solid #0d1a0d;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1a3a1a;
+      border: 1px solid #0d1a0d;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2a5a2a;
+    }
+
+    /* ============ TICKER ============ */
+    .ticker {
+      background: #060d06;
+      border-bottom: 1px solid var(--green3);
+      padding: 3px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-inner {
+      display: inline-block;
+      animation: tick 40s linear infinite;
+      font-family: 'VT323', monospace;
+      font-size: 16px;
+      color: var(--green);
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+    }
+
+    @keyframes tick {
+      from {
+        transform: translateX(100vw)
+      }
+
+      to {
+        transform: translateX(-100%)
+      }
+    }
+
+    /* ============ HEADER ============ */
+    .site-header {
+      background: linear-gradient(180deg, #070d07, #0c140c, #080e08);
+      border-bottom: 2px solid var(--green3);
+      padding: 20px 20px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ASCII grid bg in header */
+    .header-grid {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.06;
+      background-image:
+        linear-gradient(var(--green) 1px, transparent 1px),
+        linear-gradient(90deg, var(--green) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .site-logo {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .logo-ascii {
+      font-family: 'VT323', monospace;
+      font-size: clamp(38px, 6vw, 68px);
+      color: var(--green);
+      text-shadow:
+        0 0 20px rgba(0, 255, 65, 0.8),
+        0 0 40px rgba(0, 255, 65, 0.4),
+        0 0 80px rgba(0, 200, 40, 0.2);
+      letter-spacing: 4px;
+      line-height: 1;
+      animation: logoGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes logoGlow {
+
+      0%,
+      100% {
+        text-shadow: 0 0 20px rgba(0, 255, 65, 0.8), 0 0 40px rgba(0, 255, 65, 0.4)
+      }
+
+      50% {
+        text-shadow: 0 0 30px rgba(0, 255, 65, 1), 0 0 60px rgba(0, 255, 65, 0.6), 0 0 100px rgba(0, 200, 40, 0.3)
+      }
+    }
+
+    .logo-aside {
+      padding-bottom: 8px;
+    }
+
+    .logo-aside .tagline {
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1.8;
+    }
+
+    .logo-aside .ver {
+      font-size: 10px;
+      color: var(--green3);
+      letter-spacing: 2px;
+      border: 1px solid var(--green3);
+      padding: 2px 8px;
+      display: inline-block;
+    }
+
+    /* header nav */
+    .header-nav {
+      border-top: 1px solid var(--border2);
+      margin-top: 14px;
+    }
+
+    .header-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .header-nav ul li a {
+      display: block;
+      padding: 8px 18px;
+      color: #4a7a4a;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-right: 1px solid #0d1a0d;
+      transition: all 0.15s;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 300;
+    }
+
+    .header-nav ul li a:hover {
+      color: var(--green);
+      background: #091209;
+      text-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+    }
+
+    .header-nav ul li a.active {
+      color: var(--green);
+      border-bottom: 2px solid var(--green);
+    }
+
+    /* ============ LAYOUT ============ */
+    .page-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 12px 40px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    /* ============ SIDEBAR (index) ============ */
+    .sidebar {
+      position: sticky;
+      top: 10px;
+    }
+
+    .idx-box {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .idx-title {
+      background: #0a120a;
+      border-bottom: 1px solid var(--border);
+      padding: 7px 12px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--green);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .idx-body {
+      padding: 10px 12px;
+    }
+
+    .idx-list {
+      list-style: none;
+    }
+
+    .idx-list li {
+      border-bottom: 1px solid #0f1a0f;
+    }
+
+    .idx-list li:last-child {
+      border-bottom: none;
+    }
+
+    .idx-list li a {
+      display: block;
+      padding: 6px 4px;
+      color: #4a7a4a;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 1px;
+      transition: all 0.1s;
+    }
+
+    .idx-list li a:hover {
+      color: var(--green);
+      padding-left: 8px;
+      text-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
+    }
+
+    .idx-list li a::before {
+      content: '> ';
+      color: var(--green3);
+    }
+
+    .idx-list .sub {
+      padding-left: 12px;
+    }
+
+    .idx-list .sub a {
+      font-size: 10px;
+      color: #3a5a3a;
+    }
+
+    .idx-list .sub a::before {
+      content: '  · ';
+    }
+
+    /* terminal widget */
+    .terminal-widget {
+      background: var(--code-bg);
+      border: 1px solid var(--green3);
+      font-family: 'VT323', monospace;
+      font-size: 15px;
+      padding: 10px 12px;
+      color: var(--green);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .terminal-widget::before {
+      content: 'SISTEMA ACTIVO';
+      display: block;
+      font-size: 10px;
+      color: var(--green3);
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--green3);
+      padding-bottom: 6px;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .t-line {
+      line-height: 1.8;
+      display: flex;
+      gap: 6px;
+    }
+
+    .t-prompt {
+      color: var(--green3);
+    }
+
+    .t-cmd {
+      color: var(--green);
+    }
+
+    .t-out {
+      color: #3a8a3a;
+      font-size: 13px;
+    }
+
+    .t-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background: var(--green);
+      animation: cur 1s step-end infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes cur {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    /* ============ CONTENT ============ */
+    .content {
+      min-width: 0;
+    }
+
+    /* Section */
+    .section {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      background: linear-gradient(90deg, #0a150a, #0f180f);
+      border-bottom: 1px solid var(--border2);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-header h2 .sec-num {
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      color: var(--green3);
+      border: 1px solid var(--green3);
+      padding: 0 8px;
+      line-height: 1.2;
+    }
+
+    .section-tag {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green3);
+      border: 1px solid var(--green3);
+      padding: 2px 8px;
+    }
+
+    .section-body {
+      padding: 18px;
+    }
+
+    /* Lead text */
+    .lead {
+      font-size: 14px;
+      color: #7aaa7a;
+      line-height: 1.75;
+      margin-bottom: 16px;
+      border-left: 3px solid var(--green3);
+      padding-left: 14px;
+    }
+
+    p.body-text {
+      color: #8aaa8a;
+      font-size: 13px;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    h3.sub-heading {
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--amber);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 20px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #2a2a0a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3.sub-heading::before {
+      content: '//';
+      color: #5a5a00;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    /* Code block */
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid var(--green3);
+      border-left: 3px solid var(--green);
+      margin: 12px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .code-block-header {
+      background: #040a04;
+      border-bottom: 1px solid var(--green3);
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--green3);
+    }
+
+    .code-block-header .lang-tag {
+      background: var(--green3);
+      color: #000;
+      padding: 1px 7px;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .code-block-header .copy-btn {
+      color: var(--dim);
+      cursor: pointer;
+      transition: color 0.1s;
+      border: 1px solid var(--dimmer);
+      padding: 1px 8px;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .code-block-header .copy-btn:hover {
+      color: var(--green);
+      border-color: var(--green3);
+    }
+
+    .code-block pre {
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      line-height: 1.8;
+      color: #7acc7a;
+    }
+
+    .code-block pre .kw {
+      color: var(--cyan);
+    }
+
+    .code-block pre .str {
+      color: var(--amber);
+    }
+
+    .code-block pre .cm {
+      color: #3a6a3a;
+      font-style: italic;
+    }
+
+    .code-block pre .num {
+      color: #ff8844;
+    }
+
+    .code-block pre .fn {
+      color: var(--green);
+    }
+
+    .code-block pre .op {
+      color: #6aaa6a;
+    }
+
+    .code-block pre .tbl {
+      color: #ff9944;
+      text-decoration: underline;
+    }
+
+    .code-block pre .out {
+      color: var(--green3);
+    }
+
+    /* Inline code */
+    code {
+      font-family: 'Share Tech Mono', monospace;
+      background: #0a140a;
+      border: 1px solid #1a2a1a;
+      color: var(--green);
+      padding: 1px 6px;
+      font-size: 12px;
+    }
+
+    /* Info box */
+    .info-box {
+      border: 1px solid;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 12px;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    .info-box::before {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .info-box.tip {
+      border-color: #1a3a1a;
+      background: #080f08;
+      color: #6a9a6a;
+    }
+
+    .info-box.tip::before {
+      content: '>> CONSEJO';
+      color: var(--green3);
+    }
+
+    .info-box.warn {
+      border-color: #3a2a00;
+      background: #0c0900;
+      color: #9a8a4a;
+    }
+
+    .info-box.warn::before {
+      content: '>> ADVERTENCIA';
+      color: var(--amber);
+    }
+
+    .info-box.danger {
+      border-color: #3a0000;
+      background: #0c0000;
+      color: #9a5a5a;
+    }
+
+    .info-box.danger::before {
+      content: '!! PELIGRO';
+      color: var(--red);
+    }
+
+    /* Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 12px;
+    }
+
+    .data-table th {
+      background: #0a150a;
+      border: 1px solid var(--border2);
+      padding: 7px 12px;
+      text-align: left;
+      color: var(--green);
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .data-table td {
+      border: 1px solid #0f1a0f;
+      padding: 7px 12px;
+      color: #7a9a7a;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    .data-table tr:hover td {
+      background: #0a120a;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #0c120c;
+    }
+
+    .data-table td code {
+      font-size: 11px;
+    }
+
+    .data-table td .green {
+      color: var(--green);
+    }
+
+    .data-table td .amber {
+      color: var(--amber);
+    }
+
+    .data-table td .red {
+      color: var(--red);
+    }
+
+    /* Command block - looks like a real terminal */
+    .terminal-block {
+      background: #040a04;
+      border: 1px solid var(--green3);
+      margin: 12px 0;
+      font-family: 'VT323', monospace;
+      font-size: 16px;
+      position: relative;
+    }
+
+    .terminal-block .tb-bar {
+      background: #091409;
+      border-bottom: 1px solid var(--green3);
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tb-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .tb-dot.r {
+      background: #ff4444
+    }
+
+    .tb-dot.y {
+      background: var(--amber)
+    }
+
+    .tb-dot.g {
+      background: var(--green)
+    }
+
+    .tb-title {
+      font-size: 12px;
+      color: var(--green3);
+      letter-spacing: 2px;
+      flex: 1;
+      text-align: center;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .terminal-block .tb-body {
+      padding: 14px 16px;
+    }
+
+    .tb-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tb-prompt {
+      color: var(--green3);
+      white-space: nowrap;
+    }
+
+    .tb-cmd {
+      color: var(--green);
+    }
+
+    .tb-comment {
+      color: #2a5a2a;
+      font-size: 13px;
+    }
+
+    .tb-output {
+      color: #3a7a3a;
+      padding-left: 20px;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tb-error {
+      color: var(--red);
+      padding-left: 20px;
+      font-size: 14px;
+      display: block;
+    }
+
+    .tb-sep {
+      border: none;
+      border-top: 1px solid #0d1a0d;
+      margin: 10px 0;
+    }
+
+    /* Diagram */
+    .diagram {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin: 14px 0;
+      text-align: center;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      color: #4a7a4a;
+      line-height: 2;
+    }
+
+    /* Step indicator */
+    .steps {
+      list-style: none;
+      margin: 14px 0;
+    }
+
+    .steps li {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 12px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      color: #000;
+      background: var(--green3);
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .step-body {
+      flex: 1;
+    }
+
+    .step-body strong {
+      color: #aacaaa;
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .step-body p {
+      color: #7a9a7a;
+      font-size: 12px;
+    }
+
+    /* ============ DIVIDER ============ */
+    .section-div {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--green3), transparent);
+      margin: 6px 0;
+    }
+
+    /* ============ FOOTER ============ */
+    .site-footer {
+      background: #050d05;
+      border-top: 1px solid var(--green3);
+      padding: 16px 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: #2a5a2a;
+      font-size: 11px;
+      padding: 0 12px;
+      border-right: 1px solid #0d1a0d;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .footer-links a:last-child {
+      border-right: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--green);
+    }
+
+    .footer-copy {
+      font-size: 10px;
+      color: #1a3a1a;
+      letter-spacing: 1px;
+      line-height: 2.2;
+    }
+
+    .footer-copy span {
+      color: #2a5a2a;
+    }
+
+    @media(max-width:680px) {
+      .page-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .site-logo {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <span class="ticker-inner">
+      [ SYS ] SQLite v3.3.6 estable · última actualización 27/04/2006 &nbsp;&nbsp;&nbsp;
+      [ INFO ] Nueva sección: Transacciones y control de concurrencia &nbsp;&nbsp;&nbsp;
+      [ TIP ] Usa VACUUM para compactar tu base de datos y liberar espacio en disco &nbsp;&nbsp;&nbsp;
+      [ WARN ] Nunca uses root en producción · crea siempre un usuario con permisos mínimos &nbsp;&nbsp;&nbsp;
+      [ NEW ] Guía de gestión de procesos con kill, ps aux y top añadida en sección 4 &nbsp;&nbsp;&nbsp;
+      [ SYS ] 14.882 visitas este mes · TutorialDB.net desde 2002 &nbsp;&nbsp;&nbsp;
+    </span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-grid"></div>
+    <div class="header-inner">
+      <div class="site-logo">
+        <div class="logo-ascii">TutorialDB<span style="color:var(--green3)">.net</span></div>
+        <div class="logo-aside">
+          <div class="tagline">:: Guías de Bases de Datos & Administración de Servidores ::<br>:: Documentación técnica
+            en español desde 2002 ::</div>
+          <div class="ver">VERSION 4.1 · 2006</div>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <ul>
+          <li><a href="#" class="active">INICIO</a></li>
+          <li><a href="#">SQLITE</a></li>
+          <li><a href="#">MYSQL</a></li>
+          <li><a href="#">SERVIDORES</a></li>
+          <li><a href="#">LINUX/UNIX</a></li>
+          <li><a href="#">SCRIPTING</a></li>
+          <li><a href="#">FORO</a></li>
+          <li><a href="#">DESCARGAS</a></li>
+          <li><a href="#" style="color:var(--amber)">NOVEDADES</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="page-wrap">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="idx-box">
+        <div class="idx-title">◈ ÍNDICE</div>
+        <div class="idx-body">
+          <ul class="idx-list">
+            <li><a href="#intro">1. ¿Qué es SQLite?</a></li>
+            <li class="sub"><a href="#arquitectura">→ Arquitectura</a></li>
+            <li class="sub"><a href="#vsotros">→ SQLite vs otros</a></li>
+            <li><a href="#instalacion">2. Instalación</a></li>
+            <li class="sub"><a href="#linux-inst">→ Linux/Unix</a></li>
+            <li class="sub"><a href="#windows-inst">→ Windows</a></li>
+            <li><a href="#comandos-sqlite">3. Comandos SQLite</a></li>
+            <li class="sub"><a href="#crear">→ Crear/Abrir BD</a></li>
+            <li class="sub"><a href="#tablas">→ Tablas & Datos</a></li>
+            <li class="sub"><a href="#consultas">→ Consultas SQL</a></li>
+            <li class="sub"><a href="#avanzado">→ Avanzado</a></li>
+            <li><a href="#servidor">4. Gestión de Servidor</a></li>
+            <li class="sub"><a href="#procesos">→ Procesos</a></li>
+            <li class="sub"><a href="#permisos">→ Permisos</a></li>
+            <li class="sub"><a href="#red">→ Red & Puertos</a></li>
+            <li class="sub"><a href="#logs">→ Logs</a></li>
+            <li><a href="#backup">5. Backup & Mantenimiento</a></li>
+            <li><a href="#seguridad">6. Seguridad básica</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="idx-box">
+        <div class="idx-title">◈ TERMINAL</div>
+        <div class="idx-body">
+          <div class="terminal-widget">
+            <div class="t-line"><span class="t-prompt">root@srv:~$</span> <span class="t-cmd">sqlite3 --version</span>
+            </div>
+            <div class="t-line"><span class="t-out">3.3.6 2006-01-31</span></div>
+            <div class="t-line"><span class="t-prompt">root@srv:~$</span> <span class="t-cmd">uptime</span></div>
+            <div class="t-line"><span class="t-out">14:22 up 42d, 3:11</span></div>
+            <div class="t-line"><span class="t-prompt">root@srv:~$</span> <span class="t-cmd"><span
+                  class="t-cursor"></span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="idx-box">
+        <div class="idx-title">◈ NAVEGACIÓN RÁPIDA</div>
+        <div class="idx-body">
+          <ul class="idx-list">
+            <li><a href="#">Cheatsheet SQLite PDF</a></li>
+            <li><a href="#">Comandos Linux Rápidos</a></li>
+            <li><a href="#">Referencia SQL completa</a></li>
+            <li><a href="#">Ejemplos de scripts .sh</a></li>
+            <li><a href="#">Foro de dudas</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <!-- ========= SECCIÓN 1: INTRO ========= -->
+      <div class="section" id="intro">
+        <div class="section-header">
+          <h2><span class="sec-num">1</span> ¿Qué es SQLite?</h2>
+          <span class="section-tag">FUNDAMENTOS</span>
+        </div>
+        <div class="section-body">
+          <p class="lead">
+            SQLite es un motor de base de datos relacional embebido, sin servidor, de código abierto y contenido en un
+            único archivo. No requiere proceso de servidor separado ni configuración — la base de datos completa vive en
+            un solo archivo <code>.db</code> en tu disco.
+          </p>
+
+          <p class="body-text">
+            A diferencia de MySQL o PostgreSQL, SQLite no funciona como un servicio independiente al que se conectan los
+            clientes. En cambio, la librería SQLite se enlaza directamente con tu aplicación y lee/escribe directamente
+            en el archivo de base de datos. Esto lo hace ideal para aplicaciones de escritorio, dispositivos embebidos,
+            aplicaciones móviles y prototipado.
+          </p>
+
+          <h3 class="sub-heading" id="arquitectura">Arquitectura interna</h3>
+
+          <div class="diagram">
+            ┌─────────────────────────────────────────────────────────┐
+            │ TU APLICACIÓN │
+            │ (C, Python, PHP, Perl...) │
+            └──────────────────────┬──────────────────────────────────┘
+            │ llamada directa a librería
+            ┌──────────────────────▼──────────────────────────────────┐
+            │ LIBRERÍA SQLite (libsqlite3) │
+            │ ┌──────────┐ ┌───────────┐ ┌───────────────────────┐│
+            │ │ Tokenizer│→ │SQL Parser │→ │ Query Optimizer ││
+            │ └──────────┘ └───────────┘ └───────────┬───────────┘│
+            │ │ │
+            │ ┌─────────────────────────────────────────▼──────────┐ │
+            │ │ Virtual Machine (VDBE) │ │
+            │ └─────────────────────────────────────────┬──────────┘ │
+            │ ┌──────────┐ ┌───────────┐ │ │
+            │ │ B-Tree │← │ Pager │←──────────────┘ │
+            │ └──────────┘ └─────┬─────┘ │
+            └────────────────────── │ ────────────────────────────────┘
+            │ lectura/escritura directa
+            ┌──────────────────────▼──────────────────────────────────┐
+            │ ARCHIVO EN DISCO: mibase.db │
+            └─────────────────────────────────────────────────────────┘
+          </div>
+
+          <h3 class="sub-heading" id="vsotros">SQLite vs otros motores</h3>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>SQLite</th>
+                <th>MySQL</th>
+                <th>PostgreSQL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Requiere servidor</td>
+                <td><span class="green">NO</span></td>
+                <td><span class="red">SÍ</span></td>
+                <td><span class="red">SÍ</span></td>
+              </tr>
+              <tr>
+                <td>Archivo único</td>
+                <td><span class="green">SÍ (.db)</span></td>
+                <td><span class="red">NO</span></td>
+                <td><span class="red">NO</span></td>
+              </tr>
+              <tr>
+                <td>Tamaño máximo BD</td>
+                <td><span class="amber">140 TB</span></td>
+                <td><span class="green">Ilimitado</span></td>
+                <td><span class="green">Ilimitado</span></td>
+              </tr>
+              <tr>
+                <td>Concurrencia alta</td>
+                <td><span class="red">NO (lock)</span></td>
+                <td><span class="green">SÍ</span></td>
+                <td><span class="green">SÍ</span></td>
+              </tr>
+              <tr>
+                <td>Uso ideal</td>
+                <td>Apps locales, prototipos</td>
+                <td>Web apps, LAMP</td>
+                <td>Sistemas complejos</td>
+              </tr>
+              <tr>
+                <td>Instalación</td>
+                <td><span class="green">Un binario</span></td>
+                <td>Compleja</td>
+                <td>Compleja</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="info-box tip">
+            SQLite es la base de datos más usada del mundo: está embebida en Android, iOS, Firefox, Skype, iTunes, y
+            prácticamente todos los dispositivos con firmware moderno. No la subestimes por ser simple.
+          </div>
+        </div>
+      </div>
+
+      <!-- ========= SECCIÓN 2: INSTALACIÓN ========= -->
+      <div class="section" id="instalacion">
+        <div class="section-header">
+          <h2><span class="sec-num">2</span> Instalación</h2>
+          <span class="section-tag">SETUP</span>
+        </div>
+        <div class="section-body">
+
+          <h3 class="sub-heading" id="linux-inst">Linux / Unix</h3>
+
+          <div class="terminal-block">
+            <div class="tb-bar">
+              <div class="tb-dot r"></div>
+              <div class="tb-dot y"></div>
+              <div class="tb-dot g"></div><span class="tb-title">bash — instalación SQLite en Linux</span>
+            </div>
+            <div class="tb-body">
+              <div class="tb-line"><span class="tb-prompt">root@server:~#</span><span class="tb-cmd"> apt-get
+                  update</span><span class="tb-comment"> # Debian/Ubuntu</span></div>
+              <span class="tb-output">Fetching package lists... Done</span>
+              <div class="tb-line"><span class="tb-prompt">root@server:~#</span><span class="tb-cmd"> apt-get install
+                  sqlite3 libsqlite3-dev</span></div>
+              <span class="tb-output">Reading package lists... Done</span>
+              <span class="tb-output">Setting up sqlite3 (3.3.6-1) ... Done</span>
+              <hr class="tb-sep">
+              <div class="tb-line"><span class="tb-prompt">root@server:~#</span><span class="tb-cmd"> yum install sqlite
+                  sqlite-devel</span><span class="tb-comment"> # CentOS/RHEL</span></div>
+              <hr class="tb-sep">
+              <div class="tb-line"><span class="tb-prompt">root@server:~#</span><span class="tb-cmd"> sqlite3
+                  --version</span></div>
+              <span class="tb-output">3.3.6 2006-01-31 12:40:28 fc9a43b8</span>
+            </div>
+          </div>
+
+          <h3 class="sub-heading" id="windows-inst">Desde código fuente (avanzado)</h3>
+
+          <div class="terminal-block">
+            <div class="tb-bar">
+              <div class="tb-dot r"></div>
+              <div class="tb-dot y"></div>
+              <div class="tb-dot g"></div><span class="tb-title">bash — compilar SQLite desde fuente</span>
+            </div>
+            <div class="tb-body">
+              <div class="tb-line"><span class="tb-prompt">user@dev:~$</span><span class="tb-cmd"> wget
+                  https://www.sqlite.org/sqlite-3.3.6.tar.gz</span></div>
+              <div class="tb-line"><span class="tb-prompt">user@dev:~$</span><span class="tb-cmd"> tar xzf
+                  sqlite-3.3.6.tar.gz && cd sqlite-3.3.6</span></div>
+              <div class="tb-line"><span class="tb-prompt">user@dev:~/sqlite-3.3.6$</span><span class="tb-cmd">
+                  ./configure --prefix=/usr/local</span></div>
+              <div class="tb-line"><span class="tb-prompt">user@dev:~/sqlite-3.3.6$</span><span class="tb-cmd"> make &&
+                  make install</span></div>
+              <span class="tb-output">sqlite3 installed to /usr/local/bin/sqlite3</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========= SECCIÓN 3: COMANDOS SQLITE ========= -->
+      <div class="section" id="comandos-sqlite">
+        <div class="section-header">
+          <h2><span class="sec-num">3</span> Comandos SQLite</h2>
+          <span class="section-tag">SQL & CLI</span>
+        </div>
+        <div class="section-body">
+
+          <h3 class="sub-heading" id="crear">Crear y abrir bases de datos</h3>
+          <p class="body-text">SQLite crea automáticamente el archivo si no existe. Solo tienes que invocar el binario
+            con el nombre del archivo deseado.</p>
+
+          <div class="terminal-block">
+            <div class="tb-bar">
+              <div class="tb-dot r"></div>
+              <div class="tb-dot y"></div>
+              <div class="tb-dot g"></div><span class="tb-title">sqlite3 — operaciones básicas</span>
+            </div>
+            <div class="tb-body">
+              <div class="tb-line"><span class="tb-prompt">user@srv:~$</span><span class="tb-cmd"> sqlite3
+                  miapp.db</span><span class="tb-comment"> # crea o abre miapp.db</span></div>
+              <span class="tb-output">SQLite version 3.3.6</span>
+              <span class="tb-output">Enter ".help" for instructions</span>
+              <div class="tb-line" style="margin-top:6px"><span class="tb-prompt">sqlite&gt;</span><span class="tb-cmd">
+                  .help</span><span class="tb-comment"> # muestra comandos internos (con punto)</span></div>
+              <div class="tb-line"><span class="tb-prompt">sqlite&gt;</span><span class="tb-cmd"> .databases</span><span
+                  class="tb-comment"> # muestra BDs conectadas</span></div>
+              <span class="tb-output">main: /home/user/miapp.db</span>
+              <div class="tb-line"><span class="tb-prompt">sqlite&gt;</span><span class="tb-cmd"> .tables</span><span
+                  class="tb-comment"> # lista todas las tablas</span></div>
+              <div class="tb-line"><span class="tb-prompt">sqlite&gt;</span><span class="tb-cmd"> .schema</span><span
+                  class="tb-comment"> # muestra el esquema completo</span></div>
+              <div class="tb-line"><span class="tb-prompt">sqlite&gt;</span><span class="tb-cmd"> .quit</span><span
+                  class="tb-comment"> # salir</span></div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading" id="tablas">Crear tablas e insertar datos</h3>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>CREATE TABLE / INSERT / tipos de datos</span>
+              <span class="lang-tag">SQL</span>
+            </div>
+            <pre><span class="cm">-- Crear una tabla de usuarios</span>
+<span class="kw">CREATE TABLE</span> <span class="tbl">usuarios</span> (
+    id        <span class="kw">INTEGER</span>  <span class="kw">PRIMARY KEY</span> <span class="kw">AUTOINCREMENT</span>,
+    nombre    <span class="kw">TEXT</span>     <span class="kw">NOT NULL</span>,
+    email     <span class="kw">TEXT</span>     <span class="kw">UNIQUE NOT NULL</span>,
+    edad      <span class="kw">INTEGER</span>  <span class="kw">DEFAULT</span> <span class="num">0</span>,
+    activo    <span class="kw">BOOLEAN</span>  <span class="kw">DEFAULT</span> <span class="num">1</span>,
+    creado_en <span class="kw">DATETIME DEFAULT</span> (<span class="fn">datetime</span>(<span class="str">'now'</span>))
+);
+
+<span class="cm">-- Insertar un registro</span>
+<span class="kw">INSERT INTO</span> <span class="tbl">usuarios</span> (nombre, email, edad)
+<span class="kw">VALUES</span> (<span class="str">'Ana García'</span>, <span class="str">'ana@ejemplo.com'</span>, <span class="num">28</span>);
+
+<span class="cm">-- Insertar múltiples registros</span>
+<span class="kw">INSERT INTO</span> <span class="tbl">usuarios</span> (nombre, email, edad) <span class="kw">VALUES</span>
+    (<span class="str">'Pedro Ruiz'</span>,   <span class="str">'pedro@ejemplo.com'</span>, <span class="num">34</span>),
+    (<span class="str">'Marta López'</span>,  <span class="str">'marta@ejemplo.com'</span>, <span class="num">22</span>),
+    (<span class="str">'Juan Torres'</span>,  <span class="str">'juan@ejemplo.com'</span>,  <span class="num">41</span>);</pre>
+          </div>
+
+          <h3 class="sub-heading" id="consultas">Consultas SELECT esenciales</h3>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>SELECT — consultas básicas y avanzadas</span>
+              <span class="lang-tag">SQL</span>
+            </div>
+            <pre><span class="cm">-- Todos los registros</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">usuarios</span>;
+
+<span class="cm">-- Columnas específicas con filtro</span>
+<span class="kw">SELECT</span> nombre, email <span class="kw">FROM</span> <span class="tbl">usuarios</span>
+<span class="kw">WHERE</span> activo <span class="op">=</span> <span class="num">1</span> <span class="kw">AND</span> edad <span class="op">&gt;</span> <span class="num">25</span>;
+
+<span class="cm">-- Ordenar y limitar resultados</span>
+<span class="kw">SELECT</span> nombre, edad <span class="kw">FROM</span> <span class="tbl">usuarios</span>
+<span class="kw">ORDER BY</span> edad <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">10</span> <span class="kw">OFFSET</span> <span class="num">0</span>;
+
+<span class="cm">-- Contar y agrupar</span>
+<span class="kw">SELECT</span> activo, <span class="fn">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> total
+<span class="kw">FROM</span> <span class="tbl">usuarios</span>
+<span class="kw">GROUP BY</span> activo;
+
+<span class="cm">-- JOIN entre dos tablas</span>
+<span class="kw">SELECT</span> u.nombre, p.titulo, p.fecha
+<span class="kw">FROM</span> <span class="tbl">usuarios</span> u
+<span class="kw">INNER JOIN</span> <span class="tbl">posts</span> p <span class="kw">ON</span> u.id <span class="op">=</span> p.usuario_id
+<span class="kw">WHERE</span> u.activo <span class="op">=</span> <span class="num">1</span>
+<span class="kw">ORDER BY</span> p.fecha <span class="kw">DESC</span>;</pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>UPDATE / DELETE / ALTER TABLE</span>
+              <span class="lang-tag">SQL</span>
+            </div>
+            <pre><span class="cm">-- Actualizar un registro</span>
+<span class="kw">UPDATE</span> <span class="tbl">usuarios</span>
+<span class="kw">SET</span> nombre <span class="op">=</span> <span class="str">'Ana Martínez'</span>, edad <span class="op">=</span> <span class="num">29</span>
+<span class="kw">WHERE</span> id <span class="op">=</span> <span class="num">1</span>;
+
+<span class="cm">-- Borrar con condición</span>
+<span class="kw">DELETE FROM</span> <span class="tbl">usuarios</span>
+<span class="kw">WHERE</span> activo <span class="op">=</span> <span class="num">0</span> <span class="kw">AND</span> creado_en <span class="op">&lt;</span> <span class="str">'2005-01-01'</span>;
+
+<span class="cm">-- Agregar columna a tabla existente</span>
+<span class="kw">ALTER TABLE</span> <span class="tbl">usuarios</span>
+<span class="kw">ADD COLUMN</span> telefono <span class="kw">TEXT DEFAULT</span> <span class="str">''</span>;
+
+<span class="cm">-- Crear índice para acelerar búsquedas</span>
+<span class="kw">CREATE INDEX</span> idx_email <span class="kw">ON</span> <span class="tbl">usuarios</span> (email);
+<span class="kw">CREATE INDEX</span> idx_activo_edad <span class="kw">ON</span> <span class="tbl">usuarios</span> (activo, edad);</pre>
+          </div>
+
+          <div class="info-box warn">
+            Un DELETE sin WHERE borrará TODOS los registros de la tabla. Antes de ejecutar cualquier DELETE o UPDATE en
+            producción, prueba primero con un SELECT usando la misma condición WHERE para verificar qué registros
+            afectará.
+          </div>
+
+          <h3 class="sub-heading" id="avanzado">Funciones avanzadas: Transacciones e índices</h3>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>Transacciones — atomicidad y rollback</span>
+              <span class="lang-tag">SQL</span>
+            </div>
+            <pre><span class="cm">-- Las transacciones agrupan operaciones como una unidad atómica</span>
+<span class="cm">-- Si algo falla, ROLLBACK deshace todo. Solo COMMIT confirma.</span>
+
+<span class="kw">BEGIN TRANSACTION</span>;
+
+<span class="kw">INSERT INTO</span> <span class="tbl">cuentas</span> (usuario_id, saldo) <span class="kw">VALUES</span> (<span class="num">1</span>, <span class="num">500.00</span>);
+<span class="kw">UPDATE</span> <span class="tbl">cuentas</span> <span class="kw">SET</span> saldo <span class="op">=</span> saldo <span class="op">-</span> <span class="num">100</span> <span class="kw">WHERE</span> usuario_id <span class="op">=</span> <span class="num">2</span>;
+<span class="kw">UPDATE</span> <span class="tbl">cuentas</span> <span class="kw">SET</span> saldo <span class="op">=</span> saldo <span class="op">+</span> <span class="num">100</span> <span class="kw">WHERE</span> usuario_id <span class="op">=</span> <span class="num">3</span>;
+
+<span class="cm">-- Si todo fue bien:</span>
+<span class="kw">COMMIT</span>;
+
+<span class="cm">-- Si algo falló (se puede usar en manejo de errores del código):</span>
+<span class="cm">-- ROLLBACK;</span>
+
+<span class="cm">-- Ver índices de una tabla</span>
+<span class="kw">SELECT</span> name, sql <span class="kw">FROM</span> sqlite_master
+<span class="kw">WHERE</span> type <span class="op">=</span> <span class="str">'index'</span> <span class="kw">AND</span> tbl_name <span class="op">=</span> <span class="str">'usuarios'</span>;
+
+<span class="cm">-- Analizar rendimiento de una consulta</span>
+<span class="kw">EXPLAIN QUERY PLAN</span>
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">usuarios</span> <span class="kw">WHERE</span> email <span class="op">=</span> <span class="str">'ana@ejemplo.com'</span>;</pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span>Comandos internos del CLI SQLite (.dot commands)</span>
+              <span class="lang-tag">SQLite CLI</span>
+            </div>
+            <pre><span class="cm">-- Formatear salida como columnas</span>
+.mode column
+.headers on
+.width 20 30 10
+
+<span class="cm">-- Exportar tabla a CSV</span>
+.mode csv
+.output usuarios_backup.csv
+<span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> <span class="tbl">usuarios</span>;
+.output stdout
+
+<span class="cm">-- Importar CSV a tabla</span>
+.mode csv
+.import datos.csv <span class="tbl">usuarios</span>
+
+<span class="cm">-- Volcar BD completa a SQL (backup manual)</span>
+.output backup_$(date +%Y%m%d).sql
+.dump
+.output stdout
+
+<span class="cm">-- Ejecutar archivo .sql externo</span>
+.read miScript.sql
+
+<span class="cm">-- Mostrar timing de consultas</span>
+.timer on</pre>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========= SECCIÓN 4: SERVIDOR ========= -->
+      <div class="section" id="servidor">
+        <div class="section-header">
+          <h2><span class="sec-num">4</span> Gestión de Servidor Linux</h2>
+          <span class="section-tag">SYSADMIN</span>
+        </div>
+        <div class="section-body">
+
+          <p class="lead">Comandos esenciales para administrar un servidor Linux donde correrá tu aplicación con SQLite.
+            Cubre procesos, permisos, red y monitoreo.</p>
+
+          <h3 class="sub-heading" id="procesos">Control de procesos</h3>
+
+          <div class="terminal-block">
+            <div class="tb-bar">
+              <div class="tb-dot r"></div>
+              <div class="tb-dot y"></div>
+              <div class="tb-dot g"></div><span class="tb-title">bash — procesos y monitoreo</span>
+            </div>
+            <div class="tb-body">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> ps aux</span><span
+                  class="tb-comment"> # listar todos los procesos</span></div>
+              <span class="tb-output">USER PID %CPU %MEM COMMAND</span>
+              <span class="tb-output">root 1 0.0 0.1 /sbin/init</span>
+              <span class="tb-output">www 892 1.2 3.4 /usr/bin/python miapp.py</span>
+              <hr class="tb-sep">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> ps aux | grep
+                  python</span><span class="tb-comment"> # filtrar por nombre</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> top</span><span
+                  class="tb-comment"> # monitor en tiempo real (q para salir)</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> kill 892</span><span
+                  class="tb-comment"> # enviar SIGTERM (cierre limpio)</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> kill -9
+                  892</span><span class="tb-comment"> # SIGKILL — forzar cierre inmediato</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> killall
+                  python</span><span class="tb-comment"> # matar todos los procesos llamados "python"</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> nohup python miapp.py
+                  &</span><span class="tb-comment"> # ejecutar en background</span></div>
+              <span class="tb-output">[1] 1043 — proceso lanzado en background</span>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> jobs</span><span
+                  class="tb-comment"> # ver procesos en background</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> fg 1</span><span
+                  class="tb-comment"> # traer proceso [1] al frente</span></div>
+            </div>
+          </div>
+
+          <div class="info-box danger">
+            Nunca uses <code>kill -9</code> de forma rutinaria. Es una señal SIGKILL que mata el proceso sin darle
+            oportunidad de limpiar recursos, cerrar ficheros o guardar estado. Úsalo solo cuando el proceso no responde
+            a <code>kill</code> normal.
+          </div>
+
+          <h3 class="sub-heading">Sistema de archivos y espacio</h3>
+
+          <div class="terminal-block">
+            <div class="tb-bar">
+              <div class="tb-dot r"></div>
+              <div class="tb-dot y"></div>
+              <div class="tb-dot g"></div><span class="tb-title">bash — disco y archivos</span>
+            </div>
+            <div class="tb-body">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> df -h</span><span
+                  class="tb-comment"> # uso de disco por partición (human-readable)</span></div>
+              <span class="tb-output">Filesystem Size Used Avail Use% Mounted on</span>
+              <span class="tb-output">/dev/sda1 20G 8.4G 11G 44% /</span>
+              <span class="tb-output">/dev/sdb1 50G 2.1G 48G 5% /data</span>
+              <hr class="tb-sep">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> du -sh
+                  /var/www/miapp/</span><span class="tb-comment"> # tamaño de directorio</span></div>
+              <span class="tb-output">24M /var/www/miapp/</span>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> du -sh
+                  /var/www/miapp/*.db</span><span class="tb-comment"> # tamaño de archivos .db</span></div>
+              <span class="tb-output">4.2M /var/www/miapp/produccion.db</span>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> find /var -name
+                  "*.db" -size +100M</span><span class="tb-comment"> # buscar .db grandes</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> free -m</span><span
+                  class="tb-comment"> # memoria RAM disponible (en MB)</span></div>
+              <span class="tb-output"> total used free shared buffers</span>
+              <span class="tb-output">Mem: 1024 612 412 0 88</span>
+            </div>
+          </div>
+
+          <h3 class="sub-heading" id="permisos">Permisos de archivos</h3>
+          <p class="body-text">Los archivos SQLite necesitan permisos correctos para que el proceso de tu aplicación
+            pueda leer y escribir en ellos, pero sin exponer la base de datos a otros usuarios del sistema.</p>
+
+          <div class="terminal-block">
+            <div class="tb-bar">
+              <div class="tb-dot r"></div>
+              <div class="tb-dot y"></div>
+              <div class="tb-dot g"></div><span class="tb-title">bash — chmod, chown, usuarios</span>
+            </div>
+            <div class="tb-body">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> ls -la
+                  /var/www/miapp/</span><span class="tb-comment"> # ver permisos detallados</span></div>
+              <span class="tb-output">drwxr-x--- 3 www-data www-data 4096 Jan 15 10:22 .</span>
+              <span class="tb-output">-rw-r----- 1 www-data www-data 4.2M Jan 15 10:22 produccion.db</span>
+              <hr class="tb-sep">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> chown
+                  www-data:www-data produccion.db</span><span class="tb-comment"> # cambiar propietario</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> chmod 640
+                  produccion.db</span><span class="tb-comment"> # rw-r----- (solo owner escribe)</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> chmod 750
+                  /var/www/miapp/</span><span class="tb-comment"> # directorio: rwxr-x---</span></div>
+              <hr class="tb-sep">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> useradd -r -s
+                  /bin/false appuser</span><span class="tb-comment"> # crear usuario de sistema</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> passwd
+                  appuser</span><span class="tb-comment"> # asignar contraseña</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> id
+                  www-data</span><span class="tb-comment"> # verificar uid/gid de usuario</span></div>
+              <span class="tb-output">uid=33(www-data) gid=33(www-data) groups=33(www-data)</span>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Permiso</th>
+                <th>Octal</th>
+                <th>Significado</th>
+                <th>Uso típico para .db</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>rw-------</code></td>
+                <td>600</td>
+                <td>Solo owner lee y escribe</td>
+                <td><span class="green">✓ Recomendado</span></td>
+              </tr>
+              <tr>
+                <td><code>rw-r-----</code></td>
+                <td>640</td>
+                <td>Owner escribe, grupo lee</td>
+                <td><span class="amber">✓ Si app usa grupo</span></td>
+              </tr>
+              <tr>
+                <td><code>rw-r--r--</code></td>
+                <td>644</td>
+                <td>Todos pueden leer</td>
+                <td><span class="red">✗ Evitar en prod.</span></td>
+              </tr>
+              <tr>
+                <td><code>rwxrwxrwx</code></td>
+                <td>777</td>
+                <td>Todos pueden todo</td>
+                <td><span class="red">✗ NUNCA en prod.</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 class="sub-heading" id="red">Red y puertos</h3>
+
+          <div class="terminal-block">
+            <div class="tb-bar">
+              <div class="tb-dot r"></div>
+              <div class="tb-dot y"></div>
+              <div class="tb-dot g"></div><span class="tb-title">bash — red, puertos, firewall</span>
+            </div>
+            <div class="tb-body">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> netstat
+                  -tlnp</span><span class="tb-comment"> # puertos TCP en escucha con procesos</span></div>
+              <span class="tb-output">Proto Local Address PID/Program</span>
+              <span class="tb-output">tcp 0.0.0.0:80 892/apache2</span>
+              <span class="tb-output">tcp 0.0.0.0:22 311/sshd</span>
+              <span class="tb-output">tcp 127.0.0.1:8080 1043/python</span>
+              <hr class="tb-sep">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> lsof -i
+                  :8080</span><span class="tb-comment"> # qué proceso usa el puerto 8080</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> iptables -L
+                  -n</span><span class="tb-comment"> # ver reglas de firewall</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> iptables -A INPUT -p
+                  tcp --dport 80 -j ACCEPT</span><span class="tb-comment"> # abrir puerto 80</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> iptables -A INPUT -p
+                  tcp --dport 22 -j ACCEPT</span><span class="tb-comment"> # abrir SSH</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> iptables -A INPUT -j
+                  DROP</span><span class="tb-comment"> # bloquear todo lo demás</span></div>
+              <hr class="tb-sep">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> ping -c 4
+                  google.com</span><span class="tb-comment"> # test de conectividad</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> curl -I
+                  http://localhost:8080</span><span class="tb-comment"> # test rápido de servidor web</span></div>
+              <span class="tb-output">HTTP/1.1 200 OK</span>
+              <span class="tb-output">Content-Type: text/html</span>
+            </div>
+          </div>
+
+          <h3 class="sub-heading" id="logs">Logs del sistema</h3>
+
+          <div class="terminal-block">
+            <div class="tb-bar">
+              <div class="tb-dot r"></div>
+              <div class="tb-dot y"></div>
+              <div class="tb-dot g"></div><span class="tb-title">bash — monitoreo de logs</span>
+            </div>
+            <div class="tb-body">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> tail -f
+                  /var/log/syslog</span><span class="tb-comment"> # seguir log del sistema en tiempo real</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> tail -n 50
+                  /var/log/apache2/error.log</span><span class="tb-comment"> # últimas 50 líneas</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> grep "ERROR"
+                  /var/log/miapp/app.log</span><span class="tb-comment"> # filtrar por palabra clave</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> grep "ERROR" app.log
+                  | wc -l</span><span class="tb-comment"> # contar ocurrencias</span></div>
+              <span class="tb-output">147</span>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> cat /var/log/auth.log
+                  | grep "Failed password"</span><span class="tb-comment"> # intentos fallidos SSH</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> dmesg | tail
+                  -20</span><span class="tb-comment"> # mensajes del kernel</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> last -n
+                  10</span><span class="tb-comment"> # últimos 10 inicios de sesión</span></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========= SECCIÓN 5: BACKUP ========= -->
+      <div class="section" id="backup">
+        <div class="section-header">
+          <h2><span class="sec-num">5</span> Backup & Mantenimiento</h2>
+          <span class="section-tag">PRODUCCIÓN</span>
+        </div>
+        <div class="section-body">
+
+          <h3 class="sub-heading">Backup de base de datos SQLite</h3>
+
+          <div class="terminal-block">
+            <div class="tb-bar">
+              <div class="tb-dot r"></div>
+              <div class="tb-dot y"></div>
+              <div class="tb-dot g"></div><span class="tb-title">bash — backup y restauración</span>
+            </div>
+            <div class="tb-body">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> sqlite3 produccion.db
+                  ".dump" > backup_$(date +%F).sql</span></div>
+              <span class="tb-output">Backup creado: backup_2006-04-27.sql (comprimible con gzip)</span>
+              <hr class="tb-sep">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> cp produccion.db
+                  produccion_$(date +%F_%H%M).db</span><span class="tb-comment"> # copia binaria rápida</span></div>
+              <hr class="tb-sep">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> sqlite3 nueva.db &lt;
+                  backup_2006-04-27.sql</span><span class="tb-comment"> # restaurar</span></div>
+              <hr class="tb-sep">
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> sqlite3 produccion.db
+                  "VACUUM;"</span><span class="tb-comment"> # compactar y optimizar BD</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> sqlite3 produccion.db
+                  "ANALYZE;"</span><span class="tb-comment"> # actualizar estadísticas del optimizador</span></div>
+              <div class="tb-line"><span class="tb-prompt">root@srv:~#</span><span class="tb-cmd"> sqlite3 produccion.db
+                  "PRAGMA integrity_check;"</span></div>
+              <span class="tb-output">ok</span>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">Script de backup automático (cron)</h3>
+
+          <div class="code-block">
+            <div class="code-block-header"><span>backup_sqlite.sh — script de backup diario</span><span
+                class="lang-tag">BASH</span></div>
+            <pre><span class="cm">#!/bin/bash</span>
+<span class="cm"># Script de backup automático de SQLite</span>
+<span class="cm"># Ejecutar con: chmod +x backup_sqlite.sh</span>
+<span class="cm"># Añadir a cron: 0 2 * * * /home/user/backup_sqlite.sh</span>
+
+DB_PATH=<span class="str">"/var/www/miapp/produccion.db"</span>
+BACKUP_DIR=<span class="str">"/backups/sqlite"</span>
+FECHA=<span class="fn">$(date +%Y%m%d_%H%M)</span>
+ARCHIVO=<span class="str">"backup_${FECHA}.db"</span>
+MAX_BACKUPS=<span class="num">7</span>  <span class="cm"># conservar solo los últimos 7 backups</span>
+
+<span class="cm"># Crear directorio si no existe</span>
+mkdir -p <span class="str">"$BACKUP_DIR"</span>
+
+<span class="cm"># Verificar integridad antes de hacer backup</span>
+INTEGRIDAD=<span class="fn">$(sqlite3 "$DB_PATH" "PRAGMA integrity_check;")</span>
+<span class="kw">if</span> [ <span class="str">"$INTEGRIDAD"</span> != <span class="str">"ok"</span> ]; then
+    echo <span class="str">"[ERROR] Integridad fallida: $INTEGRIDAD"</span> &gt;&gt; /var/log/backup.log
+    exit <span class="num">1</span>
+<span class="kw">fi</span>
+
+<span class="cm"># Hacer copia binaria (más rápida que .dump)</span>
+sqlite3 <span class="str">"$DB_PATH"</span> <span class="str">".backup ${BACKUP_DIR}/${ARCHIVO}"</span>
+gzip <span class="str">"${BACKUP_DIR}/${ARCHIVO}"</span>
+
+<span class="cm"># Eliminar backups más antiguos que MAX_BACKUPS</span>
+ls -t <span class="str">"$BACKUP_DIR"</span>/backup_*.db.gz | tail -n +<span class="fn">$((MAX_BACKUPS+1))</span> | xargs rm -f
+
+echo <span class="str">"[OK] Backup: ${ARCHIVO}.gz"</span> &gt;&gt; /var/log/backup.log</pre>
+          </div>
+
+          <div class="info-box tip">
+            Para añadir este script al cron: ejecuta <code>crontab -e</code> y añade la línea
+            <code>0 2 * * * /ruta/backup_sqlite.sh</code>. Esto ejecutará el backup cada día a las 2:00 AM. Verifica con
+            <code>crontab -l</code> que el cron quedó registrado.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========= SECCIÓN 6: SEGURIDAD ========= -->
+      <div class="section" id="seguridad">
+        <div class="section-header">
+          <h2><span class="sec-num">6</span> Seguridad básica</h2>
+          <span class="section-tag">HARDENING</span>
+        </div>
+        <div class="section-body">
+
+          <ul class="steps">
+            <li>
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <strong>Nunca ejecutes tu app como root</strong>
+                <p>Crea un usuario de sistema sin privilegios (<code>useradd -r appuser</code>) y ejecuta tu aplicación
+                  con ese usuario. Si la app es comprometida, el atacante no tendrá acceso root al servidor.</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <strong>Usa sentencias preparadas para evitar SQL Injection</strong>
+                <p>Nunca concatenes cadenas del usuario en tus queries. Usa parámetros: en Python con sqlite3 usa
+                  <code>cursor.execute("SELECT * FROM usuarios WHERE email=?", (email,))</code></p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <strong>Permisos correctos en el archivo .db</strong>
+                <p>El archivo de base de datos debe tener permisos <code>600</code> o <code>640</code> como máximo.
+                  Nunca lo pongas en un directorio accesible desde la web (<code>/var/www/html/</code>).</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <strong>Cifra backups antes de transferirlos</strong>
+                <p>Si transfieres backups por red, usa <code>scp</code> o <code>rsync</code> con SSH. Nunca FTP en texto
+                  plano. Puedes cifrar el archivo con: <code>gpg -c backup.db.gz</code></p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">5</div>
+              <div class="step-body">
+                <strong>Monitorea los logs de acceso SSH regularmente</strong>
+                <p>Revisa <code>/var/log/auth.log</code> para detectar intentos de fuerza bruta. Considera instalar
+                  <code>fail2ban</code> para bloquear IPs con múltiples intentos fallidos.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="info-box danger">
+            SQLite no tiene sistema de usuarios ni autenticación interna. La seguridad depende enteramente de los
+            permisos del sistema de archivos del servidor. Quien tiene acceso al archivo .db tiene acceso completo a
+            todos los datos. Protege el archivo.
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="#">Inicio</a>
+      <a href="#">SQLite</a>
+      <a href="#">MySQL</a>
+      <a href="#">Linux</a>
+      <a href="#">Foro</a>
+      <a href="#">Descargas</a>
+      <a href="#">Contacto</a>
+      <a href="#">RSS</a>
+    </div>
+    <div class="footer-copy">
+      TutorialDB.net © 2002-2006 · Todos los derechos reservados<br>
+      <span>Optimizado para Mozilla Firefox 1.5 · resolución 1024x768 · última actualización: Abril 2006</span><br>
+      <span style="color:#1a3a1a">Hecho con Notepad++ y mucho café · "La documentación en español que siempre quisimos
+        tener"</span>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth section highlight on nav click
+    document.querySelectorAll('.idx-list a').forEach(a => {
+      a.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            target.style.borderColor = 'var(--green)';
+            setTimeout(() => target.style.borderColor = '', 1500);
+          }
+        }
+      });
+    });
+
+    // Copy button feedback
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const orig = this.textContent;
+        this.textContent = '[COPIADO]';
+        this.style.color = 'var(--green)';
+        setTimeout(() => {
+          this.textContent = orig;
+          this.style.color = '';
+        }, 1500);
+      });
+    });
+
+    // Ticker pause on hover
+    const tickerInner = document.querySelector('.ticker-inner');
+    tickerInner.addEventListener('mouseenter', () => tickerInner.style.animationPlayState = 'paused');
+    tickerInner.addEventListener('mouseleave', () => tickerInner.style.animationPlayState = 'running');
+  </script>
+</body>
+
+</html>

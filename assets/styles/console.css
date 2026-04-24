@@ -1,0 +1,58 @@
+/* Consola específica */
+.console-output {
+    flex: 1;
+    background: rgba(12, 12, 12, 0.95);
+    /* Opacidad reducida */
+    color: #cccccc;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+    padding: 15px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    min-height: 0;
+}
+
+/* Modificamos pre para respetar el ASCII Art y alinear el font */
+.console-output pre {
+    font-family: inherit;
+    margin: 0;
+    line-height: 1.2;
+    color: #4dc2cc;
+    /* Color cyan pastel típico de este ASCII en powershell/linux */
+}
+
+.console-line {
+    margin-bottom: 5px;
+}
+
+.console-input-line {
+    display: flex;
+    align-items: center;
+    background: #0c0c0c;
+    /* Mismo fondo transparente que el output */
+    padding: 10px 15px;
+    border-top: none;
+}
+
+.prompt {
+    color: #cccccc;
+    margin-right: 10px;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+    font-size: 14px;
+}
+
+#console-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: 'Cascadia Code', 'Consolas', monospace;
+    font-size: 14px;
+    outline: none;
+}
+
+#console-input::placeholder {
+    color: #555;
+}

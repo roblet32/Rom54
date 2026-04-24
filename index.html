@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Escritorio</title>
+    <link rel="stylesheet" href="assets/styles/base.css">
+    <link rel="stylesheet" href="assets/styles/console.css">
+    <link rel="stylesheet" href="assets/styles/messenger.css">
+    <link rel="stylesheet" href="assets/styles/files.css">
+    <link rel="stylesheet" href="assets/styles/browser.css">
+    <link rel="stylesheet" href="assets/styles/chatpersonal.css">
+    <link rel="stylesheet" href="assets/styles/almacen.css">
+    <link rel="stylesheet" href="assets/styles/snake.css">
+    <link rel="stylesheet" href="assets/styles/notepad.css">
+    <link rel="stylesheet" href="assets/styles/email.css">
+    <link rel="stylesheet" href="assets/styles/login.css">
+    <link rel="stylesheet" href="assets/styles/quicksettings.css">
+
+</head>
+
+<body>
+    <!-- Pantalla de Login (Windows 11 Style) -->
+    <div id="login-screen">
+        <div class="login-overlay"></div>
+        
+        <!-- Vista 1: Pantalla de Bloqueo -->
+        <div class="lock-screen-info" id="lock-screen-info">
+            <div id="lock-time">00:00</div>
+            <div id="lock-date">Lunes, 1 de Enero</div>
+        </div>
+
+        <!-- Vista 2: Formulario de Login -->
+        <div class="login-form-container" id="login-form-container">
+            <div class="login-avatar">👤</div>
+            <h2 class="login-user-name" id="login-user-display">Bienvenido</h2>
+            
+            <div class="login-form" id="login-form">
+                <div class="login-input-group">
+                    <input type="text" id="login-username" class="login-input" placeholder="Nombre de Usuario" autocomplete="off">
+                </div>
+                <div class="login-input-group" id="email-input-group">
+                    <input type="email" id="login-email" class="login-input" placeholder="Correo Electrónico (Para tu cuenta real)" autocomplete="off">
+                </div>
+                <div class="login-input-group">
+                    <input type="password" id="login-password" class="login-input" placeholder="Contraseña de Sistema" autocomplete="off">
+                </div>
+                <button id="login-submit-btn" class="login-btn">Iniciar Sesión</button>
+            </div>
+        </div>
+
+        <!-- Iconos de la esquina inferior -->
+        <div class="login-footer">
+            <div class="login-footer-icon" title="Red">🌐</div>
+            <div class="login-footer-icon" title="Accesibilidad">♿</div>
+            <div class="login-footer-icon" title="Energía">⏻</div>
+        </div>
+    </div>
+
+    <div class="desktop">
+        <!-- Barra de tareas -->
+        <div class="taskbar">
+            <div class="start-button">
+                <span>Inicio</span>
+            </div>
+            <div class="taskbar-apps">
+                <div class="taskbar-app" data-app="console">
+                    <span>📟</span>
+                    <span>Consola</span>
+                </div>
+                <div class="taskbar-app" data-app="messenger">
+                    <span>💬</span>
+                    <span>Mensajería</span>
+                </div>
+                <div class="taskbar-app" data-app="files">
+                    <span>📁</span>
+                    <span>Archivos</span>
+                </div>
+                <div class="taskbar-app" data-app="browser">
+                    <span>🌐</span>
+                    <span>Navegador</span>
+                </div>
+                <div class="taskbar-app" data-app="chatpersonal">
+                    <span>💕</span>
+                    <span>ChatPersonal</span>
+                </div>
+                <div class="taskbar-app" data-app="almacen">
+                    <span>🏪</span>
+                    <span>Almacén</span>
+                </div>
+                <div class="taskbar-app" data-app="snake">
+                    <span>🐍</span>
+                    <span>Snake</span>
+                </div>
+                <div class="taskbar-app" data-app="notepad">
+                    <span>📝</span>
+                    <span>Notepad</span>
+                </div>
+                <div class="taskbar-app" data-app="email">
+                    <span>📧</span>
+                    <span>Correo</span>
+                </div>
+
+            </div>
+            <div class="system-tray">
+                <div class="tray-icons" id="quick-settings-trigger">
+                    <span class="tray-icon">📶</span>
+                    <span class="tray-icon">🔊</span>
+                    <span class="tray-icon">🔋</span>
+                </div>
+                <span class="time" id="current-time">12:00</span>
+            </div>
+        </div>
+
+        <!-- Panel de Ajustes Rápidos -->
+        <div class="quick-settings-panel" id="quick-settings">
+            <div class="qs-section">
+                <div class="qs-grid">
+                    <div class="qs-item active">
+                        <div class="qs-icon">📶</div>
+                        <div class="qs-label">Wi-Fi</div>
+                    </div>
+                    <div class="qs-item active">
+                        <div class="qs-icon">🔊</div>
+                        <div class="qs-label">Sonido</div>
+                    </div>
+                    <div class="qs-item">
+                        <div class="qs-icon">🌙</div>
+                        <div class="qs-label">Noche</div>
+                    </div>
+                    <div class="qs-item">
+                        <div class="qs-icon">✈️</div>
+                        <div class="qs-label">Avión</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="qs-separator"></div>
+
+            <div class="qs-section">
+                <h3 class="qs-title">Fondo de Pantalla</h3>
+                <div class="wallpaper-grid" id="wallpaper-grid">
+                    <!-- Los fondos se cargarán dinámicamente -->
+                </div>
+            </div>
+
+            <div class="qs-footer">
+                <div class="qs-user">
+                    <span class="qs-avatar">👤</span>
+                    <span id="qs-username">Usuario</span>
+                </div>
+                <div class="qs-actions">
+                    <button class="qs-action-btn" title="Configuración">⚙️</button>
+                    <button class="qs-action-btn" id="qs-logout-btn" title="Cerrar Sesión">⏻</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área de escritorio -->
+        <div class="desktop-area">
+            <!-- Iconos de escritorio -->
+            <div class="desktop-icon" data-app="console">
+                <div class="icon">📟</div>
+                <div class="icon-label">Consola</div>
+            </div>
+            <div class="desktop-icon" data-app="messenger">
+                <div class="icon">💬</div>
+                <div class="icon-label">Mensajería</div>
+            </div>
+            <div class="desktop-icon" data-app="files">
+                <div class="icon">📁</div>
+                <div class="icon-label">Archivos</div>
+            </div>
+            <div class="desktop-icon" data-app="browser">
+                <div class="icon">🌐</div>
+                <div class="icon-label">Navegador</div>
+            </div>
+            <div class="desktop-icon" data-app="chatpersonal">
+                <div class="icon">💕</div>
+                <div class="icon-label">ChatPersonal</div>
+            </div>
+            <div class="desktop-icon" data-app="almacen">
+                <div class="icon">🏪</div>
+                <div class="icon-label">Almacén</div>
+            </div>
+            <div class="desktop-icon" data-app="snake">
+                <div class="icon">🐍</div>
+                <div class="icon-label">Snake</div>
+            </div>
+            <div class="desktop-icon" data-app="notepad">
+                <div class="icon">📝</div>
+                <div class="icon-label">Notepad</div>
+            </div>
+            <div class="desktop-icon" data-app="email">
+                <div class="icon" style="color: #eb4335;">📧</div>
+                <div class="icon-label">Correo</div>
+            </div>
+
+        </div>
+
+        <!-- Ventanas de aplicaciones -->
+        <div class="windows-container">
+            <!-- Ventana de Consola -->
+            <div class="window terminal-window" id="console-window" style="display: none;">
+                <div class="window-header terminal-header">
+                    <div class="window-title">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="margin-right: 10px;">
+                            <path d="M2.5 13.5L8 8L2.5 2.5" stroke="#fff" stroke-width="2" />
+                            <path d="M9 13.5H15" stroke="#fff" stroke-width="2" />
+                        </svg>
+                        PowerShell
+                    </div>
+                    <div class="window-controls terminal-controls">
+                        <button class="minimize-btn">─</button>
+                        <button class="maximize-btn">□</button>
+                        <button class="close-btn">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="console-output" id="console-output">
+                    </div>
+                    <div class="console-input-line">
+                        <span class="prompt">PS C:\Users\rosblet&gt;</span>
+                        <input type="text" id="console-input" autocomplete="off" spellcheck="false" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ventana de Mensajería -->
+            <div class="window" id="messenger-window" style="display: none;">
+                <div class="window-header">
+                    <div class="window-title">💬 Mensajería</div>
+                    <div class="window-controls">
+                        <button class="minimize-btn">─</button>
+                        <button class="maximize-btn">□</button>
+                        <button class="close-btn">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="messenger-sidebar">
+                        <div class="contact-list">
+                            <div class="contact active" data-contact="soporte">
+                                <div class="contact-avatar">🛠️</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Soporte Técnico</div>
+                                    <div class="contact-status">En línea</div>
+                                </div>
+                            </div>
+                            <div class="contact" data-contact="sistema">
+                                <div class="contact-avatar">⚙️</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Sistema</div>
+                                    <div class="contact-status">En línea</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="messenger-main">
+                        <div class="chat-header">
+                            <div class="chat-contact">
+                                <div class="contact-avatar">🛠️</div>
+                                <div class="contact-name">Soporte Técnico</div>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message received">
+                                <div class="message-content">
+                                    ¡Hola! Soy el asistente de soporte técnico. ¿En qué puedo ayudarte hoy?
+                                </div>
+                                <div class="message-time">12:00</div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="message-input" placeholder="Escribe un mensaje...">
+                            <button id="send-message">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ventana de Gestor de Archivos -->
+            <div class="window" id="files-window" style="display: none;">
+                <div class="window-header">
+                    <div class="window-title">📁 Gestor de Archivos</div>
+                    <div class="window-controls">
+                        <button class="minimize-btn">─</button>
+                        <button class="maximize-btn">□</button>
+                        <button class="close-btn">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="files-toolbar">
+                        <button id="back-btn" title="Atrás">⬅️</button>
+                        <button id="forward-btn" title="Adelante">➡️</button>
+                        <button id="up-btn" title="Subir">⬆️</button>
+                        <button id="refresh-btn" title="Actualizar">🔄</button>
+                        <span id="current-path">/</span>
+                    </div>
+                    <div class="files-content">
+                        <div class="files-sidebar">
+                            <div class="files-drives">
+                                <div class="drive-item" data-path="/archives/mi-PC">
+                                    <span>💻</span>
+                                    <span>Mi PC</span>
+                                </div>
+                                <div class="drive-item" data-path="/archives/mi-PC/desktop">
+                                    <span>🖥️</span>
+                                    <span>Escritorio</span>
+                                </div>
+                                <div class="drive-item" data-path="/archives/mi-PC/documents">
+                                    <span>📄</span>
+                                    <span>Documentos</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="files-main">
+                            <div class="files-list" id="files-list">
+                                <!-- Los archivos se cargarán dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ventana de Navegador AppleBox -->
+            <div class="window resizable" id="browser-window" style="display: none;">
+                <div class="window-header">
+                    <div class="window-title">🌐 AppleBox Browser</div>
+                    <div class="window-controls">
+                        <button class="minimize-btn">─</button>
+                        <button class="maximize-btn">□</button>
+                        <button class="close-btn">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="browser-toolbar">
+                        <div class="browser-nav-buttons">
+                            <button id="back-browser-btn" title="Atrás" class="browser-nav-btn">
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path d="M10 2L4 8l6 6" stroke="currentColor" fill="none" stroke-width="2" />
+                                </svg>
+                            </button>
+                            <button id="forward-browser-btn" title="Adelante" class="browser-nav-btn">
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path d="M6 2l6 6-6 6" stroke="currentColor" fill="none" stroke-width="2" />
+                                </svg>
+                            </button>
+                            <button id="refresh-browser-btn" title="Actualizar" class="browser-nav-btn">
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path d="M8 3a5 5 0 0 0-5 5H1l3.5 3.5L8 8H6a2 2 0 1 1 2 2" stroke="currentColor"
+                                        fill="none" stroke-width="2" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="browser-address-bar">
+                            <div class="address-bar-container">
+                                <div class="security-indicator">
+                                    <svg width="16" height="16" viewBox="0 0 16 16">
+                                        <path d="M8 1L2 4v3c0 4.4 3.6 8 8 8s8-3.6 8-8V4L8 1z" fill="currentColor" />
+                                        <path d="M6 7l2 2 4-4" stroke="white" fill="none" stroke-width="2" />
+                                    </svg>
+                                </div>
+                                <input type="text" id="url-input"
+                                    placeholder="Buscar sitios web simulados (ej: google.com)">
+                                <button id="go-btn" class="go-btn">
+                                    <svg width="16" height="16" viewBox="0 0 16 16">
+                                        <path d="M8 1a7 7 0 0 1 7 7c0 1.9-.7 3.6-2 4.9L8 8l5-5" stroke="currentColor"
+                                            fill="none" stroke-width="2" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="browser-actions">
+                            <button id="home-browser-btn" title="Inicio" class="browser-action-btn">
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path d="M8 1L1 8h2v6h4v-4h2v4h4V8h2L8 1z" fill="currentColor" />
+                                </svg>
+                            </button>
+                            <button class="browser-action-btn" title="Marcadores">
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path d="M3 1h10v2H3V1zm0 3h10v2H3V4zm0 3h10v2H3V7zm0 3h10v2H3v-2z"
+                                        fill="currentColor" />
+                                </svg>
+                            </button>
+                            <button class="browser-action-btn" title="Configuración" id="browser-settings-btn">
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path
+                                        d="M14 6v4h-2.1c-.2 1-.7 1.9-1.3 2.6l1.5 1.5-2.8 2.8-1.5-1.5c-.8.6-1.6 1.1-2.6 1.3V16H6v-2.1c-1-.2-1.9-.7-2.6-1.3l-1.5 1.5-2.8-2.8 1.5-1.5c-.6-.8-1.1-1.6-1.3-2.6H2V6h2.1c.2-1 .7-1.9 1.3-2.6L3.9 1.9 6.7-.9l1.5 1.5c.8-.6 1.6-1.1 2.6-1.3V-1h4v2.1c1 .2 1.9 .7 2.6 1.3l1.5-1.5 2.8 2.8-1.5 1.5c.6 .8 1.1 1.6 1.3 2.6H14zm-6 5c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3z"
+                                        fill="currentColor" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel lateral de configuración (Desplegable) -->
+                    <div class="browser-settings-sidebar" id="browser-settings-panel">
+                        <div class="settings-header">
+                            <h3>Configuración</h3>
+                            <button class="settings-close-btn" id="close-settings-btn">×</button>
+                        </div>
+                        <div class="settings-content">
+                            <!-- Sección Perfil -->
+                            <div class="settings-section">
+                                <span class="settings-section-title">Cuenta</span>
+                                <div class="settings-profile">
+                                    <div class="profile-avatar">👤</div>
+                                    <div class="profile-info">
+                                        <div class="profile-name">rosblet</div>
+                                        <div class="profile-status">En línea</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sección Apariencia -->
+                            <div class="settings-section">
+                                <span class="settings-section-title">Apariencia</span>
+                                <div class="settings-option">
+                                    <span>Tema Oscuro</span>
+                                    <label class="theme-switch">
+                                        <input type="checkbox" id="browser-theme-toggle">
+                                        <span class="theme-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Sección Desarrollador -->
+                            <div class="settings-section">
+                                <span class="settings-section-title">Desarrollador</span>
+                                <button class="settings-btn" id="browser-console-btn">
+                                    <span>💻</span> Abrir Consola del Navegador
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="browser-content">
+                        <iframe id="browser-frame" src="about:blank"></iframe>
+                    </div>
+                </div>
+                <!-- Elementos de redimensionamiento -->
+                <div class="resize-handle resize-n" data-direction="n"></div>
+                <div class="resize-handle resize-s" data-direction="s"></div>
+                <div class="resize-handle resize-e" data-direction="e"></div>
+                <div class="resize-handle resize-w" data-direction="w"></div>
+                <div class="resize-handle resize-ne" data-direction="ne"></div>
+                <div class="resize-handle resize-nw" data-direction="nw"></div>
+                <div class="resize-handle resize-se" data-direction="se"></div>
+                <div class="resize-handle resize-sw" data-direction="sw"></div>
+            </div>
+
+            <!-- Ventana de ChatPersonal -->
+            <div class="window" id="chatpersonal-window" style="display: none;">
+                <div class="window-header">
+                    <div class="window-title">💕 ChatPersonal</div>
+                    <div class="window-controls">
+                        <button class="minimize-btn">─</button>
+                        <button class="maximize-btn">□</button>
+                        <button class="close-btn">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="chatpersonal-sidebar">
+                        <div class="contact-list">
+                            <div class="contact active" data-contact="sofia">
+                                <div class="contact-avatar">💕</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Sofia</div>
+                                    <div class="contact-status">En línea</div>
+                                </div>
+                            </div>
+                            <div class="contact" data-contact="pepe">
+                                <div class="contact-avatar">👥</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Pepe</div>
+                                    <div class="contact-status">En línea</div>
+                                </div>
+                            </div>
+                            <div class="contact" data-contact="manager">
+                                <div class="contact-avatar">👔</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Manager</div>
+                                    <div class="contact-status">En línea</div>
+                                </div>
+                            </div>
+                            <div class="contact" data-contact="dorl">
+                                <div class="contact-avatar">👴</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Dorl</div>
+                                    <div class="contact-status">En línea</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chatpersonal-main">
+                        <div class="chat-header">
+                            <div class="chat-contact">
+                                <div class="contact-avatar">💕</div>
+                                <div class="contact-name">Sofia</div>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chatpersonal-messages">
+                            <div class="message received">
+                                <div class="message-content">
+                                    ¡Hola amor! ¿Cómo va tu primer día en el trabajo?
+                                </div>
+                                <div class="message-time">12:00</div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chatpersonal-input" placeholder="Escribe un mensaje...">
+                            <button id="send-chatpersonal">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ventana de Almacén Manager -->
+            <div class="window" id="almacen-window" style="display: none;">
+                <div class="window-header">
+                    <div class="window-title">🏪 Almacén Manager - Turno Nocturno</div>
+                    <div class="window-controls">
+                        <button class="minimize-btn">─</button>
+                        <button class="maximize-btn">□</button>
+                        <button class="close-btn">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="almacen-container">
+                        <!-- Sidebar -->
+                        <div class="almacen-sidebar">
+                            <div class="almacen-header">
+                                <div class="almacen-title">🌙 Turno Nocturno</div>
+                                <div class="almacen-subtitle">17:00 - 00:00</div>
+                            </div>
+
+                            <div class="camiones-counter">
+                                <div class="counter-numbers">
+                                    <span id="camiones-llegados">0</span>
+                                    <span>/</span>
+                                    <span id="camiones-totales">8</span>
+                                </div>
+                                <div class="counter-label">camiones</div>
+                            </div>
+
+                            <div class="almacen-nav">
+                                <div class="almacen-nav-item active" data-section="camiones">
+                                    <span>🚛</span>
+                                    <span>Camiones</span>
+                                </div>
+                                <div class="almacen-nav-item" data-section="empleados">
+                                    <span>👥</span>
+                                    <span>Empleados</span>
+                                </div>
+                                <div class="almacen-nav-item" data-section="sistemas">
+                                    <span>⚡</span>
+                                    <span>Sistemas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Área principal -->
+                        <div class="almacen-main">
+                            <!-- Sección de Camiones -->
+                            <div class="almacen-section active" id="camiones-section">
+                                <div class="section-title">🚛 Gestión de Camiones</div>
+                                <div class="camiones-grid" id="camiones-grid">
+                                    <!-- Los camiones se cargarán dinámicamente -->
+                                </div>
+                            </div>
+
+                            <!-- Sección de Empleados -->
+                            <div class="almacen-section" id="empleados-section">
+                                <div class="section-title">👥 Empleados Nocturnos</div>
+                                <div class="empleados-list" id="empleados-list">
+                                    <!-- Los empleados se cargarán dinámicamente -->
+                                </div>
+                            </div>
+
+                            <!-- Sección de Sistemas -->
+                            <div class="almacen-section" id="sistemas-section">
+                                <div class="section-title">⚡ Control de Sistemas</div>
+                                <div class="sistemas-grid" id="sistemas-grid">
+                                    <!-- Los sistemas se cargarán dinámicamente -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Los handles de redimensionamiento se agregarán dinámicamente por AlmacenResizeManager -->
+            </div>
+
+            <!-- Ventana de Snake Game -->
+            <div class="window" id="snake-window" style="display: none;">
+                <div class="window-header">
+                    <div class="window-title">🐍 Snake Game</div>
+                    <div class="window-controls">
+                        <button class="minimize-btn">─</button>
+                        <button class="maximize-btn">□</button>
+                        <button class="close-btn">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="snake-container">
+                        <!-- Header del juego -->
+                        <div class="snake-header">
+                            <div class="snake-title">🐍 Snake Game</div>
+                            <div class="snake-subtitle">¡Come la comida y crece sin chocar!</div>
+                        </div>
+
+                        <!-- Panel de controles -->
+                        <div class="snake-controls">
+                            <div class="snake-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label">Puntuación</div>
+                                    <div class="stat-value" id="snake-score">0</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Mejor</div>
+                                    <div class="stat-value" id="snake-high-score">0</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label">Velocidad</div>
+                                    <div class="stat-value" id="snake-speed">0</div>
+                                </div>
+                            </div>
+
+                            <div class="snake-buttons">
+                                <button class="snake-btn btn-primary" id="snake-start-btn">🎮 Iniciar</button>
+                                <button class="snake-btn btn-secondary" id="snake-reset-btn">🔄 Reiniciar</button>
+                            </div>
+                        </div>
+
+                        <!-- Área del juego -->
+                        <div class="snake-game-area">
+                            <div class="snake-game-container" id="snake-game-container">
+                                <!-- El canvas se generará dinámicamente -->
+                            </div>
+                        </div>
+
+                        <!-- Instrucciones -->
+                        <div class="snake-instructions">
+                            💡 Usa las <span class="control-key">↑</span> <span class="control-key">↓</span> <span
+                                class="control-key">←</span> <span class="control-key">→</span> para mover la serpiente.
+                            ¡Come la comida roja para crecer y ganar puntos!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ventana de Notepad (Estilo VS Code) -->
+            <div class="window vscode-window" id="notepad-window" style="display: none;">
+                <div class="window-header terminal-header">
+                    <div class="window-title">📝 Documento sin título - VS Code</div>
+                    <div class="window-controls terminal-controls">
+                        <button class="minimize-btn">─</button>
+                        <button class="maximize-btn">□</button>
+                        <button class="close-btn">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="notepad-container">
+                        <!-- Activity Bar (Lateral izquierda) -->
+                        <div class="notepad-toolbar">
+                            <button class="notepad-btn primary" id="notepad-new-btn" data-tooltip="Nuevo (Ctrl+N)">
+                                <span>📄</span>
+                                <span class="btn-text">Nuevo</span>
+                            </button>
+                            <button class="notepad-btn info" id="notepad-open-btn" data-tooltip="Abrir (Ctrl+O)">
+                                <span>📂</span>
+                                <span class="btn-text">Abrir</span>
+                            </button>
+                            <button class="notepad-btn success" id="notepad-save-btn" data-tooltip="Guardar (Ctrl+S)">
+                                <span>💾</span>
+                                <span class="btn-text">Guardar</span>
+                            </button>
+                            <button class="notepad-btn warning" id="notepad-save-as-btn" data-tooltip="Guardar Como...">
+                                <span>📑</span>
+                                <span class="btn-text">Guardar Como</span>
+                            </button>
+
+                            <div class="toolbar-separator"></div>
+
+                            <button class="notepad-btn info" id="notepad-find-btn" data-tooltip="Buscar (Ctrl+F)">
+                                <span>🔍</span>
+                                <span class="btn-text">Buscar</span>
+                            </button>
+                            <button class="notepad-btn info" id="notepad-replace-btn" data-tooltip="Reemplazar">
+                                <span>🔄</span>
+                                <span class="btn-text">Reemplazar</span>
+                            </button>
+                        </div>
+
+                        <!-- Área Principal (Editor + Barra de estado) -->
+                        <div class="notepad-main-area">
+                            <!-- Área del editor -->
+                            <div class="notepad-editor-area">
+                                <textarea id="notepad-editor" class="notepad-editor"
+                                    placeholder="Escribe tu código o documento aquí..."></textarea>
+                            </div>
+
+                            <!-- Barra de estado (Status Bar inferior) -->
+                            <div class="notepad-statusbar">
+                                <div style="display: flex;">
+                                    <div class="status-item">
+                                        <span style="font-size: 14px;">🗂️</span>
+                                        <span id="notepad-doc-info">Documento sin título</span>
+                                    </div>
+                                    <div class="status-separator"></div>
+                                    <div class="status-item">
+                                        <span style="font-size: 14px;">📅</span>
+                                        <span id="notepad-date-info">Hoy</span>
+                                    </div>
+                                    <div class="status-separator"></div>
+                                    <div class="status-item">
+                                        <span id="notepad-save-status">Sin guardar</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex;">
+                                    <div class="status-item">
+                                        <span>UTF-8</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span>Plain Text</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diálogo de búsqueda -->
+                    <div class="notepad-dialog" id="notepad-find-dialog">
+                        <div class="dialog-header">
+                            <div class="dialog-title">🔍 Buscar</div>
+                            <button class="dialog-close" id="notepad-find-close">×</button>
+                        </div>
+                        <div class="dialog-content">
+                            <div class="find-dialog">
+                                <div class="form-group">
+                                    <label class="form-label">Buscar:</label>
+                                    <input type="text" class="form-input" id="notepad-find-input"
+                                        placeholder="Texto a buscar...">
+                                </div>
+                                <button class="dialog-btn" id="notepad-find-next">Siguiente</button>
+                                <button class="dialog-btn" id="notepad-find-prev">Anterior</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diálogo de reemplazo -->
+                    <div class="notepad-dialog" id="notepad-replace-dialog">
+                        <div class="dialog-header">
+                            <div class="dialog-title">🔄 Reemplazar</div>
+                            <button class="dialog-close" id="notepad-replace-close">×</button>
+                        </div>
+                        <div class="dialog-content">
+                            <div class="replace-dialog">
+                                <div class="form-group">
+                                    <label class="form-label">Buscar:</label>
+                                    <input type="text" class="form-input" id="notepad-find-input-replace"
+                                        placeholder="Texto a buscar...">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Reemplazar con:</label>
+                                    <input type="text" class="form-input" id="notepad-replace-input"
+                                        placeholder="Texto de reemplazo...">
+                                </div>
+                                <div class="form-group">
+                                    <button class="dialog-btn" id="notepad-replace">Reemplazar</button>
+                                    <button class="dialog-btn" id="notepad-replace-all">Reemplazar Todo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ventana de Correo (Email App) -->
+            <div id="email-window" class="window resizable email-window" style="display: none;">
+                <div class="window-header">
+                    <div class="window-title">
+                        <span class="icon">📧</span>
+                        <span>Correo Electrónico - Rom54 Mail</span>
+                    </div>
+                    <div class="window-controls">
+                        <button class="minimize-btn" title="Minimizar">─</button>
+                        <button class="maximize-btn" title="Maximizar">□</button>
+                        <button class="close-btn" title="Cerrar">×</button>
+                    </div>
+                </div>
+
+                <div class="email-layout">
+                    <!-- Barra superior (Búsqueda y Acciones) -->
+                    <div class="email-top-bar">
+                        <div class="email-brand">
+                            <span class="hamburger">≡</span>
+                            <div class="logo-text">
+                                <span style="color:#4285f4">M</span><span style="color:#ea4335">a</span><span
+                                    style="color:#fbbc05">i</span><span style="color:#34a853">l</span>
+                            </div>
+                        </div>
+                        <div class="email-search-container">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="email-search-input" placeholder="Buscar correos">
+                            <button class="filter-icon">⚙️</button>
+                        </div>
+                        <div class="email-top-actions">
+                            <button class="email-icon-btn" title="Ayuda">?</button>
+                            <button class="email-icon-btn" title="Ajustes">⚙️</button>
+                            <button class="email-icon-btn profile-avatar">R</button>
+                        </div>
+                    </div>
+
+                    <!-- Cuerpo Central (Sidebar + Lista + Lector) -->
+                    <div class="email-body">
+                        <!-- Panel Lateral -->
+                        <div class="email-sidebar" id="email-nav-sidebar">
+                            <button class="email-compose-btn" id="email-compose-trigger">
+                                <span class="compose-icon">✏️</span> Redactar
+                            </button>
+
+                            <ul class="email-nav-list">
+                                <li class="active" data-folder="inbox">
+                                    <span class="nav-icon">📥</span> Recibidos
+                                    <span class="nav-count" id="inbox-count">0</span>
+                                </li>
+                                <li data-folder="starred">
+                                    <span class="nav-icon">⭐</span> Destacados
+                                </li>
+                                <li data-folder="sent">
+                                    <span class="nav-icon">📤</span> Enviados
+                                </li>
+                                <li data-folder="drafts">
+                                    <span class="nav-icon">📝</span> Borradores
+                                </li>
+                                <div class="nav-separator"></div>
+                                <li data-folder="spam">
+                                    <span class="nav-icon">🛑</span> Spam
+                                </li>
+                                <li data-folder="trash">
+                                    <span class="nav-icon">🗑️</span> Papelera
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Lista de Correos -->
+                        <div class="email-list-container" id="email-list-view">
+                            <div class="email-list-toolbar">
+                                <div class="toolbar-left">
+                                    <input type="checkbox" id="email-select-all" title="Seleccionar Todos">
+                                    <button class="email-icon-btn" title="Refrescar">↻</button>
+                                    <button class="email-icon-btn" title="Marcar como leído">✉️</button>
+                                </div>
+                                <div class="toolbar-right">
+                                    <span class="pagination-info">1-50 de 123</span>
+                                    <button class="email-icon-btn">&lt;</button>
+                                    <button class="email-icon-btn">&gt;</button>
+                                </div>
+                            </div>
+
+                            <div class="email-list-items" id="email-items-container">
+                                <!-- Los correos se inyectarán aquí mediante JS -->
+                            </div>
+                        </div>
+
+                        <!-- Visor de Correo (Oculto inicialmente) -->
+                        <div class="email-reader-container" id="email-reader-view" style="display: none;">
+                            <div class="email-reader-toolbar">
+                                <button class="email-icon-btn" id="email-back-btn" title="Volver a Recibidos">←</button>
+                                <button class="email-icon-btn" id="email-archive-btn" title="Archivar">📦</button>
+                                <button class="email-icon-btn" id="email-delete-btn" title="Eliminar">🗑️</button>
+                                <button class="email-icon-btn" id="email-unread-btn" title="Marcar no leído">✉️</button>
+                            </div>
+
+                            <div class="email-reader-content">
+                                <h2 class="email-reader-subject" id="reader-subject">...</h2>
+                                <div class="email-reader-meta">
+                                    <div class="reader-sender">
+                                        <div class="sender-avatar" id="reader-avatar">?</div>
+                                        <div class="sender-info">
+                                            <div class="sender-name-container">
+                                                <span class="sender-name" id="reader-sender">...</span>
+                                                <span class="sender-email" id="reader-email">&lt;...&gt;</span>
+                                            </div>
+                                            <div class="sender-to">Para mí ▾</div>
+                                        </div>
+                                    </div>
+                                    <div class="reader-date" id="reader-date">...</div>
+                                </div>
+
+                                <div class="email-reader-body" id="reader-body">
+                                    <!-- Contenido del correo -->
+                                </div>
+
+                                <div class="email-reader-reply">
+                                    <button class="email-reply-btn">Responder</button>
+                                    <button class="email-forward-btn">Reenviar</button>
+                                </div>
+                            </div>
+                        </div> <!-- Fin Visor -->
+                    </div> <!-- Fin Body -->
+
+                    <!-- Flotante Modal: Nuevo Mensaje -->
+                    <div class="email-compose-modal" id="email-compose-modal" style="display: none;">
+                        <div class="compose-header">
+                            <span>Mensaje nuevo</span>
+                            <div class="compose-controls">
+                                <button class="compose-ctrl-btn" id="compose-min-btn">─</button>
+                                <button class="compose-ctrl-btn" id="compose-close-btn">×</button>
+                            </div>
+                        </div>
+                        <div class="compose-body">
+                            <div class="compose-row">
+                                <input type="text" id="compose-to" placeholder="Para">
+                            </div>
+                            <div class="compose-row">
+                                <input type="text" id="compose-subject" placeholder="Asunto">
+                            </div>
+                            <textarea class="compose-textarea" id="compose-msg"></textarea>
+                        </div>
+                        <div class="compose-footer">
+                            <button class="compose-send-btn" id="compose-send-btn">Enviar</button>
+                            <div class="compose-tools">
+                                <button class="compose-icon-btn">A</button>
+                                <button class="compose-icon-btn">📎</button>
+                                <button class="compose-icon-btn">😊</button>
+                                <button class="compose-icon-btn">📷</button>
+                            </div>
+                            <button class="compose-icon-btn compose-delete-btn" id="compose-discard-btn">🗑️</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- Fin Ventana de Correo -->
+
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

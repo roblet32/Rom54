@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRONOS MUNDIAL — Opinión · ¿Ir a Kethara? La pregunta que nadie quiere responder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;0,8..60,700;0,8..60,900;1,8..60,300;1,8..60,600;1,8..60,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --white: #ffffff;
+      --off-white: #f8f7f4;
+      --paper: #f2f0eb;
+      --light-gray: #e8e5de;
+      --mid-gray: #9e9b94;
+      --dark-gray: #3a3830;
+      --ink: #1a1915;
+      --red-alert: #cc2200;
+      --blue-nav: #0c2340;
+      /* Opinion accent — warm burgundy/plum */
+      --op: #7a1a3a;
+      --op-light: #f5eaee;
+      --op-mid: #a83055;
+      --op-dark: #4a0e22;
+      --op-glow: #e8608a;
+      --amber: #c8780a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--off-white); color: var(--ink); font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 1.6; }
+    a { color: var(--op); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* PROGRESS */
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--op-mid); z-index: 9999; width: 0%; transition: width .1s; }
+
+    /* UTIL */
+    .util-bar { background: var(--ink); color: rgba(255,255,255,.5); font-size: 11px; letter-spacing: .5px; padding: 6px 40px; display: flex; justify-content: space-between; }
+    .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #f04040; margin-right: 6px; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    /* MASTHEAD */
+    .masthead { background: var(--white); border-bottom: 3px solid var(--ink); padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-family: 'Source Serif 4', serif; font-size: 38px; font-weight: 900; color: var(--ink); letter-spacing: -1.5px; line-height: 1; text-transform: uppercase; }
+    .logo span { color: var(--red-alert); }
+    .logo-tagline { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--mid-gray); margin-top: 4px; }
+    .masthead-meta { text-align: right; font-size: 11.5px; color: var(--mid-gray); line-height: 1.7; }
+    .masthead-meta strong { color: var(--dark-gray); }
+
+    /* NAV */
+    nav { background: var(--blue-nav); padding: 0 40px; display: flex; overflow-x: auto; }
+    nav a { color: rgba(255,255,255,.7); font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 13px 18px; display: block; white-space: nowrap; transition: background .2s, color .2s; text-decoration: none; }
+    nav a:hover { background: rgba(255,255,255,.1); color: white; }
+    nav a.active { background: rgba(255,255,255,.1); color: white; border-bottom: 3px solid var(--op-glow); }
+
+    /* OPINION STRIP */
+    .op-strip { background: var(--op-dark); padding: 0 40px; display: flex; align-items: stretch; overflow: hidden; }
+    .op-strip-badge { background: var(--op-glow); color: var(--op-dark); font-weight: 700; font-size: 10px; letter-spacing: 2px; padding: 11px 16px; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; flex-shrink: 0; display: flex; align-items: center; }
+    .op-strip-links { display: flex; gap: 0; overflow-x: auto; }
+    .op-strip-links a { color: rgba(255,255,255,.5); font-size: 11.5px; padding: 12px 16px; border-right: 1px solid rgba(255,255,255,.08); white-space: nowrap; transition: color .2s; text-decoration: none; display: flex; align-items: center; }
+    .op-strip-links a:hover, .op-strip-links a.cur { color: var(--op-glow); }
+
+    /* BREAKING */
+    .breaking { background: var(--red-alert); color: white; padding: 10px 40px; display: flex; align-items: center; gap: 16px; font-size: 13px; overflow: hidden; }
+    .breaking-label { background: white; color: var(--red-alert); font-weight: 700; font-size: 10px; letter-spacing: 2px; padding: 3px 8px; text-transform: uppercase; flex-shrink: 0; }
+    .ticker-wrap { overflow: hidden; flex: 1; }
+    .ticker { display: flex; animation: ticker 32s linear infinite; white-space: nowrap; }
+    .ticker span { margin-right: 80px; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* PAGE */
+    .page { max-width: 1240px; margin: 0 auto; padding: 40px 40px 60px; }
+    .layout { display: grid; grid-template-columns: 1fr 300px; gap: 50px; align-items: start; }
+
+    /* OPINION LABEL (big, editorial) */
+    .opinion-stamp {
+      display: inline-block;
+      font-family: 'Source Serif 4', serif;
+      font-size: 11px;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--op);
+      border: 1.5px solid var(--op);
+      padding: 5px 14px;
+      margin-bottom: 20px;
+    }
+
+    .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 12px; }
+
+    h1.title { font-family: 'Source Serif 4', serif; font-size: clamp(30px,4.5vw,56px); font-weight: 900; line-height: 1.05; color: var(--ink); letter-spacing: -.5px; margin-bottom: 20px; }
+    h1.title em { font-style: italic; color: var(--op); }
+
+    .deck { font-family: 'Source Serif 4', serif; font-size: 19px; font-weight: 300; font-style: italic; line-height: 1.55; color: var(--dark-gray); margin-bottom: 28px; }
+
+    /* AUTHOR CARD — bigger for opinion */
+    .author-card {
+      display: flex; gap: 20px; align-items: center;
+      padding: 20px 22px; background: var(--op-light);
+      border-left: 4px solid var(--op); margin-bottom: 28px;
+    }
+    .author-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--op-dark), var(--op));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; flex-shrink: 0;
+      border: 3px solid var(--op-glow);
+    }
+    .author-name { font-family: 'Source Serif 4', serif; font-size: 18px; font-weight: 700; color: var(--ink); }
+    .author-bio { font-size: 12.5px; color: var(--dark-gray); line-height: 1.55; margin-top: 3px; }
+    .author-meta { display: flex; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
+    .author-meta span { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--op); letter-spacing: 1px; }
+
+    /* SHARE */
+    .share { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--light-gray); margin-bottom: 32px; flex-wrap: wrap; }
+    .share-lbl { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); font-family: 'IBM Plex Mono', monospace; }
+    .sbtn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; font-size: 11.5px; font-weight: 600; border: 1.5px solid var(--light-gray); color: var(--dark-gray); cursor: pointer; transition: all .2s; text-decoration: none; }
+    .sbtn:hover { border-color: var(--op); background: var(--op); color: white; }
+
+    /* HERO — editorial collage style */
+    .hero {
+      width: 100%; min-height: 400px; position: relative; overflow: hidden;
+      margin-bottom: 10px; display: flex; align-items: flex-end;
+      background: linear-gradient(160deg, #1a0d08 0%, #2a1520 40%, #0d1a2a 100%);
+    }
+    .hero-layer { position: absolute; inset: 0; }
+    /* Stylized Kethara landscape */
+    .hero-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0d1525 0%, #1a2a3a 40%, #2d3a2a 70%, #1a1510 100%); }
+    .hero-mountains { position: absolute; bottom: 100px; left: 0; right: 0; height: 180px; }
+    .mtn { position: absolute; bottom: 0; }
+    .mtn1 { left: -20px; width: 260px; height: 160px; background: linear-gradient(160deg,#2a3a2a,#1a2a1a); clip-path: polygon(20% 100%,50% 0%,80% 100%); }
+    .mtn2 { left: 120px; width: 300px; height: 180px; background: linear-gradient(160deg,#222,#1a1a1a); clip-path: polygon(15% 100%,55% 5%,85% 100%); }
+    .mtn3 { right: 100px; width: 280px; height: 150px; background: linear-gradient(160deg,#2a3020,#1a2018); clip-path: polygon(10% 100%,45% 10%,90% 100%); }
+    .mtn4 { right: -30px; width: 220px; height: 130px; background: linear-gradient(160deg,#1a1a28,#0d0d1a); clip-path: polygon(20% 100%,55% 15%,85% 100%); }
+    /* Snow caps */
+    .snow { position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
+    .hero-city { position: absolute; bottom: 0; left: 0; right: 0; height: 110px; background: linear-gradient(180deg, transparent 0%, rgba(10,10,20,.8) 100%); }
+    /* City silhouette */
+    .buildings { position: absolute; bottom: 0; left: 0; right: 0; display: flex; align-items: flex-end; justify-content: center; gap: 2px; padding: 0 40px; }
+    .bld { background: rgba(20,25,35,.9); }
+    /* Smoke/haze effect */
+    .hero-haze { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 70%, rgba(200,80,20,.07) 0%, transparent 50%), radial-gradient(ellipse at 70% 30%, rgba(20,60,100,.12) 0%, transparent 50%); }
+    /* Warning overlay */
+    .hero-warning { position: absolute; top: 20px; right: 20px; background: rgba(180,30,0,.85); color: white; padding: 8px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
+    .hero-warning .dot { width: 7px; height: 7px; border-radius: 50%; background: #ff6040; animation: pulse 1s infinite; }
+
+    .hero-cap { position: relative; z-index: 2; padding: 28px 32px; }
+    .hero-cap-text { font-size: 13px; color: rgba(255,255,255,.8); line-height: 1.5; max-width: 600px; }
+    .hero-cap-credit { font-size: 10px; color: rgba(255,255,255,.35); margin-top: 4px; font-family: 'IBM Plex Mono', monospace; }
+
+    figcaption { font-size: 11.5px; color: var(--mid-gray); padding: 8px 0 28px; font-style: italic; border-bottom: 1px solid var(--light-gray); margin-bottom: 32px; }
+
+    /* TRAVEL ALERT BOX */
+    .alert-box { margin-bottom: 32px; border: 1px solid rgba(180,30,0,.3); background: #1a0800; overflow: hidden; }
+    .alert-header { background: var(--red-alert); padding: 10px 18px; display: flex; align-items: center; gap: 10px; }
+    .alert-header span { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: white; font-weight: 500; }
+    .alert-body { padding: 16px 18px; }
+    .alert-zones { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,.05); margin-top: 12px; }
+    .zone { padding: 12px 14px; background: #1a0800; }
+    .zone-name { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+    .zone-status { font-size: 13px; font-weight: 600; }
+    .zone-note { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 4px; line-height: 1.4; }
+    .red { color: #ff5040; } .amber { color: #f0a030; } .green { color: #50c880; }
+
+    /* BODY */
+    .body p { font-family: 'Source Serif 4', serif; font-size: 18.5px; line-height: 1.88; color: #252219; margin-bottom: 28px; }
+    .body p:first-child::first-letter { font-size: 4.2em; font-weight: 900; line-height: .78; float: left; margin-right: 8px; margin-top: 6px; color: var(--op); font-family: 'Source Serif 4', serif; }
+    .body h2 { font-family: 'Source Serif 4', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 48px 0 18px; padding-top: 28px; border-top: 2px solid var(--light-gray); }
+    .body h2 em { font-style: italic; color: var(--op); }
+
+    /* PULL QUOTE — large, opinion-style */
+    .pq { margin: 40px -20px; padding: 36px 52px; border-top: 3px solid var(--op); border-bottom: 3px solid var(--op); background: var(--op-light); position: relative; }
+    .pq::before { content: '"'; font-family: 'Source Serif 4', serif; font-size: 140px; color: var(--op); opacity: .12; position: absolute; top: -20px; left: 20px; line-height: 1; pointer-events: none; }
+    .pq p { font-family: 'Source Serif 4', serif; font-size: 24px; font-weight: 700; font-style: italic; line-height: 1.4; color: var(--op-dark); margin: 0; position: relative; z-index: 1; }
+    .pq p::first-letter { all: unset; }
+
+    /* RISK TABLE */
+    .risk-table { margin: 36px 0; border: 1px solid var(--light-gray); overflow: hidden; }
+    .rt-head { display: grid; grid-template-columns: 2fr 1fr 1fr; background: var(--ink); padding: 10px 16px; gap: 8px; }
+    .rt-head span { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.5); }
+    .rt-row { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 13px 16px; border-bottom: 1px solid var(--light-gray); gap: 8px; align-items: center; transition: background .2s; }
+    .rt-row:last-child { border-bottom: none; }
+    .rt-row:hover { background: var(--paper); }
+    .rt-zone { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .rt-zone small { display: block; font-size: 11px; color: var(--mid-gray); font-weight: 400; margin-top: 2px; }
+    .pill { display: inline-block; padding: 3px 10px; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; border-radius: 2px; font-family: 'IBM Plex Mono', monospace; }
+    .pill-red { background: #fff0ee; color: #cc2200; }
+    .pill-amber { background: #fff5e0; color: #a06000; }
+    .pill-yellow { background: #fffce0; color: #806000; }
+    .pill-green { background: #eef6ee; color: #2a7a2a; }
+    .rt-note { font-size: 12px; color: var(--mid-gray); }
+
+    /* OPINION DISCLAIMER */
+    .op-disclaimer { background: var(--paper); border: 1px solid var(--light-gray); padding: 16px 20px; margin: 36px 0; display: flex; gap: 12px; font-size: 12.5px; color: var(--dark-gray); line-height: 1.6; }
+    .op-disclaimer strong { color: var(--op); display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; font-family: 'IBM Plex Mono', monospace; }
+
+    /* TESTIMONIALS */
+    .testimonials { margin: 36px 0; display: flex; flex-direction: column; gap: 2px; }
+    .testi { background: var(--paper); padding: 22px 24px; border-left: 3px solid var(--light-gray); position: relative; }
+    .testi.highlight { border-left-color: var(--op); background: var(--op-light); }
+    .testi-text { font-family: 'Source Serif 4', serif; font-size: 16px; font-style: italic; line-height: 1.65; color: var(--dark-gray); margin-bottom: 12px; }
+    .testi-text::first-letter { all: unset; }
+    .testi-author { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mid-gray); }
+    .testi-author strong { color: var(--op); }
+
+    /* RECOMMENDATION CARDS */
+    .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 36px 0; }
+    .rec-card { padding: 24px 22px; }
+    .rec-card.do { background: #eef6ee; border-top: 3px solid #2a8a3a; }
+    .rec-card.dont { background: #fff0ee; border-top: 3px solid var(--red-alert); }
+    .rec-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .rec-icon { font-size: 22px; }
+    .rec-title { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; }
+    .rec-card.do .rec-title { color: #1a6a2a; }
+    .rec-card.dont .rec-title { color: var(--red-alert); }
+    .rec-item { font-size: 13.5px; color: var(--dark-gray); padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,.07); display: flex; gap: 10px; line-height: 1.5; }
+    .rec-item:last-child { border-bottom: none; }
+    .rec-item::before { flex-shrink: 0; margin-top: 2px; }
+    .rec-card.do .rec-item::before { content: '✓'; color: #2a8a3a; font-weight: 700; }
+    .rec-card.dont .rec-item::before { content: '✗'; color: var(--red-alert); font-weight: 700; }
+
+    /* SIDEBAR */
+    .sidebar { display: flex; flex-direction: column; gap: 26px; }
+    .widget { background: var(--white); border: 1px solid var(--light-gray); }
+    .whead { background: var(--ink); color: white; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; padding: 10px 16px; }
+    .whead.op-color { background: var(--op-dark); color: var(--op-glow); }
+
+    /* AUTHOR MINI */
+    .author-mini { padding: 20px 16px; text-align: center; }
+    .am-avatar { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--op-dark), var(--op)); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 14px; border: 3px solid var(--op-glow); }
+    .am-name { font-family: 'Source Serif 4', serif; font-size: 17px; font-weight: 700; }
+    .am-title { font-size: 12px; color: var(--mid-gray); margin: 4px 0 12px; line-height: 1.4; }
+    .am-stat-row { display: flex; justify-content: center; gap: 20px; padding: 12px 0; border-top: 1px solid var(--light-gray); border-bottom: 1px solid var(--light-gray); margin: 12px 0; }
+    .am-stat { text-align: center; }
+    .am-stat-n { font-family: 'Source Serif 4', serif; font-size: 20px; font-weight: 900; color: var(--op); }
+    .am-stat-l { font-size: 10px; color: var(--mid-gray); letter-spacing: 1px; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; }
+    .am-quote { font-family: 'Source Serif 4', serif; font-style: italic; font-size: 13px; color: var(--dark-gray); line-height: 1.6; }
+
+    /* ALERT LEVEL */
+    .alert-widget-body { padding: 16px; }
+    .alert-level-display { text-align: center; padding: 20px; background: #fff0ee; margin-bottom: 12px; }
+    .alert-level-num { font-family: 'Source Serif 4', serif; font-size: 64px; font-weight: 900; color: var(--red-alert); line-height: 1; }
+    .alert-level-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--red-alert); margin-top: 4px; }
+    .alert-level-scale { display: flex; height: 8px; gap: 2px; margin-bottom: 8px; }
+    .als { flex: 1; border-radius: 1px; }
+    .alert-scale-label { display: flex; justify-content: space-between; font-size: 10px; color: var(--mid-gray); font-family: 'IBM Plex Mono', monospace; }
+    .alert-updated { font-size: 11px; color: var(--mid-gray); margin-top: 10px; font-family: 'IBM Plex Mono', monospace; }
+
+    /* OTHER OPINIONS */
+    .op-item { padding: 14px 16px; border-bottom: 1px solid var(--light-gray); }
+    .op-item:last-child { border-bottom: none; }
+    .op-item-author { font-size: 11px; font-weight: 600; color: var(--op); font-family: 'IBM Plex Mono', monospace; letter-spacing: .5px; text-transform: uppercase; }
+    .op-item-hl { font-family: 'Source Serif 4', serif; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; margin-top: 4px; }
+    .op-item-time { font-size: 11px; color: var(--mid-gray); margin-top: 4px; }
+
+    /* RELATED */
+    .rel { padding: 12px 16px; border-bottom: 1px solid var(--light-gray); display: flex; gap: 12px; align-items: flex-start; cursor: pointer; transition: background .2s; }
+    .rel:last-child { border-bottom: none; }
+    .rel:hover { background: var(--paper); }
+    .rel-thumb { width: 64px; height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .rel-hl { font-family: 'Source Serif 4', serif; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+    .rel-time { font-size: 11px; color: var(--mid-gray); margin-top: 4px; }
+
+    /* FOOTER */
+    footer { background: var(--ink); color: rgba(255,255,255,.4); padding: 40px 40px 24px; margin-top: 60px; }
+    .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-logo { font-family: 'Source Serif 4', serif; font-size: 24px; font-weight: 900; color: white; letter-spacing: -1px; margin-bottom: 10px; }
+    .footer-logo span { color: var(--red-alert); }
+    .footer-about { font-size: 12px; line-height: 1.7; max-width: 280px; }
+    .fcol h4 { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 14px; }
+    .fcol a { display: block; font-size: 12.5px; color: rgba(255,255,255,.4); margin-bottom: 8px; text-decoration: none; transition: color .2s; }
+    .fcol a:hover { color: white; }
+    .footer-bottom { max-width: 1240px; margin: 20px auto 0; display: flex; justify-content: space-between; font-size: 11px; }
+
+    .article-main { animation: fadeIn .6s ease both; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    @media(max-width:900px){
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .masthead, .page { padding-left: 20px; padding-right: 20px; }
+      nav, .util-bar, .op-strip, .breaking { padding-left: 20px; padding-right: 20px; }
+      .pq { margin-left: 0; margin-right: 0; padding-left: 24px; padding-right: 24px; }
+      .rec-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .alert-zones { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<div class="util-bar">
+  <div><span class="live-dot"></span>CONFLICTO EN VIVO · Aldria — Día 47 · Bombardeo del Puerto de Neth-Aldria</div>
+  <div>Miércoles, 4 de marzo de 2026</div>
+</div>
+
+<header class="masthead">
+  <div>
+    <div class="logo">CRONOS<span>MUNDIAL</span></div>
+    <div class="logo-tagline">Periodismo de rigor · Desde 1948</div>
+  </div>
+  <div class="masthead-meta">
+    <div><strong>Sección:</strong> Opinión &amp; Análisis</div>
+    <div>Las voces del mundo · Debate abierto</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#">Portada</a>
+  <a href="#">Internacional</a>
+  <a href="#">Política</a>
+  <a href="#">Economía</a>
+  <a href="#">Tecnología</a>
+  <a href="#">Ciencia</a>
+  <a href="#" class="active">Opinión</a>
+  <a href="#">Video</a>
+</nav>
+
+<div class="op-strip">
+  <div class="op-strip-badge">✍ Opinión</div>
+  <div class="op-strip-links">
+    <a href="#">Editorial</a>
+    <a href="#">Columnas</a>
+    <a href="#" class="cur">Viajes &amp; Conflicto</a>
+    <a href="#">Política exterior</a>
+    <a href="#">Cartas al director</a>
+    <a href="#">Debate</a>
+  </div>
+</div>
+
+<div class="breaking">
+  <div class="breaking-label">Urgente</div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>🔴 Ministerio de Turismo de Kethara suspende visados de entrada por "razones de seguridad nacional" · Aerolíneas cancelan vuelos a Keth-Sura hasta nuevo aviso · Embajadas de 11 países recomiendan no viajar a zona norte · Frontera terrestre con Valdoria cerrada indefinidamente</span>
+      <span>🔴 Ministerio de Turismo de Kethara suspende visados de entrada por "razones de seguridad nacional" · Aerolíneas cancelan vuelos a Keth-Sura hasta nuevo aviso · Embajadas de 11 países recomiendan no viajar a zona norte · Frontera terrestre con Valdoria cerrada indefinidamente</span>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="layout">
+    <article class="article-main">
+
+      <div class="opinion-stamp">✍ Columna de Opinión</div>
+      <div class="kicker">Turismo · Seguridad · Ética del viaje en tiempos de guerra</div>
+
+      <h1 class="title">¿Ir a Kethara de vacaciones? La pregunta que <em>incomoda</em> — y la respuesta honesta que nadie quiere escuchar</h1>
+
+      <p class="deck">Mientras la guerra devora el norte del país, miles de turistas preguntan si el sur sigue siendo seguro. La respuesta corta es: depende de a quién le preguntes, en qué parte del país, y si estás dispuesto a asumir riesgos que tu seguro de viaje probablemente no cubre.</p>
+
+      <div class="author-card">
+        <div class="author-avatar">✍</div>
+        <div>
+          <div class="author-name">Renata Solís</div>
+          <div class="author-bio">Columnista de viajes y corresponsal senior de CronosMundial. Ha cubierto conflictos armados en cuatro continentes y viajó a Kethara en enero de 2025, tres semanas antes del estallido de la guerra. Autora de <em>Viajar al borde del mundo</em> (2023).</div>
+          <div class="author-meta">
+            <span>📍 Terrath</span>
+            <span>✦ 14 años en CronosMundial</span>
+            <span>🌍 38 países cubiertos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="share">
+        <span class="share-lbl">Compartir</span>
+        <a class="sbtn" href="#">𝕏 Twitter</a>
+        <a class="sbtn" href="#">f Facebook</a>
+        <a class="sbtn" href="#">in LinkedIn</a>
+        <a class="sbtn" href="#">🔗 Enlace</a>
+      </div>
+
+      <!-- HERO -->
+      <figure>
+        <div class="hero">
+          <div class="hero-sky"></div>
+          <div class="hero-mountains">
+            <div class="mtn mtn1"></div>
+            <div class="mtn mtn2"></div>
+            <div class="mtn mtn3"></div>
+            <div class="mtn mtn4"></div>
+          </div>
+          <div class="hero-city">
+            <div class="buildings">
+              <div class="bld" style="width:18px;height:40px"></div>
+              <div class="bld" style="width:24px;height:65px"></div>
+              <div class="bld" style="width:14px;height:30px"></div>
+              <div class="bld" style="width:30px;height:80px"></div>
+              <div class="bld" style="width:20px;height:50px"></div>
+              <div class="bld" style="width:16px;height:35px"></div>
+              <div class="bld" style="width:28px;height:90px"></div>
+              <div class="bld" style="width:22px;height:55px"></div>
+              <div class="bld" style="width:18px;height:45px"></div>
+              <div class="bld" style="width:34px;height:70px"></div>
+              <div class="bld" style="width:12px;height:28px"></div>
+              <div class="bld" style="width:26px;height:60px"></div>
+              <div class="bld" style="width:20px;height:42px"></div>
+              <div class="bld" style="width:16px;height:32px"></div>
+              <div class="bld" style="width:32px;height:75px"></div>
+              <div class="bld" style="width:18px;height:38px"></div>
+            </div>
+          </div>
+          <div class="hero-haze"></div>
+          <div class="hero-warning"><span class="dot"></span>Alerta de viaje — Nivel 3 / 4</div>
+          <div class="hero-cap">
+            <div class="hero-cap-text">El perfil de Keth-Sura al anochecer, fotografiada en enero de 2025 — semanas antes del inicio del conflicto. Hoy, la capital mantiene aparente normalidad en sus barrios del centro, pero las restricciones militares y los cortes de servicios son frecuentes.</div>
+            <div class="hero-cap-credit">Foto: Archivo personal Renata Solís · CronosMundial · Enero 2025</div>
+          </div>
+        </div>
+        <figcaption>Vista panorámica de Keth-Sura desde el mirador del Promontorio Oeste. La ciudad, que recibía 1.2 millones de turistas al año antes de la guerra, opera ahora al 12% de su capacidad hotelera habitual.</figcaption>
+      </figure>
+
+      <!-- ALERT BOX -->
+      <div class="alert-box">
+        <div class="alert-header">
+          <span>⚠ Aviso Oficial de Viaje · Actualizado hoy 05:00 GMT</span>
+        </div>
+        <div class="alert-body">
+          <div style="font-size:13px;color:rgba(255,180,160,.85);line-height:1.6;font-family:'IBM Plex Sans',sans-serif;">La mayoría de los gobiernos han emitido o actualizado sus alertas de viaje para Kethara en las últimas 24 horas. Se recomienda verificar el estado oficial de tu país de residencia antes de planificar cualquier desplazamiento.</div>
+          <div class="alert-zones">
+            <div class="zone">
+              <div class="zone-name red">Zona Norte</div>
+              <div class="zone-status red">🔴 NO VIAJAR</div>
+              <div class="zone-note">Frente activo. Corredor de Grahen, costa de Vell-Mora, puertos militarizados.</div>
+            </div>
+            <div class="zone">
+              <div class="zone-name amber">Zona Central / Capital</div>
+              <div class="zone-status amber">🟠 Precaución extrema</div>
+              <div class="zone-note">Keth-Sura operativa pero con toque de queda nocturno (22:00–06:00). Manifestaciones frecuentes.</div>
+            </div>
+            <div class="zone">
+              <div class="zone-name" style="color:#c0c060">Zona Sur / Costa</div>
+              <div class="zone-status" style="color:#c0c060">🟡 Reconsiderar viaje</div>
+              <div class="zone-note">Relativamente estable, pero acceso puede bloquearse sin previo aviso. Vuelos irregulares.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPINION DISCLAIMER -->
+      <div class="op-disclaimer">
+        <div style="font-size:20px;flex-shrink:0">✍</div>
+        <div>
+          <strong>Nota de la columnista</strong>
+          Lo que sigue es mi opinión personal, formada tras 14 años cubriendo conflictos armados y dos visitas recientes a Kethara — la última, en enero de 2025. No soy portavoz de ningún gobierno ni organismo de turismo. Mis conclusiones pueden diferir de las evaluaciones oficiales. Léalas como lo que son: el criterio de alguien que ha estado allí y que prefiere la honestidad incómoda a los eufemismos tranquilizadores.
+        </div>
+      </div>
+
+      <!-- BODY -->
+      <div class="body">
+
+        <p>La última vez que caminé por el Paseo de las Columnas de Keth-Sura, el mayor bulevar turístico de la capital, había música en vivo frente a los cafés, guías con paraguas de colores liderando grupos de visitantes europeos, y una fila de dos horas para entrar al Museo Nacional del Mar de Aldria. Era enero de 2025. Tres semanas después, Valdoria cruzó el Grahen y todo eso acabó.</p>
+
+        <p>Desde entonces me llegan, con desconcertante regularidad, mensajes de lectores preguntando si Kethara sigue siendo "visitable". La pregunta, entiendo, no es frívola. Muchos tienen reservas de vuelo hechas desde meses antes. Otros tienen familia allí. Unos pocos — los que me preocupan más — simplemente no han leído los titulares con suficiente atención. A todos ellos va dirigida esta columna.</p>
+
+        <div class="pq">
+          <p>Kethara no es un destino turístico en este momento. Es un país en guerra. Y esa diferencia lo cambia todo: el riesgo, la ética, el seguro, la lógica.</p>
+        </div>
+
+        <h2>Lo que los folletos de viaje ya no te dicen</h2>
+
+        <p>Antes de la guerra, Kethara era uno de los destinos más subestimados del hemisferio norte. Su costa sur —el llamado Arco de Keth— combinaba acantilados de piedra caliza, agua turquesa y una gastronomía de pescado que los críticos comparaban, sin exagerar demasiado, con las mejores costas mediterráneas del mundo antiguo. El casco histórico de Keth-Sura había sido declarado Patrimonio de la Aldria en 2019. Las ruinas del Puerto Romano de Vell-Mora atraían arqueólogos de todo el continente.</p>
+
+        <p>Todo eso sigue existiendo, físicamente. El Arco de Keth no ha desaparecido. Las ruinas no han sido bombardeadas — al menos las del sur. Pero el contexto en el que existe ese país ha cambiado de forma tan radical que comparar la Kethara de hoy con la que yo visité hace catorce meses es como hablar de dos lugares distintos con el mismo nombre en el mapa.</p>
+
+        <!-- RISK TABLE -->
+        <div class="risk-table">
+          <div class="rt-head">
+            <span>Zona / Región</span>
+            <span>Nivel de Riesgo</span>
+            <span>Turismo posible</span>
+          </div>
+          <div class="rt-row">
+            <div class="rt-zone">Frente Norte — Grahen y costa de Vell-Mora <small>Zona de combate activo</small></div>
+            <div><span class="pill pill-red">CRÍTICO</span></div>
+            <div class="rt-note">No. Prohibido por el gobierno ketharo.</div>
+          </div>
+          <div class="rt-row">
+            <div class="rt-zone">Keth-Sura (capital) <small>Toque de queda 22:00–06:00 h</small></div>
+            <div><span class="pill pill-amber">ALTO</span></div>
+            <div class="rt-note">Solo si es imprescindible y con seguro especializado.</div>
+          </div>
+          <div class="rt-row">
+            <div class="rt-zone">Corredor Central — Interior del país <small>Controles militares frecuentes</small></div>
+            <div><span class="pill pill-amber">ALTO</span></div>
+            <div class="rt-note">Acceso restringido. Se requiere permiso especial.</div>
+          </div>
+          <div class="rt-row">
+            <div class="rt-zone">Arco de Keth — Costa Sur <small>Relativamente alejada del frente</small></div>
+            <div><span class="pill pill-yellow">MODERADO</span></div>
+            <div class="rt-note">Con precauciones extremas y salida planificada.</div>
+          </div>
+          <div class="rt-row">
+            <div class="rt-zone">Islas Menores de Keth <small>Sin presencia militar activa</small></div>
+            <div><span class="pill pill-yellow">MODERADO</span></div>
+            <div class="rt-note">Ferries suspendidos con frecuencia. Infraestructura degradada.</div>
+          </div>
+        </div>
+
+        <h2>El argumento del <em>"sur está bien"</em></h2>
+
+        <p>Quienes defienden seguir viajando a Kethara suelen esgrimir que el conflicto está concentrado en el norte y que el sur del país, a 400 kilómetros del frente, es tan seguro como cualquier otra nación del hemisferio. No es un argumento completamente falso. Pero tampoco es honesto.</p>
+
+        <p>Primero, la geografía de los conflictos es inestable por definición. Las fronteras del frente de guerra cambian. La ofensiva de esta semana estaba en el Grahen; dentro de dos semanas puede estar más al sur. Las columnas blindadas valdorianas avanzan, según las últimas informaciones, a doce kilómetros diarios. Nadie —ni el Ministerio de Defensa de Kethara, ni la ONU, ni ningún analista militar— puede garantizar que el sur seguirá fuera del conflicto en el tiempo que dura unas vacaciones.</p>
+
+        <p>Segundo, incluso las zonas "seguras" de un país en guerra sufren consecuencias que no aparecen en las fotografías de Instagram: escasez de medicamentos en los hospitales, cortes de electricidad, gasolineras sin combustible, cajeros sin efectivo, comunicaciones intermitentes. Cosas que en circunstancias normales son inconveniencias menores se convierten, en una emergencia médica o ante la necesidad urgente de evacuar, en diferencias entre la vida y la muerte.</p>
+
+        <!-- TESTIMONIALS -->
+        <div class="testimonials">
+          <div class="testi highlight">
+            <div class="testi-text">"Llegamos al Arco de Keth el 20 de enero, cuatro días después del inicio de la guerra. Todo parecía tranquilo. El hotel funcionaba, los restaurantes estaban abiertos. El 28, cancelaron los vuelos de regreso por 'razones operativas'. Tardamos nueve días en encontrar una salida por ferry hacia las islas y de allí en un vuelo chárter. Mi seguro de viaje no cubrió nada porque el conflicto había comenzado antes de nuestra salida."</div>
+            <div class="testi-author"><strong>T.K., turista de 34 años</strong> · Viajó a Kethara tras el inicio del conflicto · Terrath, feb. 2026</div>
+          </div>
+          <div class="testi">
+            <div class="testi-text">"Yo trabajo aquí desde hace seis años. Les digo a mis amigos que no vengan ahora, no porque el sur sea peligroso hoy — puede no serlo — sino porque no pueden garantizarles la salida si algo cambia. Y en una guerra, algo siempre cambia."</div>
+            <div class="testi-author"><strong>Fuente anónima, residente extranjera</strong> · Keth-Sura · comunicación con CronosMundial</div>
+          </div>
+          <div class="testi">
+            <div class="testi-text">"Fui en febrero, sabiendo los riesgos. Fue una de las experiencias más intensas de mi vida. La gente era increíblemente hospitalaria, quizás precisamente porque el turismo había desaparecido. Pero lo que vi también me rompió el corazón. No sé si lo recomendaría."</div>
+            <div class="testi-author"><strong>Periodista freelance, 41 años</strong> · Viaje de trabajo/personal · identidad protegida</div>
+          </div>
+        </div>
+
+        <h2>La pregunta ética que nadie formula</h2>
+
+        <p>Hay un aspecto de este debate que se omite sistemáticamente en los foros de viajeros y que me parece ineludible: la dimensión ética. Viajar a un país en guerra como turista no es un acto neutral. Consume recursos locales —agua, energía, alimentos, servicios de salud— que en tiempo de guerra son escasos y que la población civil necesita con urgencia. Ocupa plazas en transportes de emergencia. Genera trabajo a guías y hoteleros que, en muchos casos, preferirían evacuar a sus familias antes que atender visitantes extranjeros.</p>
+
+        <p>No digo que nadie deba ir nunca. Los periodistas tienen una razón. Los cooperantes de ONGs tienen una razón. Quienes tienen familia allí tienen una razón. Pero ir a fotografiar las murallas de Keth-Sura para las redes sociales mientras hay familias huyendo del norte en el mismo país es una decisión que, creo, merece al menos un momento de reflexión honesta antes de reservar el vuelo.</p>
+
+        <!-- RECOMMENDATIONS -->
+        <div class="rec-grid">
+          <div class="rec-card do">
+            <div class="rec-header">
+              <div class="rec-icon">✅</div>
+              <div class="rec-title">Si decides ir de todas formas</div>
+            </div>
+            <div class="rec-item">Contrata un seguro de viaje específico para zonas de conflicto — los seguros turísticos estándar no cubren guerras activas.</div>
+            <div class="rec-item">Registra tu entrada con la embajada de tu país en Keth-Sura antes de salir.</div>
+            <div class="rec-item">Planifica siempre dos rutas de salida alternativas, incluyendo rutas terrestres hacia países vecinos neutros.</div>
+            <div class="rec-item">Mantén efectivo local suficiente para al menos diez días. Los cajeros y las transferencias fallan.</div>
+            <div class="rec-item">Descarga mapas offline y números de emergencia antes de llegar. El acceso a internet puede cortarse.</div>
+            <div class="rec-item">Limita el uso de redes sociales con tu ubicación en tiempo real.</div>
+          </div>
+          <div class="rec-card dont">
+            <div class="rec-header">
+              <div class="rec-icon">🚫</div>
+              <div class="rec-title">Errores que no debes cometer</div>
+            </div>
+            <div class="rec-item">No viajes a la Zona Norte bajo ninguna circunstancia. El gobierno ketharo lo prohíbe y los periodistas acreditados necesitan escolta militar.</div>
+            <div class="rec-item">No asumas que "el norte está lejos" te protege. Los frentes cambian en horas.</div>
+            <div class="rec-item">No fotografíes instalaciones militares, checkpoints ni convoyes. Puedes ser detenido indefinidamente.</div>
+            <div class="rec-item">No confíes en que tu aerolínea habitual operará vuelos de regreso. Ya ha suspendido rutas sin previo aviso.</div>
+            <div class="rec-item">No viajes con niños ni personas con condiciones médicas que requieran atención continua.</div>
+            <div class="rec-item">No ignores las alertas de tu gobierno de origen por considerar que son "excesivamente conservadoras".</div>
+          </div>
+        </div>
+
+        <h2>Mi respuesta final, sin eufemismos</h2>
+
+        <p>Si me preguntan como columnista: no vayan ahora. No porque Kethara no valga la pena — la vale, enormemente, y espero que cuando la guerra termine sea uno de los primeros destinos en recuperarse — sino porque el momento no es este. Los paisajes seguirán allí. Las ruinas del Puerto Romano seguirán allí. El Arco de Keth seguirá allí.</p>
+
+        <p>Lo que no estará garantizado es su seguridad, su salida, ni la integridad de esa experiencia. Viajar a un país en guerra por razones turísticas es, en el mejor de los casos, una apuesta irresponsable. En el peor, es convertirse en un problema logístico para los sistemas de evacuación de civiles que ya están al borde del colapso.</p>
+
+        <p>Kethara necesita turistas — los necesitará desesperadamente cuando esto termine. Necesita que el mundo recuerde que detrás de los titulares hay un país con una cultura extraordinaria, una cocina que merece todos los viajes y una gente que, en medio de la tragedia, sigue siendo sorprendentemente amable. Pero ahora mismo, lo que más necesita es que los turistas se queden en casa y que los gobiernos del mundo presionen para que esta guerra termine cuanto antes.</p>
+
+        <p>Ese es el mejor viaje que pueden hacer por Kethara hoy.</p>
+
+      </div>
+
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- AUTHOR -->
+      <div class="widget">
+        <div class="whead op-color">La Columnista</div>
+        <div class="author-mini">
+          <div class="am-avatar">✍</div>
+          <div class="am-name">Renata Solís</div>
+          <div class="am-title">Columnista de viajes &amp; corresponsal senior · CronosMundial</div>
+          <div class="am-stat-row">
+            <div class="am-stat"><div class="am-stat-n">38</div><div class="am-stat-l">Países</div></div>
+            <div class="am-stat"><div class="am-stat-n">14</div><div class="am-stat-l">Años</div></div>
+            <div class="am-stat"><div class="am-stat-n">4</div><div class="am-stat-l">Conflictos</div></div>
+          </div>
+          <div class="am-quote">"He aprendido que la diferencia entre el turismo valiente y el turismo irresponsable es muy delgada y se llama información."</div>
+        </div>
+      </div>
+
+      <!-- ALERT LEVEL -->
+      <div class="widget">
+        <div class="whead">Alerta Oficial de Viaje · Kethara</div>
+        <div class="alert-widget-body">
+          <div class="alert-level-display">
+            <div class="alert-level-num">3</div>
+            <div class="alert-level-label">Reconsiderar el viaje</div>
+          </div>
+          <div class="alert-level-scale">
+            <div class="als" style="background:#2a8a3a;opacity:.9"></div>
+            <div class="als" style="background:#d4a010;opacity:.9"></div>
+            <div class="als" style="background:#e06020;opacity:1;box-shadow:0 0 6px rgba(224,96,32,.4)"></div>
+            <div class="als" style="background:#c82000;opacity:.4"></div>
+          </div>
+          <div class="alert-scale-label"><span>1 Precaución</span><span>4 No viajar</span></div>
+          <div class="alert-updated">Actualizado: hoy 05:00 GMT · Unión Pangea</div>
+          <div style="margin-top:14px;font-size:12px;color:var(--dark-gray);line-height:1.6;border-top:1px solid var(--light-gray);padding-top:12px">Zona norte: <strong style="color:var(--red-alert)">Nivel 4 — No viajar</strong><br>Capital Keth-Sura: <strong style="color:#e06020">Nivel 3</strong><br>Costa sur: <strong style="color:#c08010">Nivel 3 / pendiente revisión</strong></div>
+        </div>
+      </div>
+
+      <!-- OTHER OPINIONS -->
+      <div class="widget">
+        <div class="whead op-color">Más Opinión</div>
+        <div class="op-item">
+          <div class="op-item-author">Darian Lev · Experto en seguridad</div>
+          <div class="op-item-hl">"El turismo de conflicto tiene un coste humano que ningún influencer muestra"</div>
+          <div class="op-item-time">Ayer</div>
+        </div>
+        <div class="op-item">
+          <div class="op-item-author">Lena Varro · Economista</div>
+          <div class="op-item-hl">El colapso del turismo en Kethara costará más que la guerra misma</div>
+          <div class="op-item-time">Hace 2 días</div>
+        </div>
+        <div class="op-item">
+          <div class="op-item-author">Col. Adis Merhan · Analista militar</div>
+          <div class="op-item-hl">Por qué el frente puede llegar al sur antes de lo que nadie espera</div>
+          <div class="op-item-time">Hace 3 días</div>
+        </div>
+        <div class="op-item">
+          <div class="op-item-author">Editorial · CronosMundial</div>
+          <div class="op-item-hl">La ONU necesita actuar ya, no en tres semanas</div>
+          <div class="op-item-time">Hace 4 días</div>
+        </div>
+      </div>
+
+      <!-- RELATED -->
+      <div class="widget">
+        <div class="whead">Relacionados</div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#1a1a2a,#2a1a2a)">⚔️</div>
+          <div><div class="rel-hl">Valdoria bombardea el Puerto Mayor de Neth-Aldria: 34 muertos</div><div class="rel-time">Hoy · 03:17 GMT</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#1a2a1a,#0a1a0a)">🏕</div>
+          <div><div class="rel-hl">Dentro de los campos: un millón de historias olvidadas</div><div class="rel-time">Hoy · 07:30 GMT</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#2a1a0a,#1a0a00)">🔲</div>
+          <div><div class="rel-hl">Kael Voss: el magnate de chips que apostó por los dos lados</div><div class="rel-time">Hoy · 06:00 GMT</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#0a1a1a,#0a1a10)">⚗️</div>
+          <div><div class="rel-hl">Niobio: el metal silencioso que hace posible la IA</div><div class="rel-time">Hoy · 08:00 GMT</div></div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CRONOS<span>MUNDIAL</span></div>
+      <p class="footer-about">Periodismo de rigor, análisis profundo y cobertura internacional desde 1948. Sede central en Terrath · Corresponsalías en 40 países. Este artículo es una obra de ficción creada con fines de diseño.</p>
+    </div>
+    <div class="fcol">
+      <h4>Opinión</h4>
+      <a href="#">Columnas</a>
+      <a href="#">Editorial</a>
+      <a href="#">Debate</a>
+      <a href="#">Cartas</a>
+    </div>
+    <div class="fcol">
+      <h4>Internacional</h4>
+      <a href="#">Guerra en Aldria</a>
+      <a href="#">Diplomacia</a>
+      <a href="#">Crisis humanitaria</a>
+      <a href="#">Geopolítica</a>
+    </div>
+    <div class="fcol">
+      <h4>CronosMundial</h4>
+      <a href="#">Sobre nosotros</a>
+      <a href="#">Política editorial</a>
+      <a href="#">Contacto</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CronosMundial. Todos los derechos reservados.</span>
+    <span>Ficción · Solo fines de diseño</span>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const el = document.documentElement;
+    const pct = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  });
+</script>
+
+</body>
+</html>

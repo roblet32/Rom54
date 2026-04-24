@@ -1,0 +1,53 @@
+En el siglo XVII!, la notable fa
+milia suiza Bernoulli fue para las
+ matemáticas lo que Ia familia Bach
+ fue pam la müsica. Ocho distintos
+ Bernoulli fueron to bastante impor
+tantes pam que dos siglos más tar
+de fueran considerados en el Dic
+tionary of Scientific Biography.
+ Los hermanos James (1654-1705) y
+ John Bernoulli jugaron un papel cm
+cial en los primeros desarrollos de Ia
+ version de Leibniz del cálculo, basa
+da en diferenciales infinitamente pe
+quefias; esta version predominó en
+ Ia ciencia del continente europeo so
+bre Ia version de Newton, basada
+ más expilcitamente en limites de ra
+zones. Fue James Bernoulli quien
+ introdujo la palabra "integral" al su
+gerir el nombre de cáiculo integral
+ (en vez del calculus summatorius on
+grnal de Leibniz) para el tema inverso
+ a! calculus dfferentialis.
+ 0 John Bernoulli estudió por pri
+mera vez las matemáticas con su
+ hermano mayor James en la univer
+sidad de Basilea, Suiza, pero pronto
+ la comprensión de las matemáticas
+ de ambos se equiparó. En 1691,
+ John Bernoulli visitO Paris y cono
+ció a! joven marques de l'Hopital
+ (1661 - 1704), quien estaba ansioso
+ por aprender los secretos del nuevo
+ cálculo infinitesimal. En respuesta a
+ un generoso apoyo mensual, Ber
+noulli estuvo de acuerdo en trabajar
+ como tutor del poderoso marques y
+ continuó Jas lecciones (al igual que
+ el arreglo financiero) por correo
+ después de regresar a Basel. El re
+sultado de esta correspondencia fue
+ el primer libro de texto del càlculo
+ diferencial, publicado por l'HOpital
+ en 1696. Este texto se recuerda prin
+cipalmente por incluir un resultado
+ de Bernoulli conocido como la "re
+gla de l'Hôpital". Este resultado se
+ refiere al Ilmite cuando x -* a de un
+ cocientef (x)/g(x) cuyo numerador
+ y denominador tienden a 0 cuando
+ x -* a, por lo que Ia simple sustitu
+ción del valor x = a dana Ia "forma
+ irideterminada" 0/0. La definición

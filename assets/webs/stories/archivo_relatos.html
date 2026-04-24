@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archivo de Voces — Plataforma de Relatos</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #f7f4ef;
+  --bg2:       #faf8f5;
+  --bg3:       #ffffff;
+  --border:    #e8e0d5;
+  --border2:   #d4c8b8;
+  --text:      #2c2420;
+  --text2:     #6b5e54;
+  --text3:     #9c8b80;
+  --accent:    #8b2252;
+  --accent2:   #c4365a;
+  --accent3:   #f0e0e8;
+  --tag-bg:    #f2ecea;
+  --tag-border:#ddc8cc;
+  --tag-text:  #8b4a58;
+  --warn-bg:   #fff8e6;
+  --warn-bor:  #e8c96a;
+  --warn-text: #7a5a10;
+  --green:     #2a7a4a;
+  --green-bg:  #e8f4ee;
+  --shadow:    0 1px 3px rgba(44,36,32,0.08), 0 1px 8px rgba(44,36,32,0.04);
+  --shadow2:   0 4px 20px rgba(44,36,32,0.1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* ============ VIEWS ============ */
+.view { display:none; }
+.view.active { display:block; }
+
+/* ============ HEADER ============ */
+.site-header {
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top:0; z-index:100;
+  box-shadow: var(--shadow);
+}
+
+.header-inner {
+  max-width: 1100px; margin:0 auto;
+  padding: 0 20px;
+  display: flex; align-items: center; gap:20px;
+  height: 56px;
+}
+
+.site-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+.site-logo:hover { opacity: 0.8; }
+.site-logo span { color: var(--text3); font-style:italic; font-weight:400; font-size:16px; }
+
+.header-search {
+  flex: 1; max-width: 420px;
+  position: relative;
+}
+.header-search input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 7px 16px 7px 36px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.header-search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(139,34,82,0.08);
+}
+.header-search input::placeholder { color: var(--text3); }
+.header-search .search-icon {
+  position:absolute; left:12px; top:50%; transform:translateY(-50%);
+  color: var(--text3); font-size:14px; pointer-events:none;
+}
+
+.header-nav {
+  display: flex; align-items:center; gap:4px; margin-left:auto;
+}
+.nav-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.nav-btn.ghost { background:transparent; color:var(--text2); }
+.nav-btn.ghost:hover { background:var(--bg); color:var(--text); }
+.nav-btn.primary {
+  background: var(--accent); color: #fff;
+}
+.nav-btn.primary:hover { background: var(--accent2); }
+
+/* ============ SUBNAV ============ */
+.subnav {
+  background: var(--bg3);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+}
+.subnav-inner {
+  max-width: 1100px; margin:0 auto;
+  display: flex; align-items:center; gap:0;
+  overflow-x: auto;
+}
+.subnav-tab {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text3);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.subnav-tab:hover { color: var(--text); }
+.subnav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ============ MAIN LAYOUT ============ */
+.main-layout {
+  max-width: 1100px; margin:0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ============ FEED ============ */
+.feed { min-width:0; }
+
+.feed-filters {
+  display: flex; align-items:center; justify-content:space-between;
+  margin-bottom:16px; flex-wrap:wrap; gap:8px;
+}
+.filter-chips { display:flex; gap:6px; flex-wrap:wrap; }
+.chip {
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  color: var(--text2);
+  transition: all 0.15s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.active { background: var(--accent3); border-color: var(--tag-border); color: var(--accent); }
+
+.sort-select {
+  font-size: 12px; color: var(--text2);
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none; cursor: pointer;
+}
+
+/* ============ WORK CARD ============ */
+.work-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.15s;
+  overflow: hidden;
+}
+.work-card:hover {
+  box-shadow: var(--shadow2);
+  transform: translateY(-1px);
+}
+
+.work-card-header {
+  padding: 14px 16px 10px;
+  display: flex; align-items: flex-start; gap:10px;
+}
+.author-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 15px; font-weight:600;
+  flex-shrink: 0;
+  font-family: 'DM Sans', sans-serif;
+}
+.work-card-meta { flex:1; min-width:0; }
+.author-line {
+  display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;
+  margin-bottom:2px;
+}
+.author-name {
+  font-size:13px; font-weight:600; color:var(--text);
+  cursor:pointer; transition:color 0.1s;
+}
+.author-name:hover { color:var(--accent); }
+.author-handle { font-size:12px; color:var(--text3); }
+.work-date { font-size:11px; color:var(--text3); margin-left:auto; }
+
+.work-card-body { padding: 0 16px 12px; }
+
+.work-title {
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 5px;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: color 0.15s;
+  display: block;
+}
+.work-title:hover { color: var(--accent); }
+
+.work-fandom {
+  font-size: 11px; color: var(--accent);
+  font-weight: 500; margin-bottom:8px;
+  display:flex; align-items:center; gap:5px;
+}
+
+.work-summary {
+  font-size: 13px; color: var(--text2);
+  line-height: 1.65;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Tags */
+.work-tags { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px; }
+.tag {
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 10px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all 0.1s;
+  white-space: nowrap;
+}
+.tag.genre { background:var(--tag-bg); border-color:var(--tag-border); color:var(--tag-text); }
+.tag.genre:hover { background:var(--accent3); }
+.tag.warn { background:var(--warn-bg); border-color:var(--warn-bor); color:var(--warn-text); }
+.tag.ship { background:#eef4ff; border-color:#b8cef0; color:#3a5a9a; }
+.tag.char { background:#f0f7ee; border-color:#b8d8b0; color:#2a5a3a; }
+
+/* Metrics bar */
+.work-metrics {
+  display:flex; align-items:center; gap:16px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.metric {
+  display:flex; align-items:center; gap:4px;
+  font-size: 12px; color: var(--text3);
+  cursor: pointer; transition:color 0.15s;
+}
+.metric:hover { color: var(--accent); }
+.metric.liked { color: var(--accent2); }
+.metric .icon { font-size:14px; }
+.metric-sep { flex:1; }
+
+.read-btn {
+  padding: 5px 16px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.15s;
+}
+.read-btn:hover { background: var(--accent2); }
+
+/* ============ STATUS BADGES ============ */
+.status-badge {
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:10px; font-weight:600;
+  padding: 2px 8px; border-radius:10px;
+  letter-spacing:0.5px;
+}
+.status-complete { background:#e8f4ee; color:var(--green); border:1px solid #b8d8c4; }
+.status-wip { background:#fff3e0; color:#c66a00; border:1px solid #f5c878; }
+.status-hiatus { background:#f0e8f8; color:#7a3a9a; border:1px solid #c8a8e8; }
+
+/* ============ RATING DOT ============ */
+.rating-dot {
+  display:inline-block; width:10px; height:10px; border-radius:50%;
+  flex-shrink:0; margin-top:1px;
+}
+.rating-g     { background:#4a9a4a; }
+.rating-t     { background:#f0a040; }
+.rating-m     { background:#d04040; }
+.rating-e     { background:#7030a0; }
+
+/* Compact meta line */
+.meta-line {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  font-size:11px; color:var(--text3); margin-bottom:8px;
+}
+.meta-line .sep { color:var(--border2); }
+
+/* ============ SIDEBAR ============ */
+.sidebar { position:sticky; top:76px; }
+
+.scard {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.scard-title {
+  padding: 12px 14px;
+  font-size:13px; font-weight:600;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  display:flex; align-items:center; gap:6px;
+}
+.scard-body { padding:12px 14px; }
+
+/* Trending tags */
+.trending-tag {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:6px 0; border-bottom:1px solid var(--border);
+  cursor:pointer; transition:all 0.1s;
+}
+.trending-tag:last-child { border-bottom:none; }
+.trending-tag:hover .tt-name { color:var(--accent); }
+.tt-rank { font-size:12px; font-weight:700; color:var(--text3); width:18px; }
+.tt-name { font-size:13px; color:var(--text); font-weight:500; flex:1; }
+.tt-count { font-size:11px; color:var(--text3); }
+
+/* Featured author */
+.featured-author {
+  display:flex; align-items:center; gap:10px;
+  padding:8px 0; border-bottom:1px solid var(--border);
+}
+.featured-author:last-child { border-bottom:none; }
+.fa-avatar {
+  width:36px; height:36px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:600; flex-shrink:0;
+}
+.fa-info { flex:1; min-width:0; }
+.fa-name { font-size:13px; font-weight:600; color:var(--text); cursor:pointer; }
+.fa-name:hover { color:var(--accent); }
+.fa-works { font-size:11px; color:var(--text3); }
+.fa-follow {
+  padding:3px 10px; border-radius:12px;
+  font-size:11px; font-weight:500;
+  border:1px solid var(--accent); color:var(--accent);
+  background:transparent; cursor:pointer; font-family:'DM Sans',sans-serif;
+  transition:all 0.15s; white-space:nowrap;
+}
+.fa-follow:hover { background:var(--accent); color:#fff; }
+
+/* Stats */
+.stat-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:5px 0; border-bottom:1px solid var(--border); font-size:12px;
+}
+.stat-row:last-child { border-bottom:none; }
+.stat-label { color:var(--text2); }
+.stat-val { font-weight:600; color:var(--text); }
+
+/* ============ STORY VIEW ============ */
+#story-view {
+  max-width: 800px; margin:0 auto; padding:20px;
+}
+
+.story-back {
+  display:inline-flex; align-items:center; gap:6px;
+  color:var(--text2); font-size:13px; font-weight:500;
+  cursor:pointer; margin-bottom:20px;
+  padding:6px 12px; border-radius:6px;
+  border:1px solid var(--border);
+  background:var(--bg3);
+  transition:all 0.15s;
+}
+.story-back:hover { color:var(--accent); border-color:var(--accent); }
+
+.story-header {
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:12px; padding:28px;
+  margin-bottom:16px; box-shadow:var(--shadow);
+}
+
+.story-meta-top {
+  display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;
+}
+
+.story-title {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(22px,4vw,34px);
+  font-weight:700;
+  color:var(--text);
+  line-height:1.2;
+  margin-bottom:8px;
+}
+
+.story-author-line {
+  font-size:14px; color:var(--text2);
+  margin-bottom:14px;
+}
+.story-author-link {
+  color:var(--accent); font-weight:500; cursor:pointer; text-decoration:none;
+}
+.story-author-link:hover { text-decoration:underline; }
+
+.story-summary-box {
+  background:var(--bg);
+  border-left:3px solid var(--accent);
+  padding:12px 16px;
+  margin:14px 0;
+  border-radius:0 6px 6px 0;
+}
+.story-summary-box p {
+  font-family:'Lora',serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--text2);
+  line-height:1.7;
+}
+
+.story-info-grid {
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(120px,1fr));
+  gap:10px; margin:14px 0;
+}
+.info-cell {
+  background:var(--bg); border-radius:6px; padding:8px 10px;
+  border:1px solid var(--border);
+}
+.info-cell-label { font-size:10px; color:var(--text3); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:3px; }
+.info-cell-val { font-size:13px; font-weight:500; color:var(--text); }
+
+/* Chapter selector */
+.chapter-bar {
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:10px; padding:14px 20px;
+  margin-bottom:16px; box-shadow:var(--shadow);
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.chapter-label { font-size:13px; font-weight:600; color:var(--text2); }
+.chapter-select {
+  font-family:'DM Sans',sans-serif; font-size:13px;
+  border:1px solid var(--border); border-radius:6px;
+  padding:5px 10px; background:var(--bg); color:var(--text);
+  outline:none; cursor:pointer; flex:1; min-width:200px;
+}
+.chapter-select:focus { border-color:var(--accent); }
+.ch-nav-btn {
+  padding:5px 14px; border-radius:6px;
+  font-size:13px; font-weight:500;
+  border:1px solid var(--border); background:var(--bg3);
+  color:var(--text2); cursor:pointer; font-family:'DM Sans',sans-serif;
+  transition:all 0.15s;
+}
+.ch-nav-btn:hover { border-color:var(--accent); color:var(--accent); }
+.ch-nav-btn.disabled { opacity:0.4; cursor:default; pointer-events:none; }
+
+/* Story body */
+.story-body {
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:12px; padding:32px clamp(20px,5vw,52px);
+  box-shadow:var(--shadow); margin-bottom:16px;
+  font-family:'Lora',serif; font-size:16.5px; line-height:1.9;
+  color:#2c2420;
+}
+.story-body h3 {
+  font-family:'Playfair Display',serif;
+  font-size:18px; font-style:italic;
+  color:var(--accent); margin:28px 0 12px;
+  padding-bottom:6px; border-bottom:1px solid var(--accent3);
+}
+.story-body p { margin-bottom:20px; text-align:justify; }
+.story-body p:first-child::first-letter {
+  font-family:'Playfair Display',serif;
+  font-size:4em; float:left; line-height:0.75;
+  margin:0.08em 0.1em 0 0; color:var(--accent); font-weight:700;
+}
+.story-body em { font-style:italic; }
+.story-body .separator {
+  text-align:center; margin:28px 0;
+  color:var(--text3); letter-spacing:12px; font-style:normal;
+  font-family:'DM Sans',sans-serif; font-size:12px;
+}
+.story-body .thought {
+  font-style:italic; color:var(--text2);
+}
+
+/* Story footer */
+.story-footer {
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:10px; padding:16px 20px;
+  box-shadow:var(--shadow);
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:10px;
+}
+.story-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.action-btn {
+  display:flex; align-items:center; gap:6px;
+  padding:7px 16px; border-radius:20px;
+  font-size:13px; font-weight:500;
+  cursor:pointer; border:1px solid var(--border);
+  background:var(--bg3); color:var(--text2);
+  font-family:'DM Sans',sans-serif;
+  transition:all 0.15s;
+}
+.action-btn:hover { border-color:var(--accent); color:var(--accent); }
+.action-btn.liked { background:var(--accent3); border-color:var(--tag-border); color:var(--accent2); }
+
+/* Comments section in story */
+.comments-section {
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:12px; margin-top:16px;
+  box-shadow:var(--shadow); overflow:hidden;
+}
+.comments-header {
+  padding:14px 20px; border-bottom:1px solid var(--border);
+  font-size:14px; font-weight:600; color:var(--text);
+  display:flex; align-items:center; gap:8px;
+}
+.comments-header .count {
+  background:var(--accent3); color:var(--accent);
+  border-radius:10px; padding:1px 8px; font-size:12px;
+}
+
+.comment-item {
+  padding:14px 20px; border-bottom:1px solid var(--border);
+  display:flex; gap:10px;
+}
+.comment-item:last-of-type { border-bottom:none; }
+.comment-avatar {
+  width:34px; height:34px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:600; flex-shrink:0;
+}
+.comment-content { flex:1; }
+.comment-head { display:flex; align-items:baseline; gap:8px; margin-bottom:5px; flex-wrap:wrap; }
+.comment-user { font-size:13px; font-weight:600; color:var(--text); }
+.comment-date { font-size:11px; color:var(--text3); }
+.comment-text { font-size:13px; color:var(--text2); line-height:1.65; }
+.comment-text em { color:var(--accent); font-style:normal; font-weight:500; }
+
+.comment-form {
+  padding:14px 20px; background:var(--bg);
+  border-top:1px solid var(--border);
+}
+.comment-form textarea {
+  width:100%; background:var(--bg3);
+  border:1px solid var(--border); border-radius:8px;
+  padding:10px 12px; font-family:'DM Sans',sans-serif;
+  font-size:13px; color:var(--text); resize:vertical; min-height:70px;
+  outline:none; transition:border-color 0.2s;
+}
+.comment-form textarea:focus { border-color:var(--accent); }
+.comment-form textarea::placeholder { color:var(--text3); }
+.comment-form-row { display:flex; justify-content:flex-end; gap:8px; margin-top:8px; }
+.btn-sm {
+  padding:6px 16px; border-radius:6px;
+  font-size:13px; font-weight:500;
+  cursor:pointer; font-family:'DM Sans',sans-serif;
+  border:1px solid var(--border); background:var(--bg3);
+  color:var(--text2); transition:all 0.15s;
+}
+.btn-sm:hover { border-color:var(--accent); color:var(--accent); }
+.btn-sm.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+.btn-sm.primary:hover { background:var(--accent2); }
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:720px){
+  .main-layout { grid-template-columns:1fr; }
+  .sidebar { display:none; }
+  .story-info-grid { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== HEADER ============================== -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-logo" onclick="showFeed()">Archivo de Voces <span>/ relatos</span></div>
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Buscar obras, autoras, fandoms, etiquetas...">
+    </div>
+    <div class="header-nav">
+      <button class="nav-btn ghost">Explorar</button>
+      <button class="nav-btn ghost">Mi cuenta</button>
+      <button class="nav-btn primary">Publicar obra</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================== FEED VIEW ============================== -->
+<div id="feed-view" class="view active">
+
+  <div class="subnav">
+    <div class="subnav-inner">
+      <div class="subnav-tab active">Feed general</div>
+      <div class="subnav-tab">Siguiendo</div>
+      <div class="subnav-tab">Nuevas obras</div>
+      <div class="subnav-tab">Actualizadas</div>
+      <div class="subnav-tab">Mejor valoradas</div>
+      <div class="subnav-tab">Colecciones</div>
+      <div class="subnav-tab">Retos activos</div>
+    </div>
+  </div>
+
+  <div class="main-layout">
+
+    <!-- FEED -->
+    <div class="feed">
+      <div class="feed-filters">
+        <div class="filter-chips">
+          <div class="chip active">Todo</div>
+          <div class="chip">Romance</div>
+          <div class="chip">Angst</div>
+          <div class="chip">Comedia</div>
+          <div class="chip">Terror</div>
+          <div class="chip">Fantasía</div>
+          <div class="chip">Canon</div>
+          <div class="chip">AU</div>
+        </div>
+        <select class="sort-select">
+          <option>Más recientes</option>
+          <option>Más kudos</option>
+          <option>Más comentarios</option>
+          <option>Mayor longitud</option>
+        </select>
+      </div>
+
+      <!-- ===== CARD 1 ===== -->
+      <div class="work-card">
+        <div class="work-card-header">
+          <div class="author-avatar" style="background:#fce8f0;color:#8b2252">MV</div>
+          <div class="work-card-meta">
+            <div class="author-line">
+              <span class="author-name">miel_y_veneno</span>
+              <span class="author-handle">@miel_y_veneno</span>
+              <span class="work-date">hace 2h</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="rating-dot rating-m" title="Maduro"></span>
+              <span class="status-badge status-complete">✓ Completa</span>
+              <span class="status-badge" style="background:#e8f0fe;color:#2a4a9a;border:1px solid #b8c8f0;">Obra única</span>
+            </div>
+          </div>
+        </div>
+        <div class="work-card-body">
+          <span class="work-title" onclick="showStory('work1')">El último verano en Atenas</span>
+          <div class="work-fandom">⚡ Mitología Griega · Reinterpretación moderna</div>
+          <div class="meta-line">
+            <span class="rating-dot rating-m"></span><span>Maduro</span>
+            <span class="sep">·</span>
+            <span>18.440 palabras</span>
+            <span class="sep">·</span>
+            <span>Español</span>
+          </div>
+          <p class="work-summary">Perséfone lleva tres años trabajando en el mismo café de barrio cuando Hades entra por la puerta equivocada buscando refugio de la lluvia. Ella lleva botas de agua y huele a tierra húmeda. Él deja propina exacta y no dice gracias. Es el inicio de algo que ninguno de los dos supo nombrar hasta que fue demasiado tarde para ignorarlo.</p>
+          <div class="work-tags">
+            <span class="tag genre">Romance</span>
+            <span class="tag genre">Modernización</span>
+            <span class="tag warn">⚠ Angst</span>
+            <span class="tag ship">Hades/Perséfone</span>
+            <span class="tag char">Perséfone</span>
+            <span class="tag char">Hades</span>
+            <span class="tag genre">Final feliz</span>
+          </div>
+        </div>
+        <div class="work-metrics">
+          <div class="metric liked"><span class="icon">❤️</span> 2.847</div>
+          <div class="metric"><span class="icon">💬</span> 341</div>
+          <div class="metric"><span class="icon">🔖</span> 1.204</div>
+          <div class="metric"><span class="icon">👁</span> 24.6k</div>
+          <div class="metric-sep"></div>
+          <button class="read-btn" onclick="showStory('work1')">Leer obra →</button>
+        </div>
+      </div>
+
+      <!-- ===== CARD 2 ===== -->
+      <div class="work-card">
+        <div class="work-card-header">
+          <div class="author-avatar" style="background:#e8f0fe;color:#2a4a9a">RL</div>
+          <div class="work-card-meta">
+            <div class="author-line">
+              <span class="author-name">ruido_lateral</span>
+              <span class="author-handle">@ruido_lateral</span>
+              <span class="work-date">hace 5h</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="rating-dot rating-t" title="Teen"></span>
+              <span class="status-badge status-wip">↻ En progreso</span>
+              <span class="status-badge" style="background:#f0e8f8;color:#7a3a9a;border:1px solid #c8a8e8;">Cap. 14/22</span>
+            </div>
+          </div>
+        </div>
+        <div class="work-card-body">
+          <span class="work-title" onclick="showStory('work2')">Sinfonía en re menor para dos fantasmas</span>
+          <div class="work-fandom">🎭 Original · Drama contemporáneo</div>
+          <div class="meta-line">
+            <span class="rating-dot rating-t"></span><span>Teen+</span>
+            <span class="sep">·</span>
+            <span>92.310 palabras</span>
+            <span class="sep">·</span>
+            <span>22 capítulos</span>
+          </div>
+          <p class="work-summary">Después de que un accidente le robe la memoria de los últimos cuatro años, Valentín regresa al Conservatorio sin recordar a Claudia ni la música que componían juntos. Claudia, que nunca se fue, tiene que decidir si enseñarle a quererla de nuevo o dejarlo construir una vida sin el peso de su historia. Nueva actualización: capítulo 14 — «Las notas que no se escriben».</p>
+          <div class="work-tags">
+            <span class="tag genre">Amnesia</span>
+            <span class="tag genre">Música</span>
+            <span class="tag warn">⚠ Angst intenso</span>
+            <span class="tag ship">Valentín/Claudia</span>
+            <span class="tag genre">Slow burn</span>
+            <span class="tag genre">Segunda oportunidad</span>
+          </div>
+        </div>
+        <div class="work-metrics">
+          <div class="metric"><span class="icon">❤️</span> 4.112</div>
+          <div class="metric"><span class="icon">💬</span> 892</div>
+          <div class="metric"><span class="icon">🔖</span> 3.440</div>
+          <div class="metric"><span class="icon">👁</span> 67.2k</div>
+          <div class="metric-sep"></div>
+          <button class="read-btn" onclick="showStory('work2')">Leer obra →</button>
+        </div>
+      </div>
+
+      <!-- ===== CARD 3 ===== -->
+      <div class="work-card">
+        <div class="work-card-header">
+          <div class="author-avatar" style="background:#f0f7ee;color:#2a5a3a">TP</div>
+          <div class="work-card-meta">
+            <div class="author-line">
+              <span class="author-name">tinta_provisional</span>
+              <span class="author-handle">@tinta_provisional</span>
+              <span class="work-date">ayer</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="rating-dot rating-g"></span>
+              <span class="status-badge status-complete">✓ Completa</span>
+            </div>
+          </div>
+        </div>
+        <div class="work-card-body">
+          <span class="work-title" onclick="showStory('work3')">Tres cosas que Andrés nunca supo decir en voz alta</span>
+          <div class="work-fandom">📺 Los Espectros (TV) · Canon divergente</div>
+          <div class="meta-line">
+            <span class="rating-dot rating-g"></span><span>General</span>
+            <span class="sep">·</span>
+            <span>4.820 palabras</span>
+            <span class="sep">·</span>
+            <span>Obra única</span>
+          </div>
+          <p class="work-summary">Andrés lleva un cuaderno donde anota las cosas que no puede decirle a Sofía. En la primera página: «me gustas». En la décima: «te extraño cuando estás en la misma habitación». En la última, arrancada: algo que nunca sabremos. Una historia sobre el silencio como idioma propio y los finales que elegimos no escribir.</p>
+          <div class="work-tags">
+            <span class="tag genre">Introspección</span>
+            <span class="tag genre">Amor no correspondido</span>
+            <span class="tag ship">Andrés/Sofía</span>
+            <span class="tag char">Andrés Vega</span>
+            <span class="tag genre">Final ambiguo</span>
+            <span class="tag genre">Formato no lineal</span>
+          </div>
+        </div>
+        <div class="work-metrics">
+          <div class="metric liked"><span class="icon">❤️</span> 1.233</div>
+          <div class="metric"><span class="icon">💬</span> 178</div>
+          <div class="metric"><span class="icon">🔖</span> 640</div>
+          <div class="metric"><span class="icon">👁</span> 9.1k</div>
+          <div class="metric-sep"></div>
+          <button class="read-btn" onclick="showStory('work3')">Leer obra →</button>
+        </div>
+      </div>
+
+      <!-- ===== CARD 4 ===== -->
+      <div class="work-card">
+        <div class="work-card-header">
+          <div class="author-avatar" style="background:#fff3e0;color:#c66a00">CZ</div>
+          <div class="work-card-meta">
+            <div class="author-line">
+              <span class="author-name">ceniza_y_sal</span>
+              <span class="author-handle">@ceniza_y_sal</span>
+              <span class="work-date">hace 2 días</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="rating-dot rating-e"></span>
+              <span class="status-badge status-hiatus">⏸ En pausa</span>
+              <span class="status-badge" style="background:#f0e8f8;color:#7a3a9a;border:1px solid #c8a8e8;">Cap. 7/?</span>
+            </div>
+          </div>
+        </div>
+        <div class="work-card-body">
+          <span class="work-title" onclick="showStory('work4')">Lo que el fuego no pudo llevarse</span>
+          <div class="work-fandom">📖 Ficción original · Terror gótico</div>
+          <div class="meta-line">
+            <span class="rating-dot rating-e"></span><span>Explícito</span>
+            <span class="sep">·</span>
+            <span>51.880 palabras</span>
+            <span class="sep">·</span>
+            <span>Capítulos abiertos</span>
+          </div>
+          <p class="work-summary">La mansión Aldecoa lleva veinte años cerrada desde el incendio que mató a tres de sus ocupantes. Cuando la herencia obliga a Lucía a pasar un mes en ella para reclamarla, descubre que las paredes guardan algo más que hollín: cada noche, los cuadros del pasillo cambian de posición y hay una puerta en el sótano que nunca aparece en el mismo lugar dos veces.</p>
+          <div class="work-tags">
+            <span class="tag genre">Terror gótico</span>
+            <span class="tag warn">⚠ Violencia</span>
+            <span class="tag warn">⚠ Horror psicológico</span>
+            <span class="tag genre">Casa encantada</span>
+            <span class="tag genre">Misterio</span>
+            <span class="tag char">Lucía Aldecoa</span>
+          </div>
+        </div>
+        <div class="work-metrics">
+          <div class="metric"><span class="icon">❤️</span> 688</div>
+          <div class="metric"><span class="icon">💬</span> 204</div>
+          <div class="metric"><span class="icon">🔖</span> 1.840</div>
+          <div class="metric"><span class="icon">👁</span> 15.3k</div>
+          <div class="metric-sep"></div>
+          <button class="read-btn" onclick="showStory('work4')">Leer obra →</button>
+        </div>
+      </div>
+
+      <!-- ===== CARD 5 ===== -->
+      <div class="work-card">
+        <div class="work-card-header">
+          <div class="author-avatar" style="background:#fce8f0;color:#8b2252">LA</div>
+          <div class="work-card-meta">
+            <div class="author-line">
+              <span class="author-name">luna_anacronica</span>
+              <span class="author-handle">@luna_anacronica</span>
+              <span class="work-date">hace 3 días</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="rating-dot rating-t"></span>
+              <span class="status-badge status-complete">✓ Completa</span>
+              <span class="status-badge" style="background:#fff8e6;color:#7a5a10;border:1px solid #e8c96a;">⭐ Destacada</span>
+            </div>
+          </div>
+        </div>
+        <div class="work-card-body">
+          <span class="work-title" onclick="showStory('work5')">Geografía del olvido</span>
+          <div class="work-fandom">🌿 Ficción original · Realismo mágico</div>
+          <div class="meta-line">
+            <span class="rating-dot rating-t"></span><span>Teen+</span>
+            <span class="sep">·</span>
+            <span>8.960 palabras</span>
+            <span class="sep">·</span>
+            <span>Obra única</span>
+          </div>
+          <p class="work-summary">En el pueblo de Villasomnia, los habitantes pierden un recuerdo por año. El cartero recuerda los nombres de las calles pero olvidó que tiene hijos. La maestra sabe leer pero no recuerda haber aprendido. Cuando Elena, forastera, llega buscando a su madre desaparecida hace doce años, descubre que el olvido de Villasomnia no es enfermedad sino deuda.</p>
+          <div class="work-tags">
+            <span class="tag genre">Realismo mágico</span>
+            <span class="tag genre">Memoria</span>
+            <span class="tag genre">Búsqueda</span>
+            <span class="tag char">Elena</span>
+            <span class="tag genre">América Latina</span>
+            <span class="tag genre">Prosa poética</span>
+          </div>
+        </div>
+        <div class="work-metrics">
+          <div class="metric liked"><span class="icon">❤️</span> 3.601</div>
+          <div class="metric"><span class="icon">💬</span> 512</div>
+          <div class="metric"><span class="icon">🔖</span> 2.110</div>
+          <div class="metric"><span class="icon">👁</span> 31.4k</div>
+          <div class="metric-sep"></div>
+          <button class="read-btn" onclick="showStory('work5')">Leer obra →</button>
+        </div>
+      </div>
+
+      <!-- Load more -->
+      <div style="text-align:center;padding:16px 0 8px">
+        <button onclick="this.textContent='Cargando...';setTimeout(()=>this.textContent='Cargar más obras',1200)"
+          style="padding:9px 28px;border-radius:20px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s"
+          onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'"
+          onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text2)'">
+          Cargar más obras
+        </button>
+      </div>
+
+    </div><!-- /feed -->
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="scard">
+        <div class="scard-title">🔥 Tendencias hoy</div>
+        <div class="scard-body">
+          <div class="trending-tag"><span class="tt-rank">1</span><span class="tt-name">Realismo mágico</span><span class="tt-count">148 obras</span></div>
+          <div class="trending-tag"><span class="tt-rank">2</span><span class="tt-name">Hades/Perséfone</span><span class="tt-count">94 obras</span></div>
+          <div class="trending-tag"><span class="tt-rank">3</span><span class="tt-name">Slow burn</span><span class="tt-count">221 obras</span></div>
+          <div class="trending-tag"><span class="tt-rank">4</span><span class="tt-name">AU moderno</span><span class="tt-count">87 obras</span></div>
+          <div class="trending-tag"><span class="tt-rank">5</span><span class="tt-name">Terror gótico</span><span class="tt-count">63 obras</span></div>
+          <div class="trending-tag"><span class="tt-rank">6</span><span class="tt-name">Amnesia</span><span class="tt-count">41 obras</span></div>
+          <div class="trending-tag"><span class="tt-rank">7</span><span class="tt-name">Final feliz garantizado</span><span class="tt-count">312 obras</span></div>
+        </div>
+      </div>
+
+      <div class="scard">
+        <div class="scard-title">✍️ Autoras destacadas</div>
+        <div class="scard-body">
+          <div class="featured-author">
+            <div class="fa-avatar" style="background:#fce8f0;color:#8b2252">MV</div>
+            <div class="fa-info"><div class="fa-name">miel_y_veneno</div><div class="fa-works">34 obras · 18.4k kudos</div></div>
+            <button class="fa-follow">Seguir</button>
+          </div>
+          <div class="featured-author">
+            <div class="fa-avatar" style="background:#e8f0fe;color:#2a4a9a">RL</div>
+            <div class="fa-info"><div class="fa-name">ruido_lateral</div><div class="fa-works">12 obras · 41.2k kudos</div></div>
+            <button class="fa-follow">Seguir</button>
+          </div>
+          <div class="featured-author">
+            <div class="fa-avatar" style="background:#f0f7ee;color:#2a5a3a">TP</div>
+            <div class="fa-info"><div class="fa-name">tinta_provisional</div><div class="fa-works">67 obras · 8.9k kudos</div></div>
+            <button class="fa-follow">Seguir</button>
+          </div>
+          <div class="featured-author">
+            <div class="fa-avatar" style="background:#fce8f0;color:#8b2252">LA</div>
+            <div class="fa-info"><div class="fa-name">luna_anacronica</div><div class="fa-works">28 obras · 22.1k kudos</div></div>
+            <button class="fa-follow">Seguir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="scard">
+        <div class="scard-title">📊 El archivo en números</div>
+        <div class="scard-body">
+          <div class="stat-row"><span class="stat-label">Obras totales</span><span class="stat-val">84.412</span></div>
+          <div class="stat-row"><span class="stat-label">Autoras registradas</span><span class="stat-val">12.840</span></div>
+          <div class="stat-row"><span class="stat-label">Comentarios</span><span class="stat-val">2.1M</span></div>
+          <div class="stat-row"><span class="stat-label">Palabras totales</span><span class="stat-val">4.4B</span></div>
+          <div class="stat-row"><span class="stat-label">Nuevas hoy</span><span class="stat-val" style="color:var(--green)">+148</span></div>
+          <div class="stat-row"><span class="stat-label">Fandoms activos</span><span class="stat-val">3.204</span></div>
+        </div>
+      </div>
+
+      <div class="scard" style="background:var(--accent3);border-color:var(--tag-border)">
+        <div class="scard-title" style="border-color:var(--tag-border);color:var(--accent)">🎯 Reto activo</div>
+        <div class="scard-body">
+          <p style="font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:10px"><strong style="color:var(--accent)">Julio sin palabras sencillas</strong> — escribe una historia donde los personajes solo se comunican con metáforas. Plazo: 31 de julio.</p>
+          <div style="font-size:11px;color:var(--tag-text);margin-bottom:10px">📝 442 participantes · ⏰ 18 días restantes</div>
+          <button style="width:100%;padding:7px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif">Participar</button>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+</div><!-- /feed-view -->
+
+<!-- ============================== STORY VIEW ============================== -->
+<div id="story-view" class="view">
+  <div style="max-width:800px;margin:0 auto;padding:20px">
+
+    <div class="story-back" onclick="showFeed()">← Volver al feed</div>
+
+    <div id="story-content">
+      <!-- Filled by JS -->
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================== JS DATA & LOGIC ============================== -->
+<script>
+const STORIES = {
+  work1: {
+    title: "El último verano en Atenas",
+    author: "miel_y_veneno",
+    avatar: "MV", avatarBg: "#fce8f0", avatarCol: "#8b2252",
+    fandom: "Mitología Griega · Reinterpretación moderna",
+    rating: "Maduro", ratingClass: "rating-m",
+    status: "Completa", statusClass: "status-complete",
+    words: "18.440", chapters: "1/1",
+    language: "Español",
+    kudos: "2.847", comments: "341", bookmarks: "1.204", hits: "24.6k",
+    tags: ["Romance","Modernización","Angst","Hades/Perséfone","Final feliz"],
+    summary: "Perséfone lleva tres años trabajando en el mismo café de barrio cuando Hades entra por la puerta equivocada buscando refugio de la lluvia. Ella lleva botas de agua y huele a tierra húmeda. Él deja propina exacta y no dice gracias. Es el inicio de algo que ninguno de los dos supo nombrar hasta que fue demasiado tarde para ignorarlo.",
+    chapters_list: ["Capítulo único — El último verano en Atenas"],
+    content: [
+      {
+        chapter: "Capítulo único",
+        chapterTitle: "El último verano en Atenas",
+        text: `<p>Empezó a llover justo cuando Perséfone estaba cambiando el rótulo del menú del día. Desde detrás del cristal vio cómo el cielo de agosto decidía, sin aviso, convertirse en octubre.</p>
+<p>Entró un hombre que no había visto nunca. Llevaba un paraguas que no había usado. Tenía la chaqueta oscura y el pelo más oscuro todavía, y miró alrededor del café con la expresión de alguien que ha llegado al lugar equivocado pero ha decidido, por razones propias, quedarse de todas formas.</p>
+<div class="separator">— ✦ —</div>
+<h3>I. Propina exacta</h3>
+<p>Pidió un café americano. Sin azúcar. Sin leche. Sin conversación, por favor, aunque eso no lo dijo con palabras, sino con la forma en que abrió el libro que llevaba y no volvió a levantar la vista hasta que Perséfone le llevó la taza.</p>
+<p><span class="thought">Gracias</span>, dijo entonces, y ella pensó que lo había dicho al libro.</p>
+<p>Dejó tres euros con setenta sobre la barra. El café costaba tres euros con setenta. Perséfone no supo si eso era señal de una mente muy ordenada o de alguien que nunca había aprendido que la propina era la forma que tenía el mundo de decir: <em>tu tiempo vale algo</em>.</p>
+<p>Al día siguiente volvió. Mismo café. Misma mesa. Mismo libro, o uno diferente, nunca lo supo. Tres euros con setenta.</p>
+<div class="separator">— ✦ —</div>
+<h3>II. Lo que huele la lluvia</h3>
+<p>La cuarta vez que vino, llovía de nuevo. Perséfone llevaba las botas de agua verdes que su madre detestaba. Él las miró. Solo un segundo, pero las miró.</p>
+<p>—¿Te gustan la lluvia? —preguntó ella, porque era martes y los martes tenía permitido hacer preguntas innecesarias.</p>
+<p>Él tardó en contestar lo suficiente como para que ella creyera que no iba a hacerlo.</p>
+<p>—Me recuerda a un lugar al que no puedo volver —dijo al final.</p>
+<p>Perséfone no preguntó más. Pero desde entonces, cada vez que llovía, le ponía el café antes de que lo pidiera.</p>
+<div class="separator">— ✦ —</div>
+<h3>III. El nombre</h3>
+<p>Su nombre era Hades. Se lo dijo en octubre, cuando el verano ya había muerto del todo y el café olía a canela sin que nadie lo hubiera pedido.</p>
+<p>—Es un nombre raro —dijo Perséfone.</p>
+<p>—Lo sé.</p>
+<p>—El mío también.</p>
+<p>Él la miró entonces, de verdad, por primera vez. Como si hasta ese momento solo hubiera estado mirando el espacio que ella ocupaba y recién ahora hubiera decidido ver a la persona dentro.</p>
+<p><span class="thought">Sí</span>, dijo. <span class="thought">Lo sé.</span></p>
+<p>Esa noche Perséfone llegó a casa y no supo qué hacer con sus manos.</p>
+<div class="separator">— ✦ —</div>
+<p>Fue en noviembre cuando él faltó por primera vez. Y en la ausencia, Perséfone descubrió lo que había estado construyendo sin darse cuenta: un hábito con cara y nombre y tres euros con setenta exactos cada mañana.</p>
+<p>Volvió tres días después. No dio explicaciones. Ella no las pidió. Pero le puso el café más caliente que nunca, como si el calor pudiera decir lo que las palabras todavía no tenían permiso de decir.</p>
+<p>Él la miró por encima de la taza. Ella sostuvo la mirada.</p>
+<p>Fue el principio del último verano de Perséfone siendo sola.</p>`
+      }
+    ],
+    comments_data: [
+      { user: "estrella_en_marte", avatarBg:"#e8f0fe", avatarCol:"#2a4a9a", av:"EM", date:"hace 1h", text:"Llevo diez minutos inmóvil después de leer la última línea. <em>«El último verano de Perséfone siendo sola»</em>. No me hablen." },
+      { user: "palabras_sin_dueño", avatarBg:"#f0f7ee", avatarCol:"#2a5a3a", av:"PD", date:"hace 3h", text:"La propina exacta como caracterización. Tres euros con setenta. Este detalle me va a perseguir. ¿Cómo describes a una persona completa en un gesto tan pequeño? La escritura de miel_y_veneno es de otro nivel." },
+      { user: "ruido_lateral", avatarBg:"#e8f0fe", avatarCol:"#2a4a9a", av:"RL", date:"hace 5h", text:"Hermana en el oficio de hacer daño emocional a las lectoras sin previo aviso. La sección de 'no supo qué hacer con sus manos' me rompió en cuatro. Mereces más que kudos, mereces un altar." },
+      { user: "hilosdeplata_22", avatarBg:"#fce8f0", avatarCol:"#8b2252", av:"HP", date:"hace 7h", text:"Llegué aquí a las 2am pensando que iba a leer algo rápido antes de dormir. Han pasado cuarenta minutos. No me arrepiento de nada." }
+    ]
+  },
+  work2: {
+    title: "Sinfonía en re menor para dos fantasmas",
+    author: "ruido_lateral",
+    avatar: "RL", avatarBg: "#e8f0fe", avatarCol: "#2a4a9a",
+    fandom: "Original · Drama contemporáneo",
+    rating: "Teen+", ratingClass: "rating-t",
+    status: "En progreso", statusClass: "status-wip",
+    words: "92.310", chapters: "14/22",
+    language: "Español",
+    kudos: "4.112", comments: "892", bookmarks: "3.440", hits: "67.2k",
+    tags: ["Amnesia","Música","Angst intenso","Valentín/Claudia","Slow burn","Segunda oportunidad"],
+    summary: "Después de que un accidente le robe la memoria de los últimos cuatro años, Valentín regresa al Conservatorio sin recordar a Claudia ni la música que componían juntos. Claudia, que nunca se fue, tiene que decidir si enseñarle a quererla de nuevo o dejarlo construir una vida sin el peso de su historia.",
+    chapters_list: [
+      "Capítulo 1 — El primer día sin memoria","Capítulo 2 — Claudia, sin historia","Capítulo 3 — Notas que no recuerdo haber escrito",
+      "Capítulo 4 — El sonido del antes","Capítulo 5 — Aprender a mentir por omisión","Capítulo 6 — Lo que no se puede desaprender",
+      "Capítulo 7 — Primer movimiento","Capítulo 8 — Disonancia","Capítulo 9 — Claudia en re menor",
+      "Capítulo 10 — El accidente en palabras ajenas","Capítulo 11 — Contrapunto","Capítulo 12 — Lo que el olvido no se llevó",
+      "Capítulo 13 — Andante","Capítulo 14 — Las notas que no se escriben"
+    ],
+    content: [
+      {
+        chapter: "Capítulo 14",
+        chapterTitle: "Las notas que no se escriben",
+        text: `<p>Valentín encontró la partitura dentro del piano.</p>
+<p>Nadie la había puesto ahí deliberadamente, o eso creyó al principio: era un cuaderno de hojas amarillentas, doblado por el lomo, metido entre las cuerdas como si alguien lo hubiera ocultado o simplemente olvidado. Tenía su letra. La reconoció antes de recordar que sabía reconocerla.</p>
+<p>En la portada, con tinta azul y la presión de alguien que escribe para no perder algo: <em>Para Claudia, que escucha lo que no digo.</em></p>
+<div class="separator">— ♩ ♩ ♩ —</div>
+<h3>Lo que la música recuerda</h3>
+<p>Había algo en la música que los médicos no le habían explicado: que la memoria del cuerpo era más vieja que la del cerebro. Que sus dedos sabían dónde ir antes de que él pudiera recordar por qué.</p>
+<p>Tocó la primera nota del cuaderno sin leerla. Solo la tocó. Y algo en su pecho, que llevaba siete meses sintiéndose ligeramente desafinado, dio un quejido silencioso y volvió al tono.</p>
+<p>Claudia estaba en el umbral de la sala de ensayo. Él no la había oído entrar. Llevaba el abrigo puesto y tenía nieve en los hombros que todavía no había sacudido, lo que significaba que llevaba ahí el tiempo suficiente para haber escuchado.</p>
+<p>—Lo compuse para ti —dijo Valentín. No como una pregunta. Como alguien que encuentra la respuesta antes de haber entendido la pregunta.</p>
+<p>Claudia no contestó. Pero se quitó el abrigo y se sentó junto a él en el banco del piano. Su hombro rozó el suyo. Y él pensó que el cuerpo, a veces, sabía cosas que la mente tardaba meses en aprender.</p>
+<div class="separator">— ♩ ♩ ♩ —</div>
+<p>Tocaron juntos hasta que se fue la luz.</p>`
+      }
+    ],
+    comments_data: [
+      { user: "tinta_provisional", avatarBg:"#f0f7ee", avatarCol:"#2a5a3a", av:"TP", date:"hace 2h", text:"«El cuerpo, a veces, sabía cosas que la mente tardaba meses en aprender». Llevo 14 capítulos esperando este momento y aun así me cogió completamente por sorpresa. Eso es escritura de verdad." },
+      { user: "luna_anacronica", avatarBg:"#fce8f0", avatarCol:"#8b2252", av:"LA", date:"hace 4h", text:"VALENTÍN ENCONTRÓ LA PARTITURA. He estado tres semanas esperando este capítulo. Me tiemblan las manos al escribir este comentario. Por favor no tardes en el 15." },
+      { user: "orilla_de_sal", avatarBg:"#fff3e0", avatarCol:"#c66a00", av:"OS", date:"hace 6h", text:"La nieve en los hombros de Claudia. El detalle de que no la sacudió porque llevaba ahí tiempo suficiente para haber escuchado. Dios. Cada cosa que escribes tiene tres capas y yo necesito leerlas todas." }
+    ]
+  },
+  work3: {
+    title: "Tres cosas que Andrés nunca supo decir en voz alta",
+    author: "tinta_provisional",
+    avatar: "TP", avatarBg: "#f0f7ee", avatarCol: "#2a5a3a",
+    fandom: "Los Espectros (TV) · Canon divergente",
+    rating: "General", ratingClass: "rating-g",
+    status: "Completa", statusClass: "status-complete",
+    words: "4.820", chapters: "1/1",
+    language: "Español",
+    kudos: "1.233", comments: "178", bookmarks: "640", hits: "9.1k",
+    tags: ["Introspección","Amor no correspondido","Andrés/Sofía","Final ambiguo","Formato no lineal"],
+    summary: "Andrés lleva un cuaderno donde anota las cosas que no puede decirle a Sofía. En la primera página: «me gustas». En la décima: «te extraño cuando estás en la misma habitación». En la última, arrancada: algo que nunca sabremos.",
+    chapters_list: ["Capítulo único"],
+    content: [
+      {
+        chapter: "Capítulo único",
+        chapterTitle: "Tres cosas que Andrés nunca supo decir en voz alta",
+        text: `<p>La primera página del cuaderno decía: <em>me gustas</em>. Con minúscula, sin punto. Como si no fuera una declaración sino una nota al margen, algo que podría haber escrito en cualquier otro cuaderno sobre cualquier otra cosa.</p>
+<p>Sofía nunca leyó el cuaderno. Esto es importante saberlo desde el principio.</p>
+<div class="separator">— · —</div>
+<h3>Primera cosa: me gustas</h3>
+<p>Lo descubrió un martes, en el momento más inconveniente posible: Sofía estaba contándole algo de su ex con una voz que indicaba que todavía le importaba, y Andrés estaba mirando la forma en que ella agitaba las manos cuando hablaba y pensando que no existía en el mundo entero un movimiento más necesario.</p>
+<p>Cuando llegó a casa escribió <em>me gustas</em> en el cuaderno y luego lo cerró. Como quien deja un secreto en el cajón y decide que ahí puede quedarse.</p>
+<div class="separator">— · —</div>
+<h3>Segunda cosa: te extraño cuando estás en la misma habitación</h3>
+<p>Esto fue más difícil de entender. Sofía estaba sentada frente a él en la biblioteca, estudiando, y Andrés miraba la parte de arriba de su cabeza y sentía algo que no se parecía a la presencia sino a su contrario: una ausencia que se movía, que respiraba, que subrayaba apuntes con rotulador naranja.</p>
+<p>Extrañaba la versión de Sofía que no tenía que guardar para sí mismo.</p>
+<p>Escribió la segunda cosa esa noche, con letra más pequeña, como si el tamaño pudiera contener lo que sentía.</p>
+<div class="separator">— · —</div>
+<h3>La página arrancada</h3>
+<p>La tercera cosa nunca la leyó nadie. Ni Sofía, ni nosotros, ni el cuaderno mismo si es que los cuadernos pueden olvidar lo que alguna vez contuvieron.</p>
+<p>Andrés arrancó esa última página un jueves de marzo, el día antes de que Sofía le dijera que se iba a vivir a otra ciudad. La arrancó antes de que eso pasara, lo que significa que hay cosas que el cuerpo sabe antes de que sucedan.</p>
+<p>Lo que decía esa página: eso es tuyo imaginarlo.</p>
+<p>A veces los finales son el espacio en blanco después de la última línea escrita.</p>`
+      }
+    ],
+    comments_data: [
+      { user: "miel_y_veneno", avatarBg:"#fce8f0", avatarCol:"#8b2252", av:"MV", date:"hace 1 día", text:"«Extrañaba la versión de Sofía que no tenía que guardar para sí mismo». Esto me lo llevé al corazón sin permiso. La página arrancada es uno de los recursos narrativos más honestos que he leído este año." },
+      { user: "versos_sin_titulo", avatarBg:"#f0e8f8", avatarCol:"#7a3a9a", av:"VS", date:"hace 1 día", text:"Que el final sea 'eso es tuyo imaginarlo' y que funcione perfectamente es un milagro que solo se consigue cuando la escritura confía completamente en su lectora. Gracias por este texto." },
+      { user: "cardamomo_y_tinta", avatarBg:"#fff3e0", avatarCol:"#c66a00", av:"CT", date:"hace 2 días", text:"Lo de 'el día antes, lo que significa que hay cosas que el cuerpo sabe antes de que sucedan' conectado con el trabajo2 de ruido_lateral sin querer... el archivo tiene sus propias sinfonías internas." }
+    ]
+  },
+  work4: {
+    title: "Lo que el fuego no pudo llevarse",
+    author: "ceniza_y_sal",
+    avatar: "CZ", avatarBg: "#fff3e0", avatarCol: "#c66a00",
+    fandom: "Ficción original · Terror gótico",
+    rating: "Explícito", ratingClass: "rating-e",
+    status: "En pausa", statusClass: "status-hiatus",
+    words: "51.880", chapters: "7/?",
+    language: "Español",
+    kudos: "688", comments: "204", bookmarks: "1.840", hits: "15.3k",
+    tags: ["Terror gótico","Violencia","Horror psicológico","Casa encantada","Misterio"],
+    summary: "La mansión Aldecoa lleva veinte años cerrada desde el incendio que mató a tres de sus ocupantes. Cuando la herencia obliga a Lucía a pasar un mes en ella para reclamarla, descubre que las paredes guardan algo más que hollín.",
+    chapters_list: [
+      "Capítulo 1 — La herencia","Capítulo 2 — Primera noche","Capítulo 3 — El pasillo de los cuadros",
+      "Capítulo 4 — Lo que encontró en el sótano","Capítulo 5 — La puerta que se mueve",
+      "Capítulo 6 — Cartas en las paredes","Capítulo 7 — El nombre del tercero"
+    ],
+    content: [
+      {
+        chapter: "Capítulo 7",
+        chapterTitle: "El nombre del tercero",
+        text: `<p>Había tres nombres en el registro del incendio. Dos los conocía: su tío Ernesto, su prima Beatriz. El tercero había sido tachado en todas las copias que Lucía había encontrado, con tinta roja y trazo firme, como si alguien hubiera querido no solo borrarlo sino enterrarlo.</p>
+<p>La carta que encontró detrás del zócalo del tercer dormitorio estaba escrita con la letra de Beatriz. Decía: <em>No pronuncies el nombre del tercero en voz alta dentro de la casa. Ella escucha.</em></p>
+<div class="separator">— ✦ —</div>
+<h3>Lo que escuchan las paredes</h3>
+<p>Esa noche los cuadros del pasillo miraban todos hacia la misma pared. Lucía lo comprobó dos veces, tres, encendiendo y apagando la linterna como si la repetición pudiera cambiar lo que veía.</p>
+<p>Eran doce retratos de familia. Todos mirando hacia la pared del fondo. Todos excepto uno: el de una mujer sin nombre en la placa, vestida de negro, con los ojos del color que tiene el agua cuando no refleja nada.</p>
+<p>Ese retrato la miraba a ella.</p>
+<p>Lucía bajó al sótano con la carta todavía en la mano y la puerta que nunca estaba en el mismo lugar apareció exactamente donde necesitaba estar, lo que era, de alguna manera, lo más aterrador de todo.</p>
+<p>Al otro lado de la puerta: una habitación que no cabía en los planos de la casa. En el centro, una silla. En la silla, el nombre del tercero escrito en el polvo, con un dedo, desde dentro.</p>`
+      }
+    ],
+    comments_data: [
+      { user: "luna_anacronica", avatarBg:"#fce8f0", avatarCol:"#8b2252", av:"LA", date:"hace 2 días", text:"«La puerta que nunca estaba en el mismo lugar apareció exactamente donde necesitaba estar». Esto es exactamente el tipo de horror que me paraliza porque no hay lógica contra la que luchar. Por favor vuelve pronto de la pausa." },
+      { user: "oscuridad_tangible", avatarBg:"#1a1a2a", avatarCol:"#9090c0", av:"OT", date:"hace 3 días", text:"La habitación que no cabe en los planos. El nombre escrito desde dentro. Llevo tres capítulos sin dormir bien y veo que no voy a empezar ahora. Gracias. Creo." }
+    ]
+  },
+  work5: {
+    title: "Geografía del olvido",
+    author: "luna_anacronica",
+    avatar: "LA", avatarBg: "#fce8f0", avatarCol: "#8b2252",
+    fandom: "Ficción original · Realismo mágico",
+    rating: "Teen+", ratingClass: "rating-t",
+    status: "Completa", statusClass: "status-complete",
+    words: "8.960", chapters: "1/1",
+    language: "Español",
+    kudos: "3.601", comments: "512", bookmarks: "2.110", hits: "31.4k",
+    tags: ["Realismo mágico","Memoria","Búsqueda","América Latina","Prosa poética"],
+    summary: "En el pueblo de Villasomnia, los habitantes pierden un recuerdo por año. Cuando Elena llega buscando a su madre desaparecida hace doce años, descubre que el olvido de Villasomnia no es enfermedad sino deuda.",
+    chapters_list: ["Capítulo único — Geografía del olvido"],
+    content: [
+      {
+        chapter: "Capítulo único",
+        chapterTitle: "Geografía del olvido",
+        text: `<p>El pueblo de Villasomnia aparecía en los mapas como un punto sin nombre entre dos ríos que tampoco tenían nombre. Para llegar había que tomar la carretera que cruzaba el monte de los pinos y luego dejarla, porque la carretera terminaba donde empezaba Villasomnia, como si el asfalto también hubiera olvidado a dónde iba.</p>
+<p>Elena llegó en octubre con una fotografía de su madre y doce años de preguntas que nadie en la ciudad había sabido responder.</p>
+<div class="separator">— · —</div>
+<h3>El cartero y los nombres</h3>
+<p>El cartero se llamaba a sí mismo El Cartero porque había olvidado su nombre tres años atrás. Sabía dónde vivía cada persona del pueblo, conocía cada calle por el ángulo de la luz a las cuatro de la tarde, pero no recordaba la palabra que lo nombraba a él.</p>
+<p>—¿Y no le importa? —preguntó Elena.</p>
+<p>—Me importó —dijo— durante el primer año. Después olvidé que me importaba.</p>
+<p>Elena pensó en los doce recuerdos que su madre habría perdido si hubiera llegado aquí. Pensó que quizás algunos de ellos eran ella.</p>
+<div class="separator">— · —</div>
+<h3>La deuda</h3>
+<p>La alcaldesa la recibió en la sala de juntas. Era una mujer de setenta años que recordaba perfectamente los hechos pero había olvidado los sentimientos: podía describir el día que murió su marido con precisión quirúrgica pero no encontraba ya el dolor que lo rodeaba. <span class="thought">Sé que lloré</span>, le dijo. <span class="thought">Pero no recuerdo cómo se llora.</span></p>
+<p>El olvido de Villasomnia, explicó, no era una enfermedad. Era un trato. Hace ciento y pico años, cuando la sequía amenazaba con matar el último cultivo, alguien en el pueblo había hecho una promesa en nombre de todos, a algo que vivía en el agua del río sin nombre. El agua a cambio de la memoria. Un recuerdo por año. Para siempre.</p>
+<p>—¿Y nadie ha intentado romper el trato? —preguntó Elena.</p>
+<p>La alcaldesa tardó en contestar. No porque no supiera la respuesta sino porque estaba intentando recordar si ya lo había olvidado.</p>
+<p>—Tu madre lo intentó —dijo al final.</p>
+<div class="separator">— · —</div>
+<p>Elena encontró a su madre al atardecer, sentada a la orilla del río sin nombre, con los pies en el agua y la mirada en un punto que Elena no podía ver.</p>
+<p>Doce recuerdos perdidos. Elena calculó, mientras caminaba hacia ella, cuáles podrían haber sido los primeros, los más fáciles de soltar: el olor de una cocina, el nombre de una canción, la textura de una bufanda específica. Y cuáles los últimos, los que se resisten: una cara, una voz, el peso de un abrazo.</p>
+<p>Su madre se volvió antes de que Elena llegara. Y en sus ojos había algo que no era reconocimiento pero tampoco era su ausencia. Era el espacio donde el reconocimiento había vivido.</p>
+<p>—Te estaba esperando —dijo su madre—. No sé por qué, pero te estaba esperando.</p>
+<p>A veces el cuerpo recuerda lo que la mente ya no puede nombrar.</p>`
+      }
+    ],
+    comments_data: [
+      { user: "miel_y_veneno", avatarBg:"#fce8f0", avatarCol:"#8b2252", av:"MV", date:"hace 3 días", text:"«No sé por qué, pero te estaba esperando». El cuerpo recuerda. Tres textos en este archivo esta semana usan esa misma idea de maneras completamente distintas y todas me rompieron. El archivo tiene su propio inconsciente colectivo." },
+      { user: "tinta_provisional", avatarBg:"#f0f7ee", avatarCol:"#2a5a3a", av:"TP", date:"hace 3 días", text:"El cartero que olvidó su nombre pero recuerda cada calle es una de las imágenes más perfectas que he leído. Realismo mágico bien hecho no explica, sugiere. Esto sugiere mundos enteros." },
+      { user: "sol_en_invierno", avatarBg:"#fff3e0", avatarCol:"#c66a00", av:"SI", date:"hace 4 días", text:"Vine por la etiqueta 'realismo mágico' y me quedé por todo lo demás. La alcaldesa que sabe que lloró pero no recuerda cómo se llora. Se me cortó la respiración." },
+      { user: "hilosdeplata_22", avatarBg:"#fce8f0", avatarCol:"#8b2252", av:"HP", date:"hace 4 días", text:"Llevo relereída tres veces y en cada lectura encuentro algo nuevo. ¿La deuda que alguien tomó 'en nombre de todos' sin preguntarles? Eso es la herencia. Eso es el trauma colectivo. Esto tiene diez capas." }
+    ]
+  }
+};
+
+let currentStory = null;
+let currentChapter = 0;
+
+function showFeed() {
+  document.getElementById('feed-view').classList.add('active');
+  document.getElementById('story-view').classList.remove('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function showStory(id) {
+  currentStory = id;
+  currentChapter = STORIES[id].chapters_list.length - 1;
+  renderStory();
+  document.getElementById('feed-view').classList.remove('active');
+  document.getElementById('story-view').classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderStory() {
+  const s = STORIES[currentStory];
+  const ch = s.content[0];
+  const totalChapters = s.chapters_list.length;
+
+  // Chapter options
+  let chOpts = s.chapters_list.map((c,i) =>
+    `<option value="${i}" ${i===currentChapter?'selected':''}>${c}</option>`
+  ).join('');
+
+  // Tags
+  let tagsHTML = s.tags.map(t => `<span class="tag genre">${t}</span>`).join('');
+
+  // Comments
+  let commentsHTML = s.comments_data.map(c => `
+    <div class="comment-item">
+      <div class="comment-avatar" style="background:${c.avatarBg};color:${c.avatarCol}">${c.av}</div>
+      <div class="comment-content">
+        <div class="comment-head">
+          <span class="comment-user">${c.user}</span>
+          <span class="comment-date">${c.date}</span>
+        </div>
+        <div class="comment-text">${c.text}</div>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('story-content').innerHTML = `
+    <div class="story-header">
+      <div class="story-meta-top">
+        <span class="rating-dot ${s.ratingClass}"></span>
+        <span class="status-badge ${s.statusClass}">${s.status === 'Completa' ? '✓' : s.status === 'En progreso' ? '↻' : '⏸'} ${s.status}</span>
+        <span class="tag genre">${s.fandom.split('·')[0].trim()}</span>
+      </div>
+      <h1 class="story-title">${s.title}</h1>
+      <div class="story-author-line">
+        por <span class="story-author-link">${s.author}</span>
+      </div>
+
+      <div class="story-summary-box">
+        <p>${s.summary}</p>
+      </div>
+
+      <div class="work-tags" style="margin:12px 0 14px">${tagsHTML}</div>
+
+      <div class="story-info-grid">
+        <div class="info-cell"><div class="info-cell-label">Palabras</div><div class="info-cell-val">${s.words}</div></div>
+        <div class="info-cell"><div class="info-cell-label">Capítulos</div><div class="info-cell-val">${s.chapters}</div></div>
+        <div class="info-cell"><div class="info-cell-label">Idioma</div><div class="info-cell-val">${s.language}</div></div>
+        <div class="info-cell"><div class="info-cell-label">Clasificación</div><div class="info-cell-val">${s.rating}</div></div>
+        <div class="info-cell"><div class="info-cell-label">Kudos</div><div class="info-cell-val">❤️ ${s.kudos}</div></div>
+        <div class="info-cell"><div class="info-cell-label">Guardadas</div><div class="info-cell-val">🔖 ${s.bookmarks}</div></div>
+      </div>
+    </div>
+
+    <div class="chapter-bar">
+      <span class="chapter-label">Capítulo:</span>
+      <select class="chapter-select" onchange="currentChapter=parseInt(this.value);renderStory()">
+        ${chOpts}
+      </select>
+      <button class="ch-nav-btn ${currentChapter===0?'disabled':''}" onclick="if(currentChapter>0){currentChapter--;renderStory()}">← Ant.</button>
+      <button class="ch-nav-btn ${currentChapter===totalChapters-1?'disabled':''}" onclick="if(currentChapter<${totalChapters-1}){currentChapter++;renderStory()}">Sig. →</button>
+    </div>
+
+    <div class="story-body">
+      <h3 style="margin-top:0;margin-bottom:20px;font-size:20px">${ch.chapterTitle}</h3>
+      ${ch.text}
+    </div>
+
+    <div class="story-footer">
+      <div class="story-actions">
+        <button class="action-btn" onclick="this.classList.toggle('liked');this.innerHTML=this.classList.contains('liked')?'❤️ Kudos dado':'🤍 Dar kudos'">🤍 Dar kudos</button>
+        <button class="action-btn">🔖 Guardar obra</button>
+        <button class="action-btn">↗ Compartir</button>
+        <button class="action-btn">⚑ Reportar</button>
+      </div>
+      <span style="font-size:12px;color:var(--text3)">¿Disfrutaste la obra? Deja un comentario ↓</span>
+    </div>
+
+    <div class="comments-section">
+      <div class="comments-header">
+        Comentarios <span class="count">${s.comments_data.length}</span>
+      </div>
+      ${commentsHTML}
+      <div class="comment-form">
+        <textarea placeholder="Escribe un comentario... (los comentarios son el oxígeno de las autoras 💕)"></textarea>
+        <div class="comment-form-row">
+          <button class="btn-sm">Cancelar</button>
+          <button class="btn-sm primary">Publicar comentario</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Chip filter toggle
+document.querySelectorAll('.chip').forEach(c => {
+  c.addEventListener('click', function() {
+    document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Subnav tabs
+document.querySelectorAll('.subnav-tab').forEach(t => {
+  t.addEventListener('click', function() {
+    document.querySelectorAll('.subnav-tab').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Follow button toggle
+document.querySelectorAll('.fa-follow').forEach(b => {
+  b.addEventListener('click', function() {
+    if(this.textContent === 'Seguir') {
+      this.textContent = 'Siguiendo';
+      this.style.background = 'var(--accent)';
+      this.style.color = '#fff';
+    } else {
+      this.textContent = 'Seguir';
+      this.style.background = 'transparent';
+      this.style.color = 'var(--accent)';
+    }
+  });
+});
+</script>
+</body>
+</html>

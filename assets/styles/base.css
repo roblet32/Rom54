@@ -1,0 +1,375 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Desktop principal */
+.desktop {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+}
+
+/* Barra de tareas */
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.start-button {
+    background: linear-gradient(45deg, #0078d4, #106ebe);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.start-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 120, 212, 0.3);
+}
+
+.taskbar-apps {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+}
+
+.taskbar-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #ccc;
+    min-width: 60px;
+}
+
+.taskbar-app:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.taskbar-app.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.taskbar-app span:first-child {
+    font-size: 20px;
+    margin-bottom: 2px;
+}
+
+.taskbar-app span:last-child {
+    font-size: 10px;
+}
+
+.system-tray {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.time {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Área de escritorio */
+.desktop-area {
+    padding: 20px;
+    height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    min-width: 80px;
+    text-align: center;
+}
+
+.desktop-icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+}
+
+.icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.icon-label {
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Ventanas */
+.windows-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 60px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.window {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    min-width: 400px;
+    min-height: 300px;
+    max-height: calc(100vh - 80px);
+    pointer-events: all;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.window-header {
+    background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    cursor: move;
+}
+
+/* Estilos específicos para la cabecera de la terminal y vscode */
+.terminal-window .window-header,
+.vscode-window .window-header {
+    background: #1c1c1c;
+    /* Fondo oscuro estilo Windows Terminal / VS Code */
+    border-bottom: 1px solid #333;
+}
+
+.terminal-window .window-title,
+.vscode-window .window-title {
+    color: #ffffff;
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+}
+
+.terminal-window .window-title {
+    color: #ffffff;
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+}
+
+.window-title {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.window-controls button {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.minimize-btn {
+    background: #ffc107;
+    color: #333;
+}
+
+.maximize-btn {
+    background: #28a745;
+    color: white;
+}
+
+.close-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.window-controls button:hover {
+    transform: scale(1.1);
+}
+
+.window-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* Sistema de Redimensionamiento */
+.resizable {
+    position: relative;
+}
+
+.resize-handle {
+    position: absolute;
+    background: transparent;
+    z-index: 1000;
+}
+
+/* Bordes horizontales */
+.resize-n,
+.resize-s {
+    height: 6px;
+    left: 0;
+    right: 0;
+    cursor: n-resize;
+}
+
+.resize-n {
+    top: 0;
+}
+
+.resize-s {
+    bottom: 0;
+}
+
+/* Bordes verticales */
+.resize-e,
+.resize-w {
+    width: 6px;
+    top: 0;
+    bottom: 0;
+    cursor: e-resize;
+}
+
+.resize-e {
+    right: 0;
+}
+
+.resize-w {
+    left: 0;
+}
+
+/* Esquinas */
+.resize-ne,
+.resize-nw,
+.resize-se,
+.resize-sw {
+    width: 8px;
+    height: 8px;
+}
+
+.resize-ne {
+    top: 0;
+    right: 0;
+    cursor: ne-resize;
+}
+
+.resize-nw {
+    top: 0;
+    left: 0;
+    cursor: nw-resize;
+}
+
+.resize-se {
+    bottom: 0;
+    right: 0;
+    cursor: se-resize;
+}
+
+.resize-sw {
+    bottom: 0;
+    left: 0;
+    cursor: sw-resize;
+}
+
+/* Efectos visuales al redimensionar */
+.resize-handle:hover {
+    background: rgba(0, 123, 255, 0.1);
+}
+
+.resize-handle:active {
+    background: rgba(0, 123, 255, 0.2);
+}
+
+/* Indicador visual durante el redimensionamiento */
+.resizing {
+    user-select: none;
+}
+
+.resizing * {
+    pointer-events: none;
+}
+
+.resizing .resize-handle {
+    pointer-events: all;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .window {
+        min-width: 300px;
+        min-height: 250px;
+    }
+
+    .taskbar-app span:last-child {
+        display: none;
+    }
+}
+
+/* Aislamiento de estilos para evitar conflictos entre aplicaciones */
+#browser-window * {
+    box-sizing: border-box;
+}
+
+/* Asegurar que las ventanas no interfieran entre sí */
+.window {
+    isolation: isolate;
+}

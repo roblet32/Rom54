@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Las Voces del Mar de Okhotsk — Archivo de Fenómenos Inexplicados</title>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0a0a0f;
+      --paper: #f0ebe0;
+      --aged: #c8b99a;
+      --rust: #7a3b2e;
+      --tide: #1a3a4a;
+      --biolum: #4af0c0;
+      --mist: rgba(200, 185, 154, 0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #07090c;
+      color: var(--paper);
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.8;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.35;
+    }
+
+    /* Deep water animated bg */
+    .ocean-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(10, 40, 60, 0.8) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 20%, rgba(5, 20, 35, 0.9) 0%, transparent 50%),
+        linear-gradient(180deg, #040810 0%, #07111a 40%, #050d15 100%);
+      z-index: -2;
+    }
+
+    /* Bioluminescent particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--biolum);
+      animation: drift linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(100vh) translateX(0px); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+    }
+
+    /* Wave lines */
+    .wave-divider {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--aged), rgba(74, 240, 192, 0.4), var(--aged), transparent);
+      margin: 3rem 0;
+      position: relative;
+    }
+
+    .wave-divider::after {
+      content: '〜 〜 〜';
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: var(--aged);
+      letter-spacing: 8px;
+      background: #07090c;
+      padding: 0 16px;
+    }
+
+    /* Layout */
+    .page-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+      position: relative;
+    }
+
+    /* Header masthead */
+    .masthead {
+      text-align: center;
+      padding: 4rem 0 2rem;
+      border-bottom: 1px solid rgba(200, 185, 154, 0.2);
+      margin-bottom: 4rem;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    .masthead-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: var(--biolum);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0.7;
+    }
+
+    .masthead-title {
+      font-family: 'IM Fell English', serif;
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--aged);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* Article header */
+    .article-header {
+      margin-bottom: 3rem;
+      animation: riseUp 1.5s ease forwards;
+      animation-delay: 0.5s;
+      opacity: 0;
+    }
+
+    .article-category {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--rust);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .article-title {
+      font-family: 'IM Fell English', serif;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.15;
+      color: var(--paper);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .article-title em {
+      font-style: normal;
+      color: var(--biolum);
+    }
+
+    .article-subtitle {
+      font-size: 20px;
+      color: var(--aged);
+      font-style: italic;
+      font-weight: 300;
+      border-left: 2px solid var(--rust);
+      padding-left: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .article-meta {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      color: rgba(200, 185, 154, 0.5);
+      letter-spacing: 2px;
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .article-meta span { display: flex; align-items: center; gap: 6px; }
+    .article-meta .dot { color: var(--biolum); }
+
+    /* Lead image */
+    .lead-image {
+      width: 100%;
+      height: 380px;
+      margin: 2.5rem 0;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(200, 185, 154, 0.15);
+      animation: riseUp 1.5s ease forwards;
+      animation-delay: 0.8s;
+      opacity: 0;
+    }
+
+    .lead-image-inner {
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 70%, rgba(0, 60, 80, 0.9), transparent 70%),
+        radial-gradient(ellipse 40% 30% at 30% 40%, rgba(74, 240, 192, 0.08), transparent),
+        radial-gradient(ellipse 30% 40% at 70% 60%, rgba(74, 240, 192, 0.06), transparent),
+        linear-gradient(180deg, #040d15 0%, #0a2535 50%, #06131c 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+    }
+
+    /* Animated "water" in image */
+    .water-effect {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .water-layer {
+      position: absolute;
+      width: 200%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 28px,
+        rgba(74, 240, 192, 0.015) 29px,
+        rgba(74, 240, 192, 0.015) 30px
+      );
+      animation: waterMove 8s linear infinite;
+    }
+
+    .water-layer:nth-child(2) {
+      animation-duration: 12s;
+      animation-direction: reverse;
+      opacity: 0.5;
+    }
+
+    @keyframes waterMove {
+      0% { transform: translateX(0) skewX(-2deg); }
+      100% { transform: translateX(-50%) skewX(-2deg); }
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .glow-1 { width: 200px; height: 200px; background: rgba(74, 240, 192, 0.07); bottom: 20%; left: 10%; }
+    .glow-2 { width: 150px; height: 150px; background: rgba(74, 240, 192, 0.05); top: 20%; right: 20%; animation-delay: 2s; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    .lead-image-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(transparent, rgba(4, 8, 16, 0.95));
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: rgba(200, 185, 154, 0.6);
+      letter-spacing: 2px;
+    }
+
+    /* Body text */
+    .article-body {
+      animation: riseUp 1.5s ease forwards;
+      animation-delay: 1s;
+      opacity: 0;
+    }
+
+    .article-body p {
+      margin-bottom: 1.8rem;
+      color: rgba(240, 235, 224, 0.85);
+      font-size: 18px;
+      font-weight: 300;
+    }
+
+    .article-body p:first-child::first-letter {
+      font-family: 'IM Fell English', serif;
+      font-size: 5rem;
+      float: left;
+      line-height: 0.75;
+      margin: 0.1em 0.12em 0 0;
+      color: var(--biolum);
+      opacity: 0.8;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      margin: 3rem -3rem;
+      padding: 2.5rem 3rem;
+      border-top: 1px solid rgba(74, 240, 192, 0.2);
+      border-bottom: 1px solid rgba(74, 240, 192, 0.2);
+      background: rgba(74, 240, 192, 0.02);
+      position: relative;
+    }
+
+    .pull-quote::before {
+      content: '"';
+      font-family: 'IM Fell English', serif;
+      font-size: 8rem;
+      color: var(--biolum);
+      opacity: 0.15;
+      position: absolute;
+      top: -1rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+
+    .pull-quote p {
+      font-family: 'IM Fell English', serif;
+      font-size: clamp(18px, 2.5vw, 24px) !important;
+      font-style: italic;
+      color: var(--paper) !important;
+      line-height: 1.6;
+      margin-bottom: 0.8rem !important;
+    }
+
+    .pull-quote cite {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--aged);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Classified box */
+    .classified-box {
+      margin: 3rem 0;
+      padding: 2rem;
+      border: 1px solid rgba(122, 59, 46, 0.5);
+      background: rgba(122, 59, 46, 0.05);
+      position: relative;
+    }
+
+    .classified-box::before {
+      content: '⬛ CLASIFICADO — ACCESO RESTRINGIDO';
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--rust);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .classified-box p {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      color: rgba(200, 185, 154, 0.7) !important;
+      line-height: 1.9;
+      letter-spacing: 0.5px;
+    }
+
+    /* Coordinates section */
+    .coordinates {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin: 2.5rem 0;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    .coord-cell {
+      background: rgba(200, 185, 154, 0.04);
+      padding: 1rem 1.5rem;
+      border: 1px solid rgba(200, 185, 154, 0.08);
+    }
+
+    .coord-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: rgba(200, 185, 154, 0.4);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .coord-value {
+      font-size: 14px;
+      color: var(--biolum);
+    }
+
+    /* Footer */
+    .article-footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(200, 185, 154, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      padding: 4px 10px;
+      border: 1px solid rgba(200, 185, 154, 0.2);
+      color: rgba(200, 185, 154, 0.5);
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--biolum);
+      color: var(--biolum);
+    }
+
+    .footer-nav {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      color: var(--rust);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: fixed;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 100;
+    }
+
+    .scroll-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(200, 185, 154, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .scroll-dot.active {
+      background: var(--biolum);
+      box-shadow: 0 0 8px var(--biolum);
+      height: 20px;
+      border-radius: 2px;
+    }
+
+    /* Flicker text */
+    .flicker {
+      animation: flicker 8s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 95%, 100% { opacity: 1; }
+      96% { opacity: 0.3; }
+      97% { opacity: 1; }
+      98% { opacity: 0.4; }
+      99% { opacity: 1; }
+    }
+
+    /* Highlight */
+    .highlight {
+      color: var(--biolum);
+      opacity: 0.9;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Redacted text effect */
+    .redacted {
+      background: rgba(200, 185, 154, 0.15);
+      color: transparent;
+      user-select: none;
+      border-radius: 2px;
+      transition: all 0.5s ease;
+      cursor: pointer;
+    }
+
+    .redacted:hover {
+      background: transparent;
+      color: var(--rust);
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .pull-quote { margin: 2rem -1rem; }
+      .coordinates { grid-template-columns: 1fr; }
+      .scroll-indicator { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ocean-bg"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- Scroll dots -->
+  <div class="scroll-indicator">
+    <div class="scroll-dot active"></div>
+    <div class="scroll-dot"></div>
+    <div class="scroll-dot"></div>
+    <div class="scroll-dot"></div>
+    <div class="scroll-dot"></div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-label">Archivo de Fenómenos Inexplicados · Volumen XII</div>
+      <div class="masthead-title flicker">El Observador de lo Profundo</div>
+    </header>
+
+    <!-- Article Header -->
+    <div class="article-header">
+      <div class="article-category">Fenómenos Marinos · Caso No. 0047-RU</div>
+      <h1 class="article-title">Las <em>Voces</em> del Mar de Ojotsk</h1>
+      <p class="article-subtitle">
+        Durante tres semanas de octubre de 1987, los pescadores de la isla de Iturup escucharon desde las profundidades un sonido que la ciencia todavía no ha podido explicar.
+      </p>
+      <div class="article-meta">
+        <span><span class="dot">◆</span> I. Volkov — Corresponsal en las Islas Kuriles</span>
+        <span><span class="dot">◆</span> Octubre, 1987 / Reclasificado 2019</span>
+        <span><span class="dot">◆</span> Tiempo de lectura: 9 min</span>
+      </div>
+    </div>
+
+    <!-- Lead Image -->
+    <div class="lead-image">
+      <div class="water-effect">
+        <div class="water-layer"></div>
+        <div class="water-layer"></div>
+      </div>
+      <div class="glow-orb glow-1"></div>
+      <div class="glow-orb glow-2"></div>
+      <div class="lead-image-inner"></div>
+      <div class="lead-image-caption">
+        FOTOGRAFÍA CLASIFICADA — MAR DE OJOTSK, COSTA NORTE DE ITURUP — OCT. 14, 1987 · FUENTE: ARCHIVO NAVAL SOVIÉTICO
+      </div>
+    </div>
+
+    <!-- Article Body -->
+    <div class="article-body">
+
+      <p>
+        La primera vez que Dmitri Karev escuchó el sonido, pensó que era el viento atrapado en los acantilados de basalto. Era la madrugada del 3 de octubre de 1987, y su barca se encontraba a unos dos kilómetros de la costa norte de la isla de Iturup, la más extensa del archipiélago de las Kuriles. El Mar de Ojotsk estaba en calma absoluta. No había viento.
+      </p>
+
+      <div class="coordinates">
+        <div class="coord-cell">
+          <div class="coord-label">Latitud</div>
+          <div class="coord-value">45°28'12" N</div>
+        </div>
+        <div class="coord-cell">
+          <div class="coord-label">Longitud</div>
+          <div class="coord-value">148°52'44" E</div>
+        </div>
+        <div class="coord-cell">
+          <div class="coord-label">Profundidad estimada</div>
+          <div class="coord-value">~3.400 m</div>
+        </div>
+        <div class="coord-cell">
+          <div class="coord-label">Duración del evento</div>
+          <div class="coord-value">23 noches</div>
+        </div>
+      </div>
+
+      <p>
+        Karev describió el sonido como <span class="highlight">"una respiración"</span>: rítmica, profunda, con una frecuencia tan baja que más que oírse se sentía en el pecho. Otros pescadores de la aldea de Rybatskoye confirmaron haberlo escuchado en noches distintas. Todos coincidían en un detalle perturbador: el sonido parecía seguirlos. Se desplazaba bajo el agua a la misma velocidad que sus embarcaciones.
+      </p>
+
+      <div class="pull-quote">
+        <p>"No era una ballena. No era el vapor de los volcanes submarinos. Era algo que sabía que estábamos ahí. Algo que nos observaba desde abajo."</p>
+        <cite>— Dmitri Karev, pescador de Iturup · Testimonio recogido en noviembre de 1987</cite>
+      </div>
+
+      <p>
+        El Instituto Oceanográfico de Vladivostok envió un equipo de tres investigadores en la segunda semana de octubre. Instalaron hidrófonos a distintas profundidades y registraron durante seis noches consecutivas. Los datos obtenidos mostraban una <span class="highlight">pulsación de baja frecuencia</span> —entre 17 y 22 Hz— que no correspondía a ninguna fuente geológica conocida en la región. Tampoco coincidía con los patrones de vocalización de ninguna especie marina catalogada en el Pacífico norte.
+      </p>
+
+      <div class="wave-divider"></div>
+
+      <p>
+        Lo verdaderamente desconcertante llegó la noche del 19 de octubre. El hidrógrafo Yuri Morozov registró en su diario de campo que la señal <span class="highlight">cambió de patrón</span> durante cuarenta minutos: en lugar de la pulsación regular, comenzó a emitir secuencias que variaban en longitud. El Dr. Sergei Antonov, especialista en bioacústica del equipo, señaló que la variabilidad de las secuencias era estadísticamente incompatible con un origen geofísico. <span class="redacted" title="Pasa el cursor para revelar">Mencionó la posibilidad de que se tratara de una forma de comunicación antes de que sus notas fueran confiscadas por autoridades navales.</span>
+      </p>
+
+      <div class="classified-box">
+        <p>
+          INFORME TÉCNICO Nº 87-OK-114 · ARMADA SOVIÉTICA · FLOTA DEL PACÍFICO<br><br>
+          Los registros acústicos del período 03–26.10.1987 en las coordenadas [REDACTADO] han sido clasificados bajo el Nivel 4 de seguridad naval. Los investigadores del equipo Vladivostok-3 han firmado acuerdos de confidencialidad. Los hidrófonos instalados en el punto [REDACTADO] dejaron de transmitir el día 22 de octubre sin causa técnica determinada. El equipo fue recuperado parcialmente el día 27. Observación: los cables de los sensores más profundos presentaban marcas de [REDACTADO] de origen no determinado.<br><br>
+          ESTADO DEL CASO: ABIERTO.
+        </p>
+      </div>
+
+      <p>
+        El fenómeno cesó de forma tan abrupta como comenzó. La última grabación data del 26 de octubre a las 3:17 de la madrugada. Desde entonces, el Mar de Ojotsk frente a la costa de Iturup no ha vuelto a emitir ninguna señal similar. Los pescadores de Rybatskoye, sin embargo, juran que en los años siguientes el comportamiento de los peces en esa zona cambió: ciertas especies que antes abundaban en las aguas costeras dejaron de acercarse a la orilla durante el mes de octubre. Ningún estudio oficial ha investigado esta conexión.
+      </p>
+
+      <p>
+        En 2019, un conjunto de documentos navales soviéticos fue parcialmente desclasificado como parte de un acuerdo de transparencia histórica entre Rusia y el Instituto Internacional de Oceanografía. Entre ellos figuraba una única página del informe 87-OK-114. El resto de las páginas —<span class="highlight">cuarenta y siete en total</span>— continúan clasificadas. La página disponible contiene una sola frase legible, al margen, escrita a mano: <em>"No hemos podido determinar qué — o quién — respondía."</em>
+      </p>
+
+      <div class="wave-divider"></div>
+
+      <p style="font-family: 'IM Fell English', serif; font-style: italic; color: var(--aged); font-size: 16px; text-align: center;">
+        El Mar de Ojotsk alcanza profundidades de hasta 3.916 metros. Menos del 5% de sus fondos ha sido explorado con tecnología moderna.
+      </p>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="article-footer">
+      <div class="footer-tags">
+        <span class="tag">Bioacústica</span>
+        <span class="tag">Islas Kuriles</span>
+        <span class="tag">URSS</span>
+        <span class="tag">Anomalías marinas</span>
+        <span class="tag">Caso abierto</span>
+      </div>
+      <div class="footer-nav">← Archivo de casos</div>
+    </div>
+
+  </div>
+
+  <script>
+    // Generate bioluminescent particles
+    const container = document.getElementById('particles');
+    const count = 35;
+
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      const size = Math.random() * 3 + 1;
+      p.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${Math.random() * 100}%;
+        animation-duration: ${Math.random() * 20 + 15}s;
+        animation-delay: ${Math.random() * 20}s;
+        filter: blur(${Math.random() > 0.6 ? 1 : 0}px);
+        box-shadow: 0 0 ${size * 3}px rgba(74, 240, 192, 0.8);
+      `;
+      container.appendChild(p);
+    }
+
+    // Scroll dots
+    const dots = document.querySelectorAll('.scroll-dot');
+    window.addEventListener('scroll', () => {
+      const progress = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+      const active = Math.min(Math.floor(progress * dots.length), dots.length - 1);
+      dots.forEach((d, i) => d.classList.toggle('active', i === active));
+    });
+
+    // Subtle parallax on ocean bg
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      document.querySelector('.ocean-bg').style.transform = `translateY(${y * 0.3}px)`;
+    });
+  </script>
+</body>
+</html>

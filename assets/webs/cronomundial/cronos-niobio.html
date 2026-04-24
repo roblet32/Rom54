@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRONOS MUNDIAL — Ciencia · El niobio, el metal silencioso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;0,8..60,700;0,8..60,900;1,8..60,300;1,8..60,600;1,8..60,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --white: #ffffff;
+      --off-white: #f8f7f4;
+      --paper: #f2f0eb;
+      --light-gray: #e8e5de;
+      --mid-gray: #9e9b94;
+      --dark-gray: #3a3830;
+      --ink: #1a1915;
+      --red-alert: #cc2200;
+      --blue-nav: #0c2340;
+      /* Science section accent — deep teal/green */
+      --sci: #0a7a5a;
+      --sci-light: #e6f4ef;
+      --sci-mid: #1aaa7a;
+      --sci-glow: #00e8a0;
+      --sci-dark: #064a36;
+      --amber: #d4820a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--off-white); color: var(--ink); font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 1.6; }
+    a { color: var(--sci); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── UTIL BAR ── */
+    .util-bar { background: var(--ink); color: rgba(255,255,255,.5); font-size: 11px; letter-spacing: .5px; padding: 6px 40px; display: flex; justify-content: space-between; align-items: center; }
+    .util-right { display: flex; gap: 20px; }
+
+    /* ── MASTHEAD ── */
+    .masthead { background: var(--white); border-bottom: 3px solid var(--ink); padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-family: 'Source Serif 4', serif; font-size: 38px; font-weight: 900; color: var(--ink); letter-spacing: -1.5px; line-height: 1; text-transform: uppercase; }
+    .logo span { color: var(--red-alert); }
+    .logo-tagline { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--mid-gray); margin-top: 4px; }
+    .masthead-meta { text-align: right; font-size: 11.5px; color: var(--mid-gray); line-height: 1.7; }
+    .masthead-meta strong { color: var(--dark-gray); }
+
+    /* ── NAV ── */
+    nav { background: var(--blue-nav); padding: 0 40px; display: flex; overflow-x: auto; }
+    nav a { color: rgba(255,255,255,.7); font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 13px 18px; display: block; white-space: nowrap; transition: background .2s, color .2s; text-decoration: none; }
+    nav a:hover { background: rgba(255,255,255,.1); color: white; }
+    nav a.active { background: rgba(255,255,255,.1); color: white; border-bottom: 3px solid var(--sci-glow); }
+
+    /* ── SCIENCE SECTION STRIP ── */
+    .sci-strip { background: var(--sci-dark); color: white; padding: 10px 40px; display: flex; align-items: center; gap: 20px; }
+    .sci-strip-badge { background: var(--sci-glow); color: var(--sci-dark); font-weight: 700; font-size: 10px; letter-spacing: 2px; padding: 3px 10px; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; flex-shrink: 0; }
+    .sci-strip-links { display: flex; gap: 0; overflow-x: auto; }
+    .sci-strip-links a { color: rgba(255,255,255,.55); font-size: 11.5px; padding: 0 16px; border-right: 1px solid rgba(255,255,255,.1); white-space: nowrap; transition: color .2s; text-decoration: none; }
+    .sci-strip-links a:hover, .sci-strip-links a.cur { color: var(--sci-glow); }
+
+    /* ── PROGRESS BAR ── */
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--sci-mid); z-index: 9999; width: 0%; transition: width .1s; }
+
+    /* ── PAGE ── */
+    .page { max-width: 1240px; margin: 0 auto; padding: 40px 40px 60px; }
+    .layout { display: grid; grid-template-columns: 1fr 300px; gap: 50px; align-items: start; }
+
+    /* ── ARTICLE HEADER ── */
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .badge { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 5px 12px; font-family: 'IBM Plex Mono', monospace; }
+    .badge-sci { background: var(--sci-light); color: var(--sci); }
+    .badge-elem { background: var(--sci-dark); color: var(--sci-glow); }
+    .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 12px; }
+
+    h1.title { font-family: 'Source Serif 4', serif; font-size: clamp(30px,4.5vw,56px); font-weight: 900; line-height: 1.05; color: var(--ink); letter-spacing: -.5px; margin-bottom: 20px; }
+    h1.title em { font-style: italic; color: var(--sci); }
+
+    .deck { font-family: 'Source Serif 4', serif; font-size: 19px; font-weight: 300; line-height: 1.55; color: var(--dark-gray); margin-bottom: 24px; border-left: 4px solid var(--sci-mid); padding-left: 18px; }
+
+    .byline { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--light-gray); border-bottom: 1px solid var(--light-gray); margin-bottom: 28px; font-size: 12.5px; color: var(--dark-gray); flex-wrap: wrap; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 700; flex-shrink: 0; background: linear-gradient(135deg, var(--sci-dark), var(--sci)); }
+    .byline-name { font-weight: 600; color: var(--ink); }
+    .byline-loc { display: flex; align-items: center; gap: 5px; background: var(--sci-light); padding: 4px 10px; font-size: 11px; font-weight: 500; color: var(--sci); margin-left: auto; }
+
+    /* SHARE */
+    .share { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--light-gray); margin-bottom: 28px; flex-wrap: wrap; }
+    .share-lbl { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); font-family: 'IBM Plex Mono', monospace; }
+    .sbtn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; font-size: 11.5px; font-weight: 600; border: 1.5px solid var(--light-gray); color: var(--dark-gray); cursor: pointer; transition: all .2s; text-decoration: none; }
+    .sbtn:hover { border-color: var(--sci); background: var(--sci); color: white; }
+
+    /* ── HERO — Periodic table aesthetic ── */
+    .hero { background: var(--sci-dark); position: relative; overflow: hidden; margin-bottom: 8px; display: grid; grid-template-columns: 1fr 1fr; min-height: 380px; }
+
+    /* Animated grid background */
+    .hero-bg { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,232,160,.06) 39px, rgba(0,232,160,.06) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,232,160,.06) 39px, rgba(0,232,160,.06) 40px); }
+    .hero-glow { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(0,232,160,.12) 0%, transparent 70%); top: -100px; left: -50px; animation: glowPulse 4s ease-in-out infinite; }
+    @keyframes glowPulse { 0%,100%{transform:scale(1);opacity:.8} 50%{transform:scale(1.15);opacity:1} }
+
+    /* BIG periodic table element box */
+    .element-box-wrap { display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; padding: 40px; }
+    .element-box { width: 200px; height: 200px; border: 2px solid var(--sci-glow); background: rgba(0,232,160,.05); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; animation: elemFloat 3s ease-in-out infinite; }
+    @keyframes elemFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .elem-number { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--sci-glow); opacity: .7; position: absolute; top: 12px; left: 16px; }
+    .elem-symbol { font-family: 'Source Serif 4', serif; font-size: 80px; font-weight: 900; color: var(--sci-glow); line-height: 1; text-shadow: 0 0 40px rgba(0,232,160,.4); }
+    .elem-name { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 3px; color: rgba(255,255,255,.6); text-transform: uppercase; margin-top: 4px; }
+    .elem-mass { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(0,232,160,.5); position: absolute; bottom: 12px; right: 12px; }
+    /* Corner decorations */
+    .elem-corner { position: absolute; width: 12px; height: 12px; border-color: rgba(0,232,160,.4); border-style: solid; }
+    .ec-tl { top: -2px; left: -2px; border-width: 2px 0 0 2px; }
+    .ec-tr { top: -2px; right: -2px; border-width: 2px 2px 0 0; }
+    .ec-bl { bottom: -2px; left: -2px; border-width: 0 0 2px 2px; }
+    .ec-br { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; }
+
+    /* Hero right: properties */
+    .hero-props { position: relative; z-index: 2; padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; gap: 18px; border-left: 1px solid rgba(0,232,160,.15); }
+    .hero-props-title { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(0,232,160,.5); margin-bottom: 4px; }
+    .prop-row { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .prop-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .prop-key { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(255,255,255,.4); letter-spacing: 1px; text-transform: uppercase; }
+    .prop-val { font-family: 'Source Serif 4', serif; font-size: 16px; font-weight: 700; color: white; }
+    .prop-val.accent { color: var(--sci-glow); }
+
+    figcaption { font-size: 11.5px; color: var(--mid-gray); padding: 8px 0 20px; font-style: italic; border-bottom: 1px solid var(--light-gray); margin-bottom: 28px; }
+
+    /* ── BODY ── */
+    .body p { font-family: 'Source Serif 4', serif; font-size: 18px; line-height: 1.85; color: #252219; margin-bottom: 26px; }
+    .body p:first-child::first-letter { font-size: 4.2em; font-weight: 900; line-height: .78; float: left; margin-right: 8px; margin-top: 6px; color: var(--sci); font-family: 'Source Serif 4', serif; }
+    .body h2 { font-family: 'Source Serif 4', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 44px 0 18px; padding-top: 28px; border-top: 2px solid var(--light-gray); }
+    .body h2 em { font-style: italic; color: var(--sci); }
+
+    /* PULL QUOTE */
+    .pq { margin: 36px 0; padding: 28px 32px; border-top: 3px solid var(--sci); border-bottom: 1px solid var(--light-gray); background: var(--sci-light); }
+    .pq p { font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 600; font-style: italic; line-height: 1.4; color: var(--sci-dark); margin: 0 0 10px; }
+    .pq p::first-letter { all: unset; }
+    .pq cite { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: var(--sci); font-style: normal; display: block; text-transform: uppercase; }
+
+    /* INFOBOX */
+    .infobox { background: var(--paper); border: 1px solid var(--light-gray); border-left: 4px solid var(--sci); padding: 24px 26px; margin: 36px 0; }
+    .infobox-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--sci); margin-bottom: 16px; }
+    .infobox table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .infobox tr { border-bottom: 1px solid var(--light-gray); }
+    .infobox tr:last-child { border-bottom: none; }
+    .infobox td { padding: 8px 4px; vertical-align: top; font-family: 'IBM Plex Sans', sans-serif; }
+    .infobox td:first-child { color: var(--mid-gray); font-size: 11px; width: 40%; padding-right: 12px; padding-top: 10px; }
+    .infobox td:last-child { font-weight: 500; color: var(--dark-gray); }
+
+    /* ── COMPARISON VISUAL: Niobium vs Others ── */
+    .compare-block { background: var(--ink); padding: 32px; margin: 36px 0; }
+    .compare-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--sci-glow); margin-bottom: 24px; }
+    .compare-row { margin-bottom: 18px; }
+    .compare-label { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .c-name { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: rgba(255,255,255,.6); letter-spacing: 1px; }
+    .c-val { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; }
+    .bar-track { height: 10px; background: rgba(255,255,255,.07); border-radius: 1px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 1px; animation: barGrow .8s ease both; }
+    @keyframes barGrow { from{width:0} }
+    .compare-note { font-size: 11px; color: rgba(255,255,255,.35); margin-top: 16px; font-family: 'IBM Plex Mono', monospace; }
+
+    /* ── ECO METRICS GRID ── */
+    .eco-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 36px 0; }
+    .eco-card { background: var(--sci-dark); color: white; padding: 28px 22px; position: relative; overflow: hidden; transition: transform .2s; cursor: default; }
+    .eco-card:hover { transform: translateY(-3px); }
+    .eco-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--sci-glow), var(--sci-mid)); }
+    .eco-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+    .eco-metric { font-family: 'Source Serif 4', serif; font-size: 36px; font-weight: 900; color: var(--sci-glow); line-height: 1; }
+    .eco-unit { font-size: 13px; color: rgba(255,255,255,.5); margin-bottom: 8px; }
+    .eco-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(0,232,160,.6); margin-bottom: 10px; }
+    .eco-desc { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.55; }
+
+    /* ── CHIP DIAGRAM ── */
+    .chip-section { background: #08100e; border: 1px solid rgba(0,232,160,.15); margin: 36px 0; overflow: hidden; }
+    .chip-head { background: rgba(0,232,160,.08); padding: 12px 20px; border-bottom: 1px solid rgba(0,232,160,.12); display: flex; justify-content: space-between; align-items: center; }
+    .chip-head-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--sci-glow); }
+    .chip-head span { font-size: 10px; color: rgba(0,232,160,.4); font-family: 'IBM Plex Mono', monospace; }
+    .chip-body { padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    /* Stylized chip SVG area */
+    .chip-visual { aspect-ratio: 1; max-width: 220px; position: relative; margin: 0 auto; }
+    .chip-outer { width: 100%; aspect-ratio: 1; border: 2px solid rgba(0,232,160,.3); position: relative; display: flex; align-items: center; justify-content: center; }
+    /* Chip legs */
+    .chip-leg { position: absolute; background: rgba(0,232,160,.35); }
+    .chip-leg.top, .chip-leg.bot { width: 4px; height: 14px; }
+    .chip-leg.lft, .chip-leg.rgt { width: 14px; height: 4px; }
+    .chip-inner { width: 60%; aspect-ratio: 1; background: rgba(0,232,160,.06); border: 1px solid rgba(0,232,160,.25); display: flex; align-items: center; justify-content: center; position: relative; }
+    .chip-core { width: 40%; aspect-ratio: 1; background: radial-gradient(circle, rgba(0,232,160,.25), rgba(0,232,160,.05)); border: 1px solid rgba(0,232,160,.5); display: flex; align-items: center; justify-content: center; }
+    .chip-symbol { font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 900; color: var(--sci-glow); text-shadow: 0 0 15px rgba(0,232,160,.6); animation: glowPulse 2s infinite; }
+    /* Grid lines inside chip */
+    .chip-grid { position: absolute; inset: 4px; background-image: repeating-linear-gradient(0deg, transparent, transparent 9px, rgba(0,232,160,.08) 9px, rgba(0,232,160,.08) 10px), repeating-linear-gradient(90deg, transparent, transparent 9px, rgba(0,232,160,.08) 9px, rgba(0,232,160,.08) 10px); }
+
+    .chip-props { display: flex; flex-direction: column; gap: 14px; }
+    .cp-item { border-left: 2px solid rgba(0,232,160,.3); padding-left: 14px; }
+    .cp-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sci-glow); opacity: .7; margin-bottom: 4px; }
+    .cp-desc { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.5; }
+
+    /* ── CONFLICT CALLOUT ── */
+    .conflict-callout { background: #1a0e00; border: 1px solid rgba(212,130,10,.3); border-left: 4px solid var(--amber); padding: 22px 24px; margin: 36px 0; display: flex; gap: 16px; }
+    .cc-icon { font-size: 24px; flex-shrink: 0; }
+    .cc-body { font-size: 14px; color: rgba(255,220,160,.75); line-height: 1.65; }
+    .cc-body strong { color: var(--amber); display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; font-family: 'IBM Plex Mono', monospace; }
+    .cc-body a { color: var(--amber); font-weight: 600; }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 26px; }
+    .widget { background: var(--white); border: 1px solid var(--light-gray); }
+    .whead { background: var(--ink); color: white; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; padding: 10px 16px; }
+    .whead.green { background: var(--sci-dark); color: var(--sci-glow); }
+
+    /* ELEMENT MINI CARD */
+    .elem-mini { background: var(--sci-dark); padding: 20px; display: flex; flex-direction: column; align-items: center; }
+    .em-box { width: 80px; height: 80px; border: 1.5px solid var(--sci-glow); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; margin-bottom: 16px; }
+    .em-num { position: absolute; top: 5px; left: 7px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: rgba(0,232,160,.6); }
+    .em-sym { font-family: 'Source Serif 4', serif; font-size: 36px; font-weight: 900; color: var(--sci-glow); line-height: 1; }
+    .em-name { font-family: 'IBM Plex Mono', monospace; font-size: 7px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(0,232,160,.5); }
+    .em-info { width: 100%; }
+    .em-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid rgba(0,232,160,.1); font-size: 12px; }
+    .em-row:last-child { border-bottom: none; }
+    .em-key { color: rgba(255,255,255,.4); font-size: 10px; font-family: 'IBM Plex Mono', monospace; letter-spacing: .5px; }
+    .em-val { color: white; font-weight: 500; }
+
+    /* WHERE IS IT FOUND */
+    .location-item { padding: 13px 16px; border-bottom: 1px solid var(--light-gray); display: flex; align-items: center; gap: 12px; }
+    .location-item:last-child { border-bottom: none; }
+    .loc-flag { font-size: 22px; flex-shrink: 0; }
+    .loc-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .loc-pct { font-size: 11px; color: var(--mid-gray); }
+    .loc-bar { height: 4px; background: var(--light-gray); margin-top: 5px; border-radius: 2px; overflow: hidden; }
+    .loc-fill { height: 100%; background: linear-gradient(90deg, var(--sci), var(--sci-glow)); border-radius: 2px; }
+
+    /* DID YOU KNOW */
+    .fact-item { padding: 14px 16px; border-bottom: 1px solid var(--light-gray); }
+    .fact-item:last-child { border-bottom: none; }
+    .fact-num { font-family: 'Source Serif 4', serif; font-size: 32px; font-weight: 900; color: var(--sci); line-height: 1; }
+    .fact-unit { font-size: 11px; color: var(--mid-gray); margin-bottom: 4px; }
+    .fact-desc { font-size: 13px; color: var(--dark-gray); line-height: 1.5; }
+
+    /* RELATED */
+    .rel { padding: 12px 16px; border-bottom: 1px solid var(--light-gray); display: flex; gap: 12px; align-items: flex-start; cursor: pointer; transition: background .2s; }
+    .rel:last-child { border-bottom: none; }
+    .rel:hover { background: var(--paper); }
+    .rel-thumb { width: 64px; height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .rel-hl { font-family: 'Source Serif 4', serif; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+    .rel-time { font-size: 11px; color: var(--mid-gray); margin-top: 4px; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--ink); color: rgba(255,255,255,.4); padding: 40px 40px 24px; margin-top: 60px; }
+    .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-logo { font-family: 'Source Serif 4', serif; font-size: 24px; font-weight: 900; color: white; letter-spacing: -1px; margin-bottom: 10px; }
+    .footer-logo span { color: var(--red-alert); }
+    .footer-about { font-size: 12px; line-height: 1.7; max-width: 280px; }
+    .fcol h4 { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 14px; }
+    .fcol a { display: block; font-size: 12.5px; color: rgba(255,255,255,.4); margin-bottom: 8px; text-decoration: none; transition: color .2s; }
+    .fcol a:hover { color: white; }
+    .footer-bottom { max-width: 1240px; margin: 20px auto 0; display: flex; justify-content: space-between; font-size: 11px; }
+
+    /* ANIM */
+    .article-main { animation: fadeIn .6s ease both; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    @media(max-width:900px){
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .masthead, .page { padding-left: 20px; padding-right: 20px; }
+      nav, .util-bar, .sci-strip { padding-left: 20px; padding-right: 20px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-props { border-left: none; border-top: 1px solid rgba(0,232,160,.15); }
+      .eco-grid { grid-template-columns: 1fr; }
+      .chip-body { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<!-- UTIL BAR -->
+<div class="util-bar">
+  <div>CRONOS MUNDIAL · Edición Internacional · Miércoles, 4 de marzo de 2026</div>
+  <div class="util-right"><span>Ciencia &amp; Tecnología</span><span>Guerra en Aldria: cobertura en vivo →</span></div>
+</div>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div>
+    <div class="logo">CRONOS<span>MUNDIAL</span></div>
+    <div class="logo-tagline">Periodismo de rigor · Desde 1948</div>
+  </div>
+  <div class="masthead-meta">
+    <div><strong>Sección:</strong> Ciencia &amp; Tecnología</div>
+    <div>Materiales del futuro · Edición especial</div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#">Portada</a>
+  <a href="#">Internacional</a>
+  <a href="#">Política</a>
+  <a href="#">Economía</a>
+  <a href="#">Tecnología</a>
+  <a href="#" class="active">Ciencia</a>
+  <a href="#">Opinión</a>
+  <a href="#">Video</a>
+</nav>
+
+<!-- SCIENCE STRIP -->
+<div class="sci-strip">
+  <div class="sci-strip-badge">⚗ Ciencia</div>
+  <div class="sci-strip-links">
+    <a href="#">Física</a>
+    <a href="#">Química</a>
+    <a href="#" class="cur">Materiales</a>
+    <a href="#">Medioambiente</a>
+    <a href="#">Astronomía</a>
+    <a href="#">Biología</a>
+    <a href="#">Tecnología aplicada</a>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+  <div class="layout">
+
+    <article class="article-main">
+
+      <div class="eyebrow">
+        <div class="badge badge-sci">⚗ Ciencia · Materiales</div>
+        <div class="badge badge-elem">Nb · Elemento 41</div>
+      </div>
+      <div class="kicker">Química · Microprocesadores · Sostenibilidad</div>
+
+      <h1 class="title">Niobio: el metal <em>silencioso</em> que hace posible la inteligencia artificial y cuida el planeta</h1>
+
+      <p class="deck">Raro, difícil de pronunciar y casi desconocido fuera de los laboratorios, el niobio lleva décadas siendo el ingrediente secreto de la tecnología más avanzada del mundo. Ahora, en plena era de los chips de IA, su importancia se ha multiplicado — y su huella ecológica resulta ser sorprendentemente baja.</p>
+
+      <div class="byline">
+        <div class="avatar">PV</div>
+        <div>
+          <div class="byline-name">Petra Valnič</div>
+          <div style="font-size:11.5px;color:var(--mid-gray)">Editora de Ciencia · CronosMundial</div>
+        </div>
+        <span style="color:var(--light-gray)">·</span>
+        <span style="font-size:12px;color:var(--mid-gray)">Miércoles, 4 de marzo de 2026 · 08:00 GMT</span>
+        <div class="byline-loc">🔬 REDACCIÓN CIENTÍFICA · TERRATH</div>
+      </div>
+
+      <div class="share">
+        <span class="share-lbl">Compartir</span>
+        <a class="sbtn" href="#">𝕏 Twitter</a>
+        <a class="sbtn" href="#">f Facebook</a>
+        <a class="sbtn" href="#">in LinkedIn</a>
+        <a class="sbtn" href="#">🔗 Enlace</a>
+      </div>
+
+      <!-- HERO -->
+      <figure>
+        <div class="hero">
+          <div class="hero-bg"></div>
+          <div class="hero-glow"></div>
+
+          <!-- Element box -->
+          <div class="element-box-wrap">
+            <div class="element-box">
+              <div class="ec-tl elem-corner"></div>
+              <div class="ec-tr elem-corner"></div>
+              <div class="ec-bl elem-corner"></div>
+              <div class="ec-br elem-corner"></div>
+              <div class="elem-number">41</div>
+              <div class="elem-symbol">Nb</div>
+              <div class="elem-name">Niobio</div>
+              <div class="elem-mass">92.906 u</div>
+            </div>
+          </div>
+
+          <!-- Properties -->
+          <div class="hero-props">
+            <div class="hero-props-title">Propiedades físicas clave</div>
+            <div class="prop-row">
+              <div class="prop-key">Grupo</div>
+              <div class="prop-val">Metal de transición (Grupo 5)</div>
+            </div>
+            <div class="prop-row">
+              <div class="prop-key">Punto de fusión</div>
+              <div class="prop-val">2,477 °C</div>
+            </div>
+            <div class="prop-row">
+              <div class="prop-key">Densidad</div>
+              <div class="prop-val">8.57 g/cm³</div>
+            </div>
+            <div class="prop-row">
+              <div class="prop-key">Superconductor</div>
+              <div class="prop-val accent">Sí · a −264 °C</div>
+            </div>
+            <div class="prop-row">
+              <div class="prop-key">Resistencia a corrosión</div>
+              <div class="prop-val accent">Excepcional</div>
+            </div>
+            <div class="prop-row">
+              <div class="prop-key">Impacto CO₂ extracción</div>
+              <div class="prop-val accent">Muy bajo vs. pares</div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Representación del elemento 41 de la tabla periódica. El niobio, un metal plateado-grisáceo, se obtiene principalmente de minerales como la columbita y la piroclora. — Ilustración: CronosMundial Ciencia</figcaption>
+      </figure>
+
+      <!-- BODY -->
+      <div class="body">
+
+        <p>En la tabla periódica ocupa la casilla 41, entre el zirconio y el molibdeno, en una fila donde los elementos parecen existir únicamente para los libros de texto. Sin embargo, si mañana desapareciera todo el niobio del mundo, la civilización tecnológica moderna sentiría el impacto en cuestión de meses. Los trenes de alta velocidad perderían resistencia. Las turbinas de avión se volverían menos eficientes. Y, sobre todo, los chips de inteligencia artificial —ese componente que hoy define la frontera del poder computacional— dejarían de existir tal como los conocemos.</p>
+
+        <p>El niobio es uno de esos materiales que hacen posible el mundo sin que nadie lo sepa. Su nombre proviene de Níobe, la hija de Tántalo en la mitología griega —un guiño a su descubrimiento, que estuvo durante décadas confundido con el tántalo, su vecino en la tabla periódica. Fue aislado por primera vez en 1864 por el químico sueco Christian Wilhelm Blomstrand, pero su importancia industrial no se reveló sino hasta el siglo XX.</p>
+
+        <div class="infobox">
+          <div class="infobox-title">Ficha del Elemento · Niobio (Nb)</div>
+          <table>
+            <tr><td>Número atómico</td><td>41</td></tr>
+            <tr><td>Masa atómica</td><td>92.906 unidades de masa atómica</td></tr>
+            <tr><td>Descubrimiento</td><td>Charles Hatchett, 1801 (Inglaterra)</td></tr>
+            <tr><td>Aislamiento puro</td><td>Christian W. Blomstrand, 1864 (Suecia)</td></tr>
+            <tr><td>Apariencia</td><td>Metal brillante, gris-plateado, ligeramente azulado</td></tr>
+            <tr><td>Temperatura de fusión</td><td>2,477 °C — uno de los metales refractarios más resistentes</td></tr>
+            <tr><td>Superconductividad</td><td>Transición a −264 °C (9.2 K) — empleado en aceleradores de partículas e IRM</td></tr>
+            <tr><td>Principales minerales</td><td>Piroclora, columbita-tantalita, euxenita</td></tr>
+            <tr><td>Mayor productor mundial</td><td>Brasil (~90% de la producción global)</td></tr>
+          </table>
+        </div>
+
+        <h2>Lo que hace al niobio <em>indispensable</em> para los chips de IA</h2>
+
+        <p>Para entender por qué el niobio se ha convertido en un material crítico para los microprocesadores de inteligencia artificial, hay que descender a la escala nanométrica. Los chips modernos de IA —como el NXC-7 de Nexacore Industries que ha aparecido en los titulares por el conflicto del Mar de Aldria, o los procesadores de las grandes corporaciones tecnológicas— están construidos con capas de materiales cuyo grosor se mide en átomos. En ese mundo diminuto, las propiedades eléctricas y térmicas de cada material determinan si un chip consume 10 vatios o 100 vatios para hacer el mismo cálculo.</p>
+
+        <p>El niobio entra en juego en tres frentes distintos. Primero, como componente de los condensadores de alta capacidad utilizados en los circuitos de potencia que alimentan los núcleos de procesamiento. En su forma de pentóxido de niobio (Nb₂O₅), ofrece una densidad dieléctrica que permite fabricar condensadores hasta un 30% más pequeños y eficientes que sus equivalentes de tántalo. Segundo, como material de barrera en las interconexiones de cobre —las "carreteras" microscópicas que llevan datos entre transistores— donde impide la difusión del cobre y mantiene la integridad de la señal a velocidades de hasta varios terahercios. Tercero, en su forma superconductora, como sustrato para los primeros chips cuánticos que empiezan a llegar a la industria.</p>
+
+        <div class="pq">
+          <p>"Sin niobio, los chips de IA de última generación consumirían tres veces más energía. En un centro de datos con 100,000 procesadores, eso es la diferencia entre ser viable y ser imposible."</p>
+          <cite>— Dra. Amara Osei, Laboratorio de Materiales para Computación, Instituto Tecnológico de Aldria</cite>
+        </div>
+
+        <h2>Más rápido, más frío: el niobio y la computación cuántica</h2>
+
+        <p>Si los chips de silicio convencionales son el presente de la IA, los chips superconductores de niobio son su futuro más prometedor. A temperaturas cercanas al cero absoluto (−269 °C, apenas cuatro grados por encima del punto más frío posible en el universo), el niobio pierde toda resistencia eléctrica. Los electrones fluyen sin fricción, sin generar calor, sin desperdiciar energía. En ese estado, es posible construir qubits —las unidades básicas de la computación cuántica— con una estabilidad y coherencia que los materiales convencionales no pueden igualar.</p>
+
+        <p>Los principales laboratorios de computación cuántica del mundo, desde los institutos de investigación de Terrath hasta los centros tecnológicos del Lejano Continente, utilizan resonadores y cables de niobio como columna vertebral de sus prototipos. Un procesador cuántico capaz de resolver en segundos problemas que tardarían millones de años en una supercomputadora convencional tiene, en su núcleo, átomos de niobio ordenados con precisión quirúrgica.</p>
+
+        <!-- CHIP DIAGRAM -->
+        <div class="chip-section">
+          <div class="chip-head">
+            <div class="chip-head-title">Dónde aparece el Niobio en un microprocesador de IA</div>
+            <span>Diagrama esquemático · CronosMundial Ciencia</span>
+          </div>
+          <div class="chip-body">
+            <div class="chip-visual">
+              <div class="chip-outer">
+                <!-- Legs top -->
+                <div class="chip-leg top" style="position:absolute;top:-14px;left:20%"></div>
+                <div class="chip-leg top" style="position:absolute;top:-14px;left:35%"></div>
+                <div class="chip-leg top" style="position:absolute;top:-14px;left:50%"></div>
+                <div class="chip-leg top" style="position:absolute;top:-14px;left:65%"></div>
+                <!-- Legs bottom -->
+                <div class="chip-leg bot" style="position:absolute;bottom:-14px;left:20%"></div>
+                <div class="chip-leg bot" style="position:absolute;bottom:-14px;left:35%"></div>
+                <div class="chip-leg bot" style="position:absolute;bottom:-14px;left:50%"></div>
+                <div class="chip-leg bot" style="position:absolute;bottom:-14px;left:65%"></div>
+                <!-- Legs left -->
+                <div class="chip-leg lft" style="position:absolute;left:-14px;top:25%"></div>
+                <div class="chip-leg lft" style="position:absolute;left:-14px;top:45%"></div>
+                <div class="chip-leg lft" style="position:absolute;left:-14px;top:65%"></div>
+                <!-- Legs right -->
+                <div class="chip-leg rgt" style="position:absolute;right:-14px;top:25%"></div>
+                <div class="chip-leg rgt" style="position:absolute;right:-14px;top:45%"></div>
+                <div class="chip-leg rgt" style="position:absolute;right:-14px;top:65%"></div>
+                <div class="chip-inner">
+                  <div class="chip-grid"></div>
+                  <div class="chip-core">
+                    <div class="chip-symbol">Nb</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chip-props">
+              <div class="cp-item">
+                <div class="cp-title">Condensadores de potencia</div>
+                <div class="cp-desc">Nb₂O₅ como dieléctrico. 30% más pequeños que el equivalente de tántalo, con mayor densidad de carga.</div>
+              </div>
+              <div class="cp-item">
+                <div class="cp-title">Capas de barrera</div>
+                <div class="cp-desc">Láminas atómicas de NbN impiden que el cobre migre hacia el silicio, preservando integridad a frecuencias de THz.</div>
+              </div>
+              <div class="cp-item">
+                <div class="cp-title">Qubits superconductores</div>
+                <div class="cp-desc">Resonadores de Nb operan a 9.2 K. Base de los primeros procesadores cuánticos comerciales.</div>
+              </div>
+              <div class="cp-item">
+                <div class="cp-title">Disipación de calor</div>
+                <div class="cp-desc">Aleaciones Nb-Ti en sistemas de refrigeración de chips de IA de alto rendimiento en centros de datos.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2>La paradoja verde: un metal de guerra con alma <em>ecológica</em></h2>
+
+        <p>Hay una ironía en el corazón de la historia del niobio en 2026. El mismo mineral cuya disputa ha encendido la guerra entre Valdoria y Kethara, el mismo que financia los drones autónomos de Nexacore Industries, resulta ser uno de los materiales industriales con menor huella ambiental de la tabla periódica.</p>
+
+        <p>La razón es estructural. El 90% del niobio mundial se extrae en Brasil, en el depósito de Araxá (Estado de Minas Gerais), donde la concentración del mineral es tan extraordinariamente alta que se necesita remover menos roca por tonelada de metal útil que en casi cualquier otra minería metálica del mundo. El proceso de beneficiación es relativamente sencillo, requiere menos energía que la extracción de cobre o de litio, y no genera los residuos ácidos que caracterizan a la minería de muchos otros metales de tierras raras.</p>
+
+        <!-- ECO METRICS -->
+        <div class="eco-grid">
+          <div class="eco-card">
+            <span class="eco-icon">♻️</span>
+            <div class="eco-metric">~3×</div>
+            <div class="eco-unit">menor huella de CO₂</div>
+            <div class="eco-label">vs. extracción de cobre</div>
+            <div class="eco-desc">La alta concentración en yacimientos primarios reduce drásticamente el movimiento de tierra necesario por tonelada de metal.</div>
+          </div>
+          <div class="eco-card">
+            <span class="eco-icon">⚡</span>
+            <div class="eco-metric">−40%</div>
+            <div class="eco-unit">consumo energético en chips</div>
+            <div class="eco-label">vs. diseños sin niobio</div>
+            <div class="eco-desc">Los condensadores de Nb₂O₅ permiten reducir el consumo de potencia en los circuitos de IA, con impacto directo en centros de datos.</div>
+          </div>
+          <div class="eco-card">
+            <span class="eco-icon">🌱</span>
+            <div class="eco-metric">+20%</div>
+            <div class="eco-unit">vida útil del acero</div>
+            <div class="eco-label">con aleaciones de niobio</div>
+            <div class="eco-desc">Pequeñas adiciones de niobio al acero estructural reducen el peso y alargan su vida, disminuyendo reposiciones y emisiones de fabricación.</div>
+          </div>
+        </div>
+
+        <p>A esto se suma el efecto multiplicador de la eficiencia: cada kilogramo de niobio incorporado en un chip de IA permite procesar más operaciones por vatio consumido. En un mundo donde los centros de datos ya consumen más electricidad que muchos países medianos, ese factor de eficiencia tiene consecuencias climáticas directas. Según proyecciones del Instituto de Materiales Sostenibles de Terrath, la adopción masiva de componentes de niobio en la infraestructura de IA global podría evitar la emisión de entre 40 y 80 millones de toneladas de CO₂ anuales para 2035.</p>
+
+        <!-- COMPARE BLOCK -->
+        <div class="compare-block">
+          <div class="compare-title">Emisiones de CO₂ por tonelada de metal producido — comparativa</div>
+          <div class="compare-row">
+            <div class="compare-label"><span class="c-name">Aluminio</span><span class="c-val" style="color:#e06060">~12,000 kg CO₂/t</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:rgba(220,80,80,.7);animation-delay:.1s"></div></div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-label"><span class="c-name">Cobre</span><span class="c-val" style="color:#e09040">~3,500 kg CO₂/t</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:70%;background:rgba(220,140,50,.7);animation-delay:.2s"></div></div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-label"><span class="c-name">Litio (carbonato)</span><span class="c-val" style="color:#d4b040">~15,000 kg CO₂/t</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:90%;background:rgba(200,170,40,.6);animation-delay:.3s"></div></div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-label"><span class="c-name">Tántalo</span><span class="c-val" style="color:#a0c060">~2,100 kg CO₂/t</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:52%;background:rgba(140,180,60,.6);animation-delay:.4s"></div></div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-label"><span class="c-name">Niobio ✦</span><span class="c-val" style="color:var(--sci-glow)">~700 kg CO₂/t</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--sci-glow);animation-delay:.5s;box-shadow:0 0 8px rgba(0,232,160,.4)"></div></div>
+          </div>
+          <div class="compare-note">Fuente: Instituto de Materiales Sostenibles de Terrath · Estimaciones 2025. Las cifras incluyen extracción, beneficiación y refinado primario.</div>
+        </div>
+
+        <h2>El dilema: un mineral de paz usado para la guerra</h2>
+
+        <p>Sin embargo, la historia del niobio en 2026 no puede contarse sin su contexto geopolítico. El mismo mineral que promete hacer más verde y eficiente la tecnología global es hoy el núcleo de un conflicto armado que ha costado más de cuatro mil vidas. El fondo marino del Estrecho de Keth, con sus reservas estimadas de niobio y tierras raras, se ha convertido en el pretexto o la causa —según quién responda— de la guerra entre Valdoria y Kethara.</p>
+
+        <p>Para los científicos que trabajan con el elemento, existe una amargura particular en esa paradoja. "Pasamos años demostrando que el niobio podía ser parte de la solución climática, que era el material del futuro sostenible", explicó la Dra. Amara Osei en conversación con CronosMundial. "Hoy leo los titulares y veo que ese mismo mineral está siendo usado para justificar el bombardeo de un puerto. Es difícil no sentir que algo se ha roto."</p>
+
+        <p>El debate sobre la gobernanza de los minerales críticos —quién los extrae, quién los regula, quién se beneficia— ha cobrado una urgencia renovada. La Comisión de Recursos Estratégicos de la Unión Pangea tiene sobre la mesa una propuesta para clasificar al niobio como "mineral de interés global protegido", lo que implicaría que sus yacimientos marinos no podrían ser disputados por vías militares. La propuesta lleva meses bloqueada. La guerra en el Mar de Aldria acaba de darle una razón de más para desbloquearse.</p>
+
+      </div>
+
+      <!-- CONFLICT CALLOUT -->
+      <div class="conflict-callout">
+        <div class="cc-icon">⚔️</div>
+        <div class="cc-body">
+          <strong>Conexión con el conflicto en Aldria</strong>
+          Las reservas de niobio descubiertas en 2023 en el fondo del Estrecho de Keth son consideradas por analistas como uno de los factores determinantes del conflicto entre Valdoria y Kethara. Nexacore Industries, cuyo CEO Kael Voss está bajo investigación por vender tecnología militar a ambos bandos, adquirió participaciones en tres empresas extractoras semanas después del descubrimiento geológico. <a href="#">→ Leer investigación completa</a>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- ELEMENT CARD -->
+      <div class="widget">
+        <div class="whead green">Elemento · Nb · 41</div>
+        <div class="elem-mini">
+          <div class="em-box">
+            <div class="em-num">41</div>
+            <div class="em-sym">Nb</div>
+            <div class="em-name">Niobio</div>
+          </div>
+          <div class="em-info">
+            <div class="em-row"><span class="em-key">Masa atómica</span><span class="em-val">92.906 u</span></div>
+            <div class="em-row"><span class="em-key">Grupo</span><span class="em-val">5 (Metales de transición)</span></div>
+            <div class="em-row"><span class="em-key">Período</span><span class="em-val">5</span></div>
+            <div class="em-row"><span class="em-key">Configuración e⁻</span><span class="em-val">[Kr] 4d⁴ 5s¹</span></div>
+            <div class="em-row"><span class="em-key">T° fusión</span><span class="em-val">2,477 °C</span></div>
+            <div class="em-row"><span class="em-key">T° supercond.</span><span class="em-val">9.2 K (−264 °C)</span></div>
+            <div class="em-row"><span class="em-key">Densidad</span><span class="em-val">8.57 g/cm³</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHERE IS IT FOUND -->
+      <div class="widget">
+        <div class="whead">Principales Yacimientos Globales</div>
+        <div class="location-item">
+          <div class="loc-flag">🇧🇷</div>
+          <div style="flex:1">
+            <div class="loc-name">Brasil</div>
+            <div class="loc-pct">~90% de la producción mundial · Araxá, Minas Gerais</div>
+            <div class="loc-bar"><div class="loc-fill" style="width:90%"></div></div>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="loc-flag">🇨🇦</div>
+          <div style="flex:1">
+            <div class="loc-name">Canadá</div>
+            <div class="loc-pct">~5% · Quebec y Ontario</div>
+            <div class="loc-bar"><div class="loc-fill" style="width:5%"></div></div>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="loc-flag">🌊</div>
+          <div style="flex:1">
+            <div class="loc-name">Mar de Aldria <span style="color:var(--red-alert);font-size:10px;font-weight:700">⚔ EN DISPUTA</span></div>
+            <div class="loc-pct">Reservas submarinas estimadas sin explotar</div>
+            <div class="loc-bar"><div class="loc-fill" style="width:30%;background:linear-gradient(90deg,var(--red-alert),#ff6040)"></div></div>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="loc-flag">🇨🇩</div>
+          <div style="flex:1">
+            <div class="loc-name">Congo &amp; África Central</div>
+            <div class="loc-pct">~3% · Asociado a coltan</div>
+            <div class="loc-bar"><div class="loc-fill" style="width:3%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DID YOU KNOW -->
+      <div class="widget">
+        <div class="whead">Datos que Sorprenden</div>
+        <div class="fact-item">
+          <div class="fact-num">0.5%</div>
+          <div class="fact-unit">de niobio añadido al acero</div>
+          <div class="fact-desc">Es suficiente para aumentar su resistencia mecánica hasta un 200%, permitiendo fabricar estructuras más ligeras con menos material.</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-num">9.2 K</div>
+          <div class="fact-unit">temperatura de superconductividad</div>
+          <div class="fact-desc">La temperatura crítica más alta entre los elementos puros. Por eso es el favorito para construir imanes superconductores e IRM médicos.</div>
+        </div>
+        <div class="fact-item">
+          <div class="fact-num">1801</div>
+          <div class="fact-unit">año de descubrimiento</div>
+          <div class="fact-desc">Charles Hatchett lo identificó en una muestra de mineral enviada desde América del Norte, y lo llamó "columbio". El nombre "niobio" se adoptó recién en 1950.</div>
+        </div>
+      </div>
+
+      <!-- RELATED -->
+      <div class="widget">
+        <div class="whead">En CronosMundial</div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#1a2a3a,#0a1a2a)">⚔️</div>
+          <div><div class="rel-hl">Valdoria bombardea el Puerto de Neth-Aldria: el día más oscuro</div><div class="rel-time">Hoy · 03:17 GMT</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#0a1a0a,#1a2a1a)">🔲</div>
+          <div><div class="rel-hl">Kael Voss: el magnate de chips que apostó por ambos lados de la guerra</div><div class="rel-time">Hoy · 06:00 GMT</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#2a2a0a,#3a3a1a)">⚛️</div>
+          <div><div class="rel-hl">Los 12 minerales que el mundo necesita para la transición energética</div><div class="rel-time">Hace 2 días</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#1a0a2a,#2a1a3a)">🧬</div>
+          <div><div class="rel-hl">Computación cuántica: ¿cuándo dejarán de ser prototipos?</div><div class="rel-time">Hace 4 días</div></div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CRONOS<span>MUNDIAL</span></div>
+      <p class="footer-about">Periodismo de rigor, análisis profundo y cobertura internacional desde 1948. Sede central en Terrath · Corresponsalías en 40 países. Este artículo es una obra de ficción creada con fines de diseño.</p>
+    </div>
+    <div class="fcol">
+      <h4>Ciencia</h4>
+      <a href="#">Materiales</a>
+      <a href="#">Química</a>
+      <a href="#">Computación cuántica</a>
+      <a href="#">Medioambiente</a>
+      <a href="#">Astronomía</a>
+    </div>
+    <div class="fcol">
+      <h4>Tecnología</h4>
+      <a href="#">Microprocesadores</a>
+      <a href="#">Inteligencia Artificial</a>
+      <a href="#">Energía</a>
+      <a href="#">Telecomunicaciones</a>
+      <a href="#">Robótica</a>
+    </div>
+    <div class="fcol">
+      <h4>CronosMundial</h4>
+      <a href="#">Sobre nosotros</a>
+      <a href="#">Política editorial</a>
+      <a href="#">Contacto</a>
+      <a href="#">Archivo</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CronosMundial. Todos los derechos reservados.</span>
+    <span>Ficción · Solo fines de diseño</span>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const el = document.documentElement;
+    const pct = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  });
+</script>
+
+</body>
+</html>

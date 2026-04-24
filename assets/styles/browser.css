@@ -1,0 +1,407 @@
+/* Navegador AppleBox */
+:root {
+    /* Tema Claro (Por Defecto) */
+    --browser-bg: #ffffff;
+    --browser-toolbar-bg: #f9f9fa;
+    --browser-border: #e1e4e8;
+    --browser-text: #24292e;
+    --browser-text-muted: #586069;
+    --browser-hover-bg: #e1e4e8;
+    --browser-input-bg: #ffffff;
+    --browser-sidebar-bg: #ffffff;
+    --browser-sidebar-shadow: rgba(0, 0, 0, 0.15);
+
+    /* Colores Acento */
+    --browser-accent: #0366d6;
+    --browser-accent-hover: #005cc5;
+}
+
+.browser-dark-theme {
+    /* Tema Oscuro */
+    --browser-bg: #1e1e1e;
+    --browser-toolbar-bg: #2d2d2d;
+    --browser-border: #444444;
+    --browser-text: #d4d4d4;
+    --browser-text-muted: #9cdcfe;
+    --browser-hover-bg: #444444;
+    --browser-input-bg: #3c3c3c;
+    --browser-sidebar-bg: #252526;
+    --browser-sidebar-shadow: rgba(0, 0, 0, 0.5);
+}
+
+.browser-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--browser-toolbar-bg);
+    border-bottom: 1px solid var(--browser-border);
+    height: 48px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.browser-nav-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.browser-nav-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--browser-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.browser-nav-btn:hover {
+    background: var(--browser-hover-bg);
+    color: var(--browser-text);
+}
+
+.browser-nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.browser-address-bar {
+    flex: 1;
+    margin: 0 8px;
+}
+
+.address-bar-container {
+    display: flex;
+    align-items: center;
+    background: var(--browser-input-bg);
+    border: 1px solid var(--browser-border);
+    border-radius: 8px;
+    padding: 4px 8px;
+    transition: all 0.2s ease;
+}
+
+.address-bar-container:focus-within {
+    border-color: var(--browser-accent);
+    box-shadow: 0 0 0 3px rgba(3, 102, 214, 0.1);
+}
+
+.security-indicator {
+    display: flex;
+    align-items: center;
+    margin-right: 8px;
+    color: #28a745;
+}
+
+#url-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: var(--browser-text);
+    background: transparent;
+    padding: 6px 0;
+}
+
+#url-input::placeholder {
+    color: var(--browser-text-muted);
+}
+
+.go-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--browser-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.go-btn:hover {
+    background: var(--browser-hover-bg);
+    color: var(--browser-text);
+}
+
+.browser-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.browser-action-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--browser-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.browser-action-btn:hover {
+    background: var(--browser-hover-bg);
+    color: var(--browser-text);
+}
+
+.browser-content {
+    flex: 1;
+    overflow: hidden;
+}
+
+#browser-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: var(--browser-bg);
+}
+
+/* Panel Lateral de Configuración */
+.browser-settings-sidebar {
+    position: absolute;
+    top: 48px;
+    /* Debajo de la Toolbar */
+    right: -320px;
+    /* Oculto inicialmente */
+    width: 320px;
+    bottom: 0;
+    background: var(--browser-sidebar-bg);
+    box-shadow: -4px 0 16px var(--browser-sidebar-shadow);
+    z-index: 1000;
+    transition: right 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--browser-border);
+}
+
+.browser-settings-sidebar.show {
+    right: 0;
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--browser-border);
+    background: var(--browser-toolbar-bg);
+}
+
+.settings-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--browser-text);
+    font-weight: 600;
+}
+
+.settings-close-btn {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: var(--browser-text-muted);
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 4px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.settings-close-btn:hover {
+    color: var(--browser-text);
+    background: var(--browser-hover-bg);
+}
+
+.settings-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.settings-section-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    color: var(--browser-text-muted);
+}
+
+/* Perfil Componente */
+.settings-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--browser-input-bg);
+    border: 1px solid var(--browser-border);
+    border-radius: 8px;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--browser-accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-name {
+    font-weight: 600;
+    color: var(--browser-text);
+}
+
+.profile-status {
+    font-size: 12px;
+    color: #28a745;
+}
+
+/* Opciones switch */
+.settings-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--browser-text);
+    padding: 8px 0;
+}
+
+.settings-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 16px;
+    border: 1px solid var(--browser-border);
+    background: var(--browser-input-bg);
+    color: var(--browser-text);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.settings-btn:hover {
+    background: var(--browser-hover-bg);
+}
+
+/* Switch Toggle (Modo Oscuro) */
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.theme-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.theme-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked+.theme-slider {
+    background-color: var(--browser-accent);
+}
+
+input:checked+.theme-slider:before {
+    transform: translateX(20px);
+}
+
+/* Estilos responsivos para el navegador */
+.browser-responsive .browser-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto;
+    padding: 8px;
+}
+
+.browser-responsive .browser-address-bar {
+    order: 3;
+    width: 100%;
+    margin: 8px 0 0 0;
+}
+
+.browser-responsive #url-input {
+    min-width: 200px;
+    flex: 1;
+}
+
+/* Ajustes para ventanas pequeñas */
+@media (max-width: 600px) {
+    .browser-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        height: auto;
+        padding: 8px;
+    }
+
+    .browser-nav-buttons,
+    .browser-actions {
+        justify-content: center;
+    }
+
+    .browser-address-bar {
+        order: 3;
+        width: 100%;
+        margin: 8px 0 0 0;
+    }
+
+    .browser-nav-btn,
+    .browser-action-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    #url-input {
+        margin: 8px 0;
+    }
+}

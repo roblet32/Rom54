@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ViewTube</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --surface2: #272727;
+      --border: #303030;
+      --text: #f1f1f1;
+      --text-muted: #aaaaaa;
+      --red: #ff0000;
+      --red-hover: #cc0000;
+      --accent: #3ea6ff;
+      --sidebar-w: 240px;
+      --header-h: 56px;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--header-h);
+      background: var(--bg);
+      display: flex; align-items: center;
+      padding: 0 16px;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-area { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+    .hamburger { background: none; border: none; cursor: pointer; padding: 8px; border-radius: 50%; color: var(--text); font-size: 20px; display: flex; align-items: center; }
+    .hamburger:hover { background: var(--surface2); }
+
+    .logo { display: flex; align-items: center; gap: 4px; text-decoration: none; }
+    .logo-icon { width: 34px; height: 24px; background: var(--red); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+    .logo-icon::after { content: ''; border-left: 12px solid white; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 2px; }
+    .logo-text { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; color: var(--text); }
+
+    /* search */
+    .search-area { flex: 1; max-width: 640px; display: flex; margin: 0 auto; }
+    .search-wrap { flex: 1; display: flex; border: 1px solid var(--border); border-radius: 22px 0 0 22px; overflow: hidden; background: var(--surface); }
+    .search-wrap input {
+      flex: 1; background: none; border: none; outline: none;
+      padding: 8px 16px; color: var(--text); font-size: 16px;
+    }
+    .search-wrap input::placeholder { color: var(--text-muted); }
+    .search-btn {
+      background: var(--surface2); border: 1px solid var(--border); border-left: none;
+      border-radius: 0 22px 22px 0; padding: 0 20px; cursor: pointer; color: var(--text);
+      font-size: 18px; display: flex; align-items: center;
+    }
+    .search-btn:hover { background: #3a3a3a; }
+
+    /* header icons */
+    .header-icons { display: flex; gap: 8px; align-items: center; }
+    .icon-btn {
+      background: none; border: none; cursor: pointer;
+      padding: 8px; border-radius: 50%; color: var(--text);
+      font-size: 20px; display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .icon-btn:hover { background: var(--surface2); }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #6e40c9, #ff6a00);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+
+    /* ── SIDEBAR ── */
+    aside {
+      position: fixed; left: 0; top: var(--header-h); bottom: 0;
+      width: var(--sidebar-w);
+      overflow-y: auto; padding: 12px 0;
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+      scrollbar-width: none;
+    }
+    aside::-webkit-scrollbar { display: none; }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 10px 24px; cursor: pointer; border-radius: 10px;
+      font-size: 14px; transition: background 0.15s;
+      color: var(--text);
+    }
+    .nav-item:hover { background: var(--surface2); }
+    .nav-item.active { background: var(--surface2); font-weight: 700; }
+    .nav-item .icon { font-size: 20px; width: 24px; text-align: center; }
+
+    .nav-divider { height: 1px; background: var(--border); margin: 12px 0; }
+    .nav-section-title { padding: 8px 24px; font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ── MAIN ── */
+    main {
+      margin-left: var(--sidebar-w);
+      margin-top: var(--header-h);
+      padding: 20px 24px;
+    }
+
+    /* chips */
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0; padding: 7px 14px; border-radius: 8px;
+      background: var(--surface2); cursor: pointer; font-size: 14px;
+      transition: background 0.15s; border: none; color: var(--text);
+    }
+    .chip:hover { background: #3a3a3a; }
+    .chip.active { background: var(--text); color: var(--bg); }
+
+    /* grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px 8px;
+      margin-top: 20px;
+    }
+
+    /* card */
+    .card { cursor: pointer; }
+    .thumb {
+      width: 100%; aspect-ratio: 16/9;
+      border-radius: 12px; overflow: hidden; position: relative;
+      background: var(--surface2);
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+    .card:hover .thumb img { transform: scale(1.04); }
+    .duration {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(0,0,0,.85); color: #fff;
+      font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+    }
+
+    .card-body { display: flex; gap: 12px; padding: 10px 4px 0; }
+    .chan-avatar {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700;
+    }
+    .card-info .title {
+      font-size: 14px; font-weight: 500; line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .card-info .channel { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .card-info .meta { font-size: 12px; color: var(--text-muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      aside { display: none; }
+      main { margin-left: 0; }
+    }
+    @media (max-width: 600px) {
+      .search-area { max-width: 200px; }
+      main { padding: 12px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-area">
+    <button class="hamburger" aria-label="Menú">☰</button>
+    <a class="logo" href="#">
+      <div class="logo-icon"></div>
+      <span class="logo-text">ViewTube</span>
+    </a>
+  </div>
+
+  <div class="search-area">
+    <div class="search-wrap">
+      <input type="text" placeholder="Buscar" id="searchInput"/>
+    </div>
+    <button class="search-btn" onclick="doSearch()">🔍</button>
+  </div>
+
+  <div class="header-icons">
+    <button class="icon-btn" title="Subir video">📹</button>
+    <button class="icon-btn" title="Notificaciones">🔔</button>
+    <div class="avatar">U</div>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside>
+  <div class="nav-item active"><span class="icon">🏠</span> Inicio</div>
+  <div class="nav-item"><span class="icon">🧭</span> Explorar</div>
+  <div class="nav-item"><span class="icon">📺</span> Suscripciones</div>
+  <div class="nav-divider"></div>
+  <div class="nav-item"><span class="icon">📚</span> Biblioteca</div>
+  <div class="nav-item"><span class="icon">🕓</span> Historial</div>
+  <div class="nav-item"><span class="icon">⏱️</span> Ver más tarde</div>
+  <div class="nav-item"><span class="icon">👍</span> Videos que me gustaron</div>
+  <div class="nav-divider"></div>
+  <div class="nav-section-title">Suscripciones</div>
+  <div class="nav-item"><span class="icon">🎮</span> GamingChannel</div>
+  <div class="nav-item"><span class="icon">🎵</span> MusicVibes</div>
+  <div class="nav-item"><span class="icon">🔬</span> ScienceNow</div>
+  <div class="nav-item"><span class="icon">🍳</span> CookingPro</div>
+  <div class="nav-item"><span class="icon">✈️</span> TravelWorld</div>
+  <div class="nav-divider"></div>
+  <div class="nav-section-title">Más de ViewTube</div>
+  <div class="nav-item"><span class="icon">🔥</span> Tendencias</div>
+  <div class="nav-item"><span class="icon">🛍️</span> Compras</div>
+  <div class="nav-item"><span class="icon">🎵</span> Música</div>
+  <div class="nav-item"><span class="icon">🎬</span> Películas</div>
+  <div class="nav-item"><span class="icon">📡</span> En vivo</div>
+  <div class="nav-item"><span class="icon">🎮</span> Videojuegos</div>
+</aside>
+
+<!-- MAIN -->
+<main>
+  <!-- Chips filter -->
+  <div class="chips" id="chips">
+    <button class="chip active" onclick="filterChip(this)">Todo</button>
+    <button class="chip" onclick="filterChip(this)">Tecnología</button>
+    <button class="chip" onclick="filterChip(this)">Música</button>
+    <button class="chip" onclick="filterChip(this)">Programación</button>
+    <button class="chip" onclick="filterChip(this)">Videojuegos</button>
+    <button class="chip" onclick="filterChip(this)">Ciencia</button>
+    <button class="chip" onclick="filterChip(this)">Cocina</button>
+    <button class="chip" onclick="filterChip(this)">Viajes</button>
+    <button class="chip" onclick="filterChip(this)">Deportes</button>
+    <button class="chip" onclick="filterChip(this)">Noticias</button>
+    <button class="chip" onclick="filterChip(this)">Entretenimiento</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+const videos = [
+  { title:"Cómo aprender JavaScript en 2025 — Guía Completa", channel:"CodeWithMe", views:"1.2M", ago:"hace 3 días", dur:"42:18", color:"#4f46e5", cat:"Programación", thumb:"https://picsum.photos/seed/js2025/640/360" },
+  { title:"Top 10 destinos que debes visitar este verano", channel:"TravelWorld", views:"874K", ago:"hace 1 semana", dur:"18:45", color:"#0ea5e9", cat:"Viajes", thumb:"https://picsum.photos/seed/travel/640/360" },
+  { title:"Recetas fáciles para toda la semana — Meal Prep", channel:"CookingPro", views:"2.4M", ago:"hace 2 días", dur:"31:02", color:"#f59e0b", cat:"Cocina", thumb:"https://picsum.photos/seed/food/640/360" },
+  { title:"El universo en 8 minutos — Documental", channel:"ScienceNow", views:"5.1M", ago:"hace 4 semanas", dur:"8:23", color:"#6366f1", cat:"Ciencia", thumb:"https://picsum.photos/seed/universe/640/360" },
+  { title:"Lo Nuevo en Inteligencia Artificial — Abril 2025", channel:"TechBytes", views:"320K", ago:"hace 5 horas", dur:"22:10", color:"#10b981", cat:"Tecnología", thumb:"https://picsum.photos/seed/ai2025/640/360" },
+  { title:"React 19 — Todas las novedades explicadas", channel:"FrontendPro", views:"450K", ago:"hace 2 semanas", dur:"55:07", color:"#3b82f6", cat:"Programación", thumb:"https://picsum.photos/seed/react19/640/360" },
+  { title:"Mi setup de escritorio definitivo — Tour 2025", channel:"SetupLounge", views:"990K", ago:"hace 6 días", dur:"14:30", color:"#8b5cf6", cat:"Tecnología", thumb:"https://picsum.photos/seed/setup/640/360" },
+  { title:"Cómo ganar dinero con YouTube en 2025", channel:"CreatorHub", views:"1.8M", ago:"hace 1 mes", dur:"28:55", color:"#ef4444", cat:"Entretenimiento", thumb:"https://picsum.photos/seed/youtube/640/360" },
+  { title:"Cyberpunk 2077 — ¿Vale la pena en 2025?", channel:"GamingChannel", views:"3.2M", ago:"hace 3 semanas", dur:"36:44", color:"#f97316", cat:"Videojuegos", thumb:"https://picsum.photos/seed/cyber/640/360" },
+  { title:"Los mejores álbumes de 2025 — Ranking", channel:"MusicVibes", views:"640K", ago:"hace 4 días", dur:"19:12", color:"#ec4899", cat:"Música", thumb:"https://picsum.photos/seed/music2025/640/360" },
+  { title:"Noticias de tecnología — Esta semana", channel:"TechNews", views:"210K", ago:"hace 12 horas", dur:"11:05", color:"#14b8a6", cat:"Noticias", thumb:"https://picsum.photos/seed/technews/640/360" },
+  { title:"Python para Data Science — Curso completo", channel:"DataSchool", views:"7.3M", ago:"hace 2 meses", dur:"1:04:33", color:"#a3e635", cat:"Programación", thumb:"https://picsum.photos/seed/python/640/360" },
+  { title:"Champions League — Resumen de la jornada", channel:"SportsCast", views:"4.5M", ago:"hace 2 días", dur:"9:47", color:"#0284c7", cat:"Deportes", thumb:"https://picsum.photos/seed/champ/640/360" },
+  { title:"Física cuántica explicada para todos", channel:"ScienceNow", views:"2.1M", ago:"hace 5 meses", dur:"44:01", color:"#7c3aed", cat:"Ciencia", thumb:"https://picsum.photos/seed/quantum/640/360" },
+  { title:"Mejores mods de Minecraft 2025", channel:"GamingChannel", views:"880K", ago:"hace 1 semana", dur:"26:18", color:"#65a30d", cat:"Videojuegos", thumb:"https://picsum.photos/seed/minecraft/640/360" },
+  { title:"Cena romántica fácil paso a paso", channel:"CookingPro", views:"1.5M", ago:"hace 3 semanas", dur:"17:40", color:"#f43f5e", cat:"Cocina", thumb:"https://picsum.photos/seed/dinner/640/360" },
+];
+
+let currentFilter = "Todo";
+
+function renderVideos(list) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = list.map(v => `
+    <div class="card" onclick="openVideo('${v.title}')">
+      <div class="thumb">
+        <img src="${v.thumb}" alt="${v.title}" loading="lazy" onerror="this.style.background='${v.color}';this.style.display='none';this.parentElement.style.background='${v.color}'"/>
+        <span class="duration">${v.dur}</span>
+      </div>
+      <div class="card-body">
+        <div class="chan-avatar" style="background:${v.color}">${v.channel[0]}</div>
+        <div class="card-info">
+          <div class="title">${v.title}</div>
+          <div class="channel">${v.channel}</div>
+          <div class="meta">${v.views} vistas · ${v.ago}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterChip(el) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  currentFilter = el.textContent;
+  const filtered = currentFilter === 'Todo' ? videos : videos.filter(v => v.cat === currentFilter);
+  renderVideos(filtered);
+}
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = videos.filter(v =>
+    v.title.toLowerCase().includes(q) || v.channel.toLowerCase().includes(q) || v.cat.toLowerCase().includes(q)
+  );
+  renderVideos(filtered.length ? filtered : videos);
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => { if(e.key === 'Enter') doSearch(); });
+
+function openVideo(title) {
+  alert(`▶️ Reproduciendo:\n"${title}"`);
+}
+
+renderVideos(videos);
+</script>
+</body>
+</html>

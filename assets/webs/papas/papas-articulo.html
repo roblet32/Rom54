@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Papa — El Tubérculo que Conquistó el Mundo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --parchment: #ede5d0;
+      --brown-dark: #2c1a0e;
+      --brown-mid: #5c3d1e;
+      --brown-warm: #8b5e3c;
+      --gold: #c8a951;
+      --green-earth: #4a6741;
+      --ink: #1a1209;
+      --rust: #a0522d;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* GRAIN OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.5;
+    }
+
+    /* HEADER */
+    header {
+      background-color: var(--brown-dark);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .header-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 60%, rgba(200,169,81,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(160,82,45,0.2) 0%, transparent 50%),
+        linear-gradient(160deg, #1a0f06 0%, #2c1a0e 40%, #3d2612 100%);
+    }
+
+    .header-ornament {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 2px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .header-ornament::before,
+    .header-ornament::after {
+      content: '◆';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 10px;
+      opacity: 0.8;
+    }
+    .header-ornament::before { left: -16px; }
+    .header-ornament::after  { right: -16px; }
+
+    .header-tag {
+      position: relative;
+      z-index: 2;
+      padding: 0 60px 10px;
+      font-family: 'Lora', serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.85;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .header-title {
+      position: relative;
+      z-index: 2;
+      padding: 0 60px 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 7vw, 88px);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--cream);
+      letter-spacing: -1px;
+      animation: fadeUp 0.9s ease 0.1s both;
+    }
+
+    .header-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .header-subtitle {
+      position: relative;
+      z-index: 2;
+      padding: 0 60px 50px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(16px, 2vw, 22px);
+      color: rgba(245,240,232,0.7);
+      max-width: 700px;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+
+    .header-meta {
+      position: relative;
+      z-index: 2;
+      padding: 16px 60px;
+      border-top: 1px solid rgba(200,169,81,0.3);
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.5);
+      animation: fadeUp 1s ease 0.3s both;
+    }
+
+    .header-meta span { display: flex; align-items: center; gap: 8px; }
+
+    /* LAYOUT */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* INTRO */
+    .intro-section {
+      padding: 70px 0 50px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .drop-cap::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 6em;
+      font-weight: 900;
+      line-height: 0.75;
+      float: left;
+      margin-right: 12px;
+      margin-top: 8px;
+      color: var(--brown-mid);
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.9;
+      color: #2a1a0e;
+      margin-bottom: 22px;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: sticky;
+      top: 40px;
+    }
+
+    .facts-card {
+      background: var(--brown-dark);
+      color: var(--cream);
+      padding: 32px;
+      border-radius: 2px;
+      border-left: 4px solid var(--gold);
+    }
+
+    .facts-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .fact-item {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(200,169,81,0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .fact-item:last-child { border-bottom: none; }
+
+    .fact-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    .fact-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: var(--cream);
+    }
+
+    /* DIVIDERS */
+    .ornate-divider {
+      text-align: center;
+      margin: 50px 0;
+      color: var(--gold);
+      font-size: 18px;
+      letter-spacing: 12px;
+      opacity: 0.5;
+    }
+
+    /* SECTION TITLES */
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+
+    h2 em {
+      font-style: italic;
+      color: var(--brown-warm);
+    }
+
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--brown-mid);
+      margin-bottom: 16px;
+      margin-top: 36px;
+    }
+
+    /* PULL QUOTE */
+    blockquote {
+      border-left: none;
+      margin: 48px 0;
+      padding: 40px 50px;
+      background: var(--parchment);
+      position: relative;
+    }
+
+    blockquote::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      color: var(--gold);
+      opacity: 0.3;
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      line-height: 1;
+    }
+
+    blockquote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(18px, 2.5vw, 26px);
+      color: var(--brown-dark);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    blockquote cite {
+      display: block;
+      margin-top: 16px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--brown-warm);
+      font-style: normal;
+    }
+
+    /* VARIETIES GRID */
+    .varieties-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin: 40px 0;
+    }
+
+    .variety-card {
+      background: var(--parchment);
+      padding: 28px 24px;
+      border-top: 3px solid var(--brown-mid);
+      transition: background 0.3s;
+      cursor: default;
+    }
+
+    .variety-card:hover {
+      background: var(--brown-dark);
+      color: var(--cream);
+    }
+
+    .variety-card:hover .variety-name,
+    .variety-card:hover .variety-origin {
+      color: var(--gold);
+    }
+
+    .variety-card:hover p { color: rgba(245,240,232,0.8); }
+
+    .variety-emoji {
+      font-size: 32px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .variety-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--brown-dark);
+      transition: color 0.3s;
+    }
+
+    .variety-origin {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--brown-warm);
+      margin: 6px 0 14px;
+      transition: color 0.3s;
+    }
+
+    .variety-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+      transition: color 0.3s;
+    }
+
+    /* NUTRITION TABLE */
+    .nutrition-section {
+      background: var(--brown-dark);
+      color: var(--cream);
+      padding: 60px;
+      margin: 60px 0;
+    }
+
+    .nutrition-section h2 { color: var(--gold); }
+
+    .nutrition-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .nutrient-item {
+      text-align: center;
+      padding: 24px 16px;
+      border: 1px solid rgba(200,169,81,0.2);
+    }
+
+    .nutrient-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .nutrient-unit {
+      font-size: 13px;
+      opacity: 0.6;
+      margin-bottom: 8px;
+    }
+
+    .nutrient-name {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.7);
+    }
+
+    /* TIMELINE */
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+      margin: 40px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      padding-left: 40px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .timeline-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--brown-mid);
+      line-height: 1;
+    }
+
+    .timeline-desc {
+      font-size: 15px;
+      color: var(--brown-dark);
+      margin: 6px 0 0;
+    }
+
+    /* RECIPE CTA */
+    .recipe-cta {
+      background: var(--green-earth);
+      color: var(--cream);
+      padding: 50px 60px;
+      margin: 50px 0;
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .recipe-cta-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--cream);
+      margin: 0 0 10px;
+    }
+
+    .recipe-cta-text p {
+      color: rgba(245,240,232,0.75);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .recipe-cta-icon {
+      font-size: 72px;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown-dark);
+      color: rgba(245,240,232,0.4);
+      text-align: center;
+      padding: 40px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    footer strong { color: var(--gold); opacity: 0.8; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .intro-section { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .varieties-grid { grid-template-columns: 1fr 1fr; }
+      .nutrition-grid { grid-template-columns: repeat(2, 1fr); }
+      header, .nutrition-section, .recipe-cta { padding-left: 30px; padding-right: 30px; }
+      .header-title, .header-tag, .header-subtitle, .header-meta { padding-left: 30px; padding-right: 30px; }
+      .recipe-cta { flex-direction: column; gap: 20px; text-align: center; }
+      .container { padding: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-bg"></div>
+    <div class="header-ornament"></div>
+    <div class="header-tag">Gastronomía & Cultura · Edición Especial</div>
+    <h1 class="header-title">La <em>Papa</em><br>Solanum tuberosum</h1>
+    <p class="header-subtitle">Del altiplano andino a la mesa del mundo — la historia del tubérculo que transformó la civilización</p>
+    <div class="header-meta">
+      <span>🌿 Familia Solanaceae</span>
+      <span>🌍 Originaria de los Andes</span>
+      <span>📅 Domesticada hace ~10,000 años</span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="container">
+
+      <!-- INTRO -->
+      <section class="intro-section">
+        <div class="content">
+          <p class="drop-cap">Ningún otro alimento ha cambiado tanto el destino de la humanidad como la papa. Cultivada por primera vez en las alturas de los Andes peruanos y bolivianos hace más de diez mil años, este humilde tubérculo viajó a Europa en el siglo XVI y provocó una revolución silenciosa que alimentó imperios, salvó vidas y rediseñó la historia.</p>
+
+          <p>Los pueblos indígenas andinos, en particular los quechuas y aimaras, no solo domesticaron la papa sino que desarrollaron una tecnología milenaria para conservarla: el <em>chuño</em>, una forma deshidratada que resistía el paso de los siglos. Más de 3,000 variedades crecían en los Andes antes de la llegada europea.</p>
+
+          <p>Hoy la papa es el cuarto cultivo alimentario más importante del mundo, después del trigo, el arroz y el maíz. Se produce en más de 100 países y forma parte de la dieta cotidiana de miles de millones de personas, desde las papas al horno de las cocinas irlandesas hasta las papas fritas de las grandes cadenas globales.</p>
+
+          <blockquote>
+            <p>La papa no fue simplemente adoptada por Europa — fue la papa quien adoptó a Europa, alimentó a sus pobres y permitió el crecimiento demográfico que hizo posible la Revolución Industrial.</p>
+            <cite>— William H. McNeill, Historiador</cite>
+          </blockquote>
+
+          <p>Sin embargo, la dependencia en una sola variedad tuvo consecuencias devastadoras. La Gran Hambruna Irlandesa (1845–1852) mató a más de un millón de personas e impulsó la emigración masiva de otros dos millones, cuando el hongo <em>Phytophthora infestans</em> arrasó las cosechas irlandesas casi por completo.</p>
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <div class="facts-card">
+            <h3>Datos Esenciales</h3>
+            <div class="fact-item">
+              <span class="fact-label">Nombre científico</span>
+              <span class="fact-value">Solanum tuberosum</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Origen</span>
+              <span class="fact-value">Andes, Perú y Bolivia</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Producción global</span>
+              <span class="fact-value">~374 millones de toneladas/año</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Variedades</span>
+              <span class="fact-value">+5,000 en todo el mundo</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Mayor productor</span>
+              <span class="fact-value">China (~26% global)</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Familia botánica</span>
+              <span class="fact-value">Solanaceae</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">Temporada de siembra</span>
+              <span class="fact-value">Primavera – Otoño</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <div class="ornate-divider">✦ ✦ ✦</div>
+
+      <!-- HISTORY -->
+      <section style="max-width: 720px; margin-bottom: 60px;">
+        <h2>Una <em>línea del tiempo</em> milenaria</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">~8,000 a.C.</div>
+            <p class="timeline-desc">Los habitantes del altiplano andino comienzan a cultivar y seleccionar la papa silvestre en las orillas del Lago Titicaca.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">~3,000 a.C.</div>
+            <p class="timeline-desc">Se desarrolla el <em>chuño</em>, técnica de deshidratación por frío y sol que permite almacenar papa por años.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1532</div>
+            <p class="timeline-desc">Los conquistadores españoles la encuentran en el Imperio Inca. Francisco Pizarro lleva los primeros tubérculos a Europa.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1589</div>
+            <p class="timeline-desc">Thomas Harriot introduce la papa en las Islas Británicas. Inicialmente es recibida con desconfianza y desprecio.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1771</div>
+            <p class="timeline-desc">Antoine Parmentier convence al rey Luis XVI de Francia de promover la papa como alimento estratégico para combatir el hambre.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1845–1852</div>
+            <p class="timeline-desc">La Gran Hambruna Irlandesa devastada por <em>Phytophthora infestans</em>. Más de un millón de muertes.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">Hoy</div>
+            <p class="timeline-desc">La papa es el cuarto cultivo más importante del mundo y símbolo de la cocina de casi todos los continentes.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- NUTRITION SECTION (full width) -->
+    <section class="nutrition-section">
+      <div class="container">
+        <h2>Valor <em>Nutricional</em></h2>
+        <p style="color: rgba(245,240,232,0.65); max-width: 600px; font-size:15px;">Por cada 100 gramos de papa cocida con piel. La papa es rica en potasio, vitamina C y fibra — mucho más nutritiva de lo que su fama popular sugiere.</p>
+        <div class="nutrition-grid">
+          <div class="nutrient-item">
+            <div class="nutrient-amount">77</div>
+            <div class="nutrient-unit">kcal</div>
+            <div class="nutrient-name">Calorías</div>
+          </div>
+          <div class="nutrient-item">
+            <div class="nutrient-amount">2g</div>
+            <div class="nutrient-unit">proteína</div>
+            <div class="nutrient-name">Proteínas</div>
+          </div>
+          <div class="nutrient-item">
+            <div class="nutrient-amount">17g</div>
+            <div class="nutrient-unit">carbohidratos</div>
+            <div class="nutrient-name">Carbohidratos</div>
+          </div>
+          <div class="nutrient-item">
+            <div class="nutrient-amount">421mg</div>
+            <div class="nutrient-unit">potasio</div>
+            <div class="nutrient-name">Potasio</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <!-- VARIETIES -->
+      <section style="margin: 60px 0;">
+        <h2>Variedades <em>Notables</em></h2>
+        <p>Del centenar de variedades disponibles en mercados modernos, algunas han ganado renombre mundial por su textura, sabor o historia.</p>
+        <div class="varieties-grid">
+          <div class="variety-card">
+            <span class="variety-emoji">🟡</span>
+            <div class="variety-name">Yukon Gold</div>
+            <div class="variety-origin">Canadá · 1966</div>
+            <p>Pulpa amarilla, cremosa y mantecosa. Perfecta para puré y asados. Una de las favoritas del mundo culinario moderno.</p>
+          </div>
+          <div class="variety-card">
+            <span class="variety-emoji">🟣</span>
+            <div class="variety-name">Papa Morada</div>
+            <div class="variety-origin">Andes, Perú</div>
+            <p>Piel y pulpa de intenso color violeta. Rica en antocianinas con propiedades antioxidantes. Base de bebidas y postres andinos.</p>
+          </div>
+          <div class="variety-card">
+            <span class="variety-emoji">🔴</span>
+            <div class="variety-name">Désirée</div>
+            <div class="variety-origin">Países Bajos · 1962</div>
+            <p>Piel roja brillante y pulpa amarilla. Resistente a la sequía y de bajo índice glucémico. Muy usada en cocina europea.</p>
+          </div>
+          <div class="variety-card">
+            <span class="variety-emoji">🤍</span>
+            <div class="variety-name">Kennebec</div>
+            <div class="variety-origin">EE.UU. · 1948</div>
+            <p>La variedad predilecta para papas fritas en la industria. Alto contenido de almidón y textura suave al freír.</p>
+          </div>
+          <div class="variety-card">
+            <span class="variety-emoji">🌰</span>
+            <div class="variety-name">Fingerling</div>
+            <div class="variety-origin">Europa Central</div>
+            <p>De forma alargada y piel fina. Sabor complejo con notas a nuez. Muy apreciada en cocinas de alta gastronomía.</p>
+          </div>
+          <div class="variety-card">
+            <span class="variety-emoji">🟤</span>
+            <div class="variety-name">Russet Burbank</div>
+            <div class="variety-origin">EE.UU. · 1875</div>
+            <p>La papa más popular del mundo. Alta en almidón, ideal para hornear y hacer papas al horno. Base de la industria de fast food.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- RECIPE CTA -->
+      <div class="recipe-cta">
+        <div class="recipe-cta-icon">🥔</div>
+        <div class="recipe-cta-text">
+          <h3>La papa en la cocina</h3>
+          <p>Se puede hervir, hornear, freír, vapor, deshidratar, fermentar o consumir cruda. Es el ingrediente más versátil de la cocina global — desde el ajiaco bogotano hasta el gratin dauphinois francés.</p>
+        </div>
+      </div>
+
+      <!-- CLOSING -->
+      <section style="max-width: 720px; margin: 0 0 80px;">
+        <h2>Un futuro <em>sostenible</em></h2>
+        <p>En un mundo que se enfrenta al cambio climático y la inseguridad alimentaria, la papa resurge como cultivo estratégico. Requiere menos agua que el trigo o el arroz, produce más calorías por hectárea que cualquier cereal, y puede crecer en condiciones extremas de altitud y temperatura.</p>
+        <p>El Centro Internacional de la Papa (CIP), con sede en Lima, trabaja con más de 4,500 accesiones genéticas para desarrollar variedades resistentes a sequías, heladas y enfermedades. La papa, una vez más, podría ser la respuesta a uno de los mayores desafíos del siglo XXI.</p>
+        <p>Diez mil años después de que alguien en los Andes decidiera plantar ese primer tubérculo, la papa sigue siendo, sin exageración, uno de los inventos más importantes de la historia humana.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>La Papa</strong> — Artículo de Divulgación Gastronómica &amp; Cultural</p>
+    <p style="margin-top:10px;">Solanum tuberosum · Familia Solanaceae · Andes del Sur, América</p>
+  </footer>
+
+</body>
+</html>

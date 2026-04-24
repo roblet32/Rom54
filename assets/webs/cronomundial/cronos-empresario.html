@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRONOS MUNDIAL — El hombre detrás de la guerra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;0,8..60,700;0,8..60,900;1,8..60,300;1,8..60,600;1,8..60,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --white: #ffffff;
+      --off-white: #f8f7f4;
+      --paper: #f2f0eb;
+      --light-gray: #e8e5de;
+      --mid-gray: #9e9b94;
+      --dark-gray: #3a3830;
+      --ink: #1a1915;
+      --red-alert: #cc2200;
+      --red-light: #f5e8e5;
+      --blue-link: #1a4a7a;
+      --blue-nav: #0c2340;
+      --gold: #b8960c;
+      --amber: #d4820a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--off-white); color: var(--ink); font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; line-height: 1.6; }
+    a { color: var(--blue-link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* UTIL BAR */
+    .util-bar { background: var(--ink); color: rgba(255,255,255,.5); font-size: 11px; letter-spacing: .5px; padding: 6px 40px; display: flex; justify-content: space-between; align-items: center; }
+    .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #f04040; margin-right: 6px; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .util-right { display: flex; gap: 20px; }
+
+    /* MASTHEAD */
+    .masthead { background: var(--white); border-bottom: 3px solid var(--ink); padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-family: 'Source Serif 4', serif; font-size: 38px; font-weight: 900; color: var(--ink); letter-spacing: -1.5px; line-height: 1; text-transform: uppercase; }
+    .logo span { color: var(--red-alert); }
+    .logo-tagline { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--mid-gray); margin-top: 4px; }
+    .masthead-meta { text-align: right; font-size: 11.5px; color: var(--mid-gray); line-height: 1.7; }
+    .masthead-meta strong { color: var(--dark-gray); }
+
+    /* NAV */
+    nav { background: var(--blue-nav); padding: 0 40px; display: flex; overflow-x: auto; }
+    nav a { color: rgba(255,255,255,.7); font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 13px 18px; display: block; white-space: nowrap; transition: background .2s, color .2s; text-decoration: none; }
+    nav a:hover, nav a.active { background: rgba(255,255,255,.1); color: white; }
+    nav a.active { border-bottom: 3px solid #f04040; }
+
+    /* BREAKING */
+    .breaking { background: var(--red-alert); color: white; padding: 10px 40px; display: flex; align-items: center; gap: 16px; font-size: 13px; overflow: hidden; }
+    .breaking-label { background: white; color: var(--red-alert); font-weight: 700; font-size: 10px; letter-spacing: 2px; padding: 3px 8px; text-transform: uppercase; flex-shrink: 0; }
+    .ticker-wrap { overflow: hidden; flex: 1; }
+    .ticker { display: flex; animation: ticker 32s linear infinite; white-space: nowrap; }
+    .ticker span { margin-right: 80px; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* PAGE */
+    .page { max-width: 1240px; margin: 0 auto; padding: 40px 40px 60px; }
+    .layout { display: grid; grid-template-columns: 1fr 320px; gap: 50px; align-items: start; }
+
+    /* ARTICLE HEADER */
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .badge { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 5px 12px; }
+    .badge-inv { background: var(--ink); color: var(--gold); }
+    .badge-war { background: var(--red-light); color: var(--red-alert); }
+    .badge-war .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red-alert); animation: pulse 1.5s infinite; }
+    .kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); margin-bottom: 12px; }
+
+    h1.title { font-family: 'Source Serif 4', serif; font-size: clamp(28px,4vw,54px); font-weight: 900; line-height: 1.08; color: var(--ink); letter-spacing: -.5px; margin-bottom: 20px; }
+    h1.title em { font-style: italic; color: var(--amber); }
+
+    .deck { font-family: 'Source Serif 4', serif; font-size: 19px; font-weight: 300; line-height: 1.55; color: var(--dark-gray); margin-bottom: 24px; border-left: 4px solid var(--gold); padding-left: 18px; }
+
+    .byline { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--light-gray); border-bottom: 1px solid var(--light-gray); margin-bottom: 28px; font-size: 12.5px; color: var(--dark-gray); flex-wrap: wrap; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .byline-name { font-weight: 600; color: var(--ink); }
+    .byline-loc { display: flex; align-items: center; gap: 5px; background: var(--paper); padding: 4px 10px; font-size: 11px; font-weight: 500; margin-left: auto; }
+
+    /* SHARE */
+    .share { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--light-gray); margin-bottom: 28px; flex-wrap: wrap; }
+    .share-lbl { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid-gray); font-family: 'IBM Plex Mono', monospace; }
+    .sbtn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px; font-size: 11.5px; font-weight: 600; border: 1.5px solid var(--light-gray); color: var(--dark-gray); cursor: pointer; transition: all .2s; text-decoration: none; }
+    .sbtn:hover { border-color: var(--ink); background: var(--ink); color: white; }
+
+    /* HERO — portrait style for a profile piece */
+    .hero-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 8px; min-height: 400px; }
+    .hero-portrait {
+      background:
+        linear-gradient(160deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.6) 100%),
+        linear-gradient(135deg, #0d1a2a 0%, #1a2d1a 40%, #2a1a0a 70%, #0a1020 100%);
+      position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 28px;
+    }
+    /* Stylized "portrait" using CSS geometry */
+    .portrait-figure { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 200px; }
+    .portrait-head { width: 80px; height: 90px; background: linear-gradient(160deg, #c8a882, #a07850); border-radius: 40px 40px 35px 35px; margin: 0 auto; position: relative; }
+    .portrait-head::after { content:''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 30px; height: 20px; background: #c8a882; border-radius: 0 0 10px 10px; }
+    .portrait-suit { width: 160px; height: 180px; background: linear-gradient(160deg, #1a1a2a, #0d0d1a); border-radius: 80px 80px 10px 10px / 40px 40px 10px 10px; margin: 0 auto; position: relative; }
+    .portrait-suit::before { content:''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 60px; background: linear-gradient(160deg, #e8e0d0, #d0c8b8); clip-path: polygon(30% 0%, 70% 0%, 60% 100%, 40% 100%); }
+    .portrait-tie { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); width: 14px; height: 50px; background: linear-gradient(180deg, #8b0000, #cc0000); clip-path: polygon(20% 0%, 80% 0%, 100% 70%, 50% 100%, 0% 70%); }
+    .chip-bg { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(0,200,100,.03) 20px, rgba(0,200,100,.03) 21px), repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(0,200,100,.03) 20px, rgba(0,200,100,.03) 21px); }
+    .circuit-lines { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; }
+    .cline { position: absolute; background: rgba(0,220,120,.12); }
+    .hero-name-overlay { position: relative; z-index: 2; }
+    .hero-name { font-family: 'Source Serif 4', serif; font-size: 28px; font-weight: 900; color: white; line-height: 1.1; }
+    .hero-title-sub { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,.5); margin-top: 6px; }
+
+    .hero-stats { background: var(--ink); display: flex; flex-direction: column; justify-content: center; padding: 36px; gap: 0; }
+    .hero-stat-item { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .hero-stat-item:last-child { border-bottom: none; }
+    .hstat-val { font-family: 'Source Serif 4', serif; font-size: 36px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .hstat-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.4); margin-top: 5px; }
+    .hstat-note { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 4px; line-height: 1.4; }
+
+    figcaption { font-size: 11.5px; color: var(--mid-gray); padding: 8px 0 20px; font-style: italic; border-bottom: 1px solid var(--light-gray); margin-bottom: 28px; }
+
+    /* BODY */
+    .body p { font-family: 'Source Serif 4', serif; font-size: 18px; line-height: 1.85; color: #252219; margin-bottom: 26px; }
+    .body p:first-child::first-letter { font-size: 4.2em; font-weight: 900; line-height: .78; float: left; margin-right: 8px; margin-top: 6px; color: var(--gold); font-family: 'Source Serif 4', serif; }
+    .body h2 { font-family: 'Source Serif 4', serif; font-size: 24px; font-weight: 700; color: var(--ink); margin: 44px 0 18px; padding-top: 28px; border-top: 2px solid var(--light-gray); }
+    .body h2 em { font-style: italic; color: var(--amber); }
+
+    /* PULL QUOTE */
+    .pq { margin: 36px 0; padding: 28px 32px; border-top: 3px solid var(--gold); border-bottom: 1px solid var(--light-gray); background: #faf8f2; }
+    .pq p { font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 600; font-style: italic; line-height: 1.4; color: var(--ink); margin: 0 0 10px; }
+    .pq p::first-letter { all: unset; }
+    .pq cite { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1.5px; color: var(--mid-gray); font-style: normal; display: block; text-transform: uppercase; }
+
+    /* INFOBOX */
+    .infobox { background: var(--paper); border: 1px solid var(--light-gray); border-left: 4px solid var(--gold); padding: 24px 26px; margin: 36px 0; }
+    .infobox-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+    .infobox table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .infobox tr { border-bottom: 1px solid var(--light-gray); }
+    .infobox tr:last-child { border-bottom: none; }
+    .infobox td { padding: 8px 4px; vertical-align: top; font-family: 'IBM Plex Sans', sans-serif; }
+    .infobox td:first-child { color: var(--mid-gray); font-size: 11px; width: 38%; padding-right: 12px; padding-top: 10px; }
+    .infobox td:last-child { font-weight: 500; color: var(--dark-gray); }
+
+    /* CONNECTIONS DIAGRAM */
+    .diagram { border: 1px solid var(--light-gray); margin: 32px 0; overflow: hidden; }
+    .diagram-head { background: #1a1408; color: var(--gold); font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; padding: 10px 18px; display: flex; justify-content: space-between; }
+    .diagram-head span { color: rgba(184,150,12,.4); }
+    .diagram-body { background: #0e0c08; padding: 32px 24px; min-height: 280px; position: relative; display: flex; align-items: center; justify-content: center; }
+
+    /* Node diagram via CSS */
+    .nodes { position: relative; width: 100%; max-width: 600px; height: 220px; }
+    .node { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .node-circle { border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .node-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; text-align: center; line-height: 1.4; white-space: nowrap; }
+
+    /* Center node */
+    .n-center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .n-center .node-circle { width: 70px; height: 70px; background: radial-gradient(circle, #d4a020, #8a6010); border: 2px solid #d4a020; }
+    .n-center .node-lbl { color: #d4a020; font-size: 10px; font-weight: 500; }
+
+    .n-v { top: 10px; left: 10px; }
+    .n-v .node-circle { width: 52px; height: 52px; background: rgba(90,140,60,.25); border: 1.5px solid rgba(90,140,60,.6); }
+    .n-v .node-lbl { color: rgba(90,180,80,.7); }
+
+    .n-k { top: 10px; right: 10px; }
+    .n-k .node-circle { width: 52px; height: 52px; background: rgba(140,90,60,.25); border: 1.5px solid rgba(140,90,60,.6); }
+    .n-k .node-lbl { color: rgba(180,120,80,.7); }
+
+    .n-fund { bottom: 10px; left: 5%; }
+    .n-fund .node-circle { width: 46px; height: 46px; background: rgba(30,60,120,.35); border: 1.5px solid rgba(60,100,180,.5); }
+    .n-fund .node-lbl { color: rgba(100,160,220,.7); }
+
+    .n-lab { bottom: 10px; right: 5%; }
+    .n-lab .node-circle { width: 46px; height: 46px; background: rgba(100,20,20,.35); border: 1.5px solid rgba(180,40,40,.5); }
+    .n-lab .node-lbl { color: rgba(220,100,100,.7); }
+
+    .n-onu { bottom: 50%; right: 4%; transform: translateY(50%); }
+    .n-onu .node-circle { width: 42px; height: 42px; background: rgba(20,80,100,.3); border: 1.5px solid rgba(40,140,180,.45); }
+    .n-onu .node-lbl { color: rgba(80,180,220,.65); }
+
+    /* SVG connector lines */
+    .diagram-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .diagram-legend { background: #13110a; padding: 12px 18px; display: flex; gap: 20px; flex-wrap: wrap; border-top: 1px solid rgba(184,150,12,.15); }
+    .dleg { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: rgba(184,150,12,.5); display: flex; align-items: center; gap: 7px; }
+    .dleg-line { width: 24px; height: 2px; }
+
+    /* TIMELINE */
+    .timeline { margin: 32px 0; }
+    .tl-item { display: grid; grid-template-columns: 90px 1fr; gap: 16px; margin-bottom: 4px; }
+    .tl-year { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; color: var(--gold); text-align: right; padding-top: 2px; }
+    .tl-content { padding: 0 0 20px 20px; border-left: 1px solid var(--light-gray); position: relative; }
+    .tl-content::before { content: ''; position: absolute; left: -5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+    .tl-content strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+    .tl-content p { font-family: 'IBM Plex Sans', sans-serif; font-size: 13.5px; line-height: 1.6; color: var(--dark-gray); margin: 0; }
+    .tl-content p::first-letter { all: unset; }
+
+    /* WARNING BOX */
+    .warn-box { background: #1a0f00; border: 1px solid rgba(212,130,10,.4); border-left: 4px solid var(--amber); padding: 20px 22px; margin: 32px 0; display: flex; gap: 16px; align-items: flex-start; }
+    .warn-icon { font-size: 22px; flex-shrink: 0; padding-top: 2px; }
+    .warn-text { font-size: 13px; color: rgba(255,220,160,.8); line-height: 1.65; font-family: 'IBM Plex Sans', sans-serif; }
+    .warn-text strong { color: var(--amber); display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+
+    /* SIDEBAR */
+    .sidebar { display: flex; flex-direction: column; gap: 28px; }
+    .widget { background: var(--white); border: 1px solid var(--light-gray); }
+    .whead { background: var(--ink); color: white; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* PROFILE CARD */
+    .profile-card-body { padding: 20px 16px; }
+    .profile-portrait-mini { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #0d1a2a, #1a2d1a); display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 14px; border: 3px solid var(--gold); }
+    .profile-name { font-family: 'Source Serif 4', serif; font-size: 17px; font-weight: 700; color: var(--ink); text-align: center; }
+    .profile-subtitle { font-size: 11px; color: var(--mid-gray); text-align: center; margin-bottom: 16px; }
+    .profile-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--light-gray); font-size: 12.5px; }
+    .profile-row:last-child { border-bottom: none; }
+    .profile-row span:first-child { color: var(--mid-gray); font-size: 11px; }
+    .profile-row span:last-child { font-weight: 500; color: var(--dark-gray); }
+
+    /* STOCK WIDGET */
+    .stock-body { padding: 16px; }
+    .stock-ticker { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--gold); font-weight: 500; }
+    .stock-price { font-family: 'Source Serif 4', serif; font-size: 32px; font-weight: 900; color: var(--ink); line-height: 1; margin: 4px 0; }
+    .stock-change { font-size: 13px; font-weight: 600; }
+    .stock-change.up { color: #2a7a2a; }
+    .stock-change.down { color: var(--red-alert); }
+    /* Mini chart bars */
+    .mini-chart { display: flex; align-items: flex-end; gap: 3px; height: 40px; margin-top: 12px; }
+    .bar { flex: 1; border-radius: 1px 1px 0 0; transition: opacity .2s; cursor: pointer; }
+    .bar:hover { opacity: .75; }
+    .chart-label { display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--mid-gray); margin-top: 4px; }
+    .stock-note { font-size: 10.5px; color: var(--mid-gray); margin-top: 10px; border-top: 1px solid var(--light-gray); padding-top: 10px; }
+
+    /* LIVE UPDATES */
+    .upd { padding: 13px 16px; border-bottom: 1px solid var(--light-gray); display: grid; grid-template-columns: 50px 1fr; gap: 10px; }
+    .upd:last-child { border-bottom: none; }
+    .upd-time { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--red-alert); font-weight: 500; padding-top: 2px; }
+    .upd-text { font-size: 13px; line-height: 1.5; color: var(--dark-gray); }
+    .upd-text strong { color: var(--ink); display: block; margin-bottom: 2px; font-size: 13px; }
+
+    /* RELATED */
+    .rel { padding: 12px 16px; border-bottom: 1px solid var(--light-gray); display: flex; gap: 12px; align-items: flex-start; cursor: pointer; transition: background .2s; }
+    .rel:last-child { border-bottom: none; }
+    .rel:hover { background: var(--paper); }
+    .rel-thumb { width: 64px; height: 48px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .rel-hl { font-family: 'Source Serif 4', serif; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+    .rel-time { font-size: 11px; color: var(--mid-gray); margin-top: 4px; }
+
+    /* FOOTER */
+    footer { background: var(--ink); color: rgba(255,255,255,.4); padding: 40px 40px 24px; margin-top: 60px; }
+    .footer-grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-logo { font-family: 'Source Serif 4', serif; font-size: 24px; font-weight: 900; color: white; letter-spacing: -1px; margin-bottom: 10px; }
+    .footer-logo span { color: var(--red-alert); }
+    .footer-about { font-size: 12px; line-height: 1.7; max-width: 280px; }
+    .fcol h4 { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 14px; }
+    .fcol a { display: block; font-size: 12.5px; color: rgba(255,255,255,.4); margin-bottom: 8px; text-decoration: none; transition: color .2s; }
+    .fcol a:hover { color: white; }
+    .footer-bottom { max-width: 1240px; margin: 20px auto 0; display: flex; justify-content: space-between; font-size: 11px; }
+
+    /* READING PROGRESS */
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); z-index: 9999; transition: width .1s; width: 0%; }
+
+    /* ANIM */
+    .article-main { animation: fadeIn .6s ease both; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    @media(max-width:900px){
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .masthead, .page { padding-left: 20px; padding-right: 20px; }
+      nav, .util-bar, .breaking { padding-left: 20px; padding-right: 20px; }
+      .hero-wrap { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: row; flex-wrap: wrap; gap: 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<div class="util-bar">
+  <div><span class="live-dot"></span>COBERTURA EN VIVO · Conflicto del Mar de Aldria — Día 47</div>
+  <div class="util-right"><span>Edición Internacional</span><span>Miércoles, 4 de marzo de 2026</span></div>
+</div>
+
+<header class="masthead">
+  <div>
+    <div class="logo">CRONOS<span>MUNDIAL</span></div>
+    <div class="logo-tagline">Periodismo de rigor · Desde 1948</div>
+  </div>
+  <div class="masthead-meta">
+    <div><strong>Investigación exclusiva:</strong> Los negocios detrás de la guerra</div>
+    <div>Acceso a documentos filtrados · Tres meses de investigación</div>
+  </div>
+</header>
+
+<nav>
+  <a href="#">Portada</a>
+  <a href="#" class="active">Internacional</a>
+  <a href="#">Política</a>
+  <a href="#">Economía</a>
+  <a href="#">Tecnología</a>
+  <a href="#">Ciencia</a>
+  <a href="#">Opinión</a>
+  <a href="#">Video</a>
+</nav>
+
+<div class="breaking">
+  <div class="breaking-label">Urgente</div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>🔴 Valdoria bombardea Puerto Mayor de Neth-Aldria · 34 militares muertos · ONU convoca sesión de emergencia · Bolsas caen 2.3% · Nexacore Industries sube 8% en bolsa tras la ofensiva · Senado de Terrath pide investigar vínculos de Voss con el conflicto</span>
+      <span>🔴 Valdoria bombardea Puerto Mayor de Neth-Aldria · 34 militares muertos · ONU convoca sesión de emergencia · Bolsas caen 2.3% · Nexacore Industries sube 8% en bolsa tras la ofensiva · Senado de Terrath pide investigar vínculos de Voss con el conflicto</span>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="layout">
+    <article class="article-main">
+
+      <div class="eyebrow">
+        <div class="badge badge-inv">🔍 Investigación Exclusiva</div>
+        <div class="badge badge-war"><span class="dot"></span>Guerra en Aldria</div>
+      </div>
+      <div class="kicker">Negocios · Tecnología · Conflicto Armado</div>
+
+      <h1 class="title">Kael Voss: el magnate de los <em>microchips de IA</em> que apostó por ambos lados de la guerra</h1>
+
+      <p class="deck">El fundador de Nexacore Industries proveyó tecnología de reconocimiento autónomo a Valdoria y, simultáneamente, financió laboratorios de defensa en Kethara. Documentos internos obtenidos por CronosMundial revelan que el conflicto en el Mar de Aldria no comenzó con un disparo — sino con una patente.</p>
+
+      <div class="byline">
+        <div class="avatar" style="background:linear-gradient(135deg,#5a1a6a,#3a0a4a)">ER</div>
+        <div>
+          <div class="byline-name">Elara Rost &amp; Tomás Vedral</div>
+          <div style="font-size:11.5px;color:var(--mid-gray)">Unidad de Investigación · CronosMundial</div>
+        </div>
+        <span style="color:var(--light-gray)">·</span>
+        <span style="font-size:12px;color:var(--mid-gray)">Miércoles, 4 de marzo de 2026 · 06:00 GMT</span>
+        <div class="byline-loc" style="color:var(--dark-gray)">📍 VALORHEIM / KETH-SURA / NEXUS CITY</div>
+      </div>
+
+      <div class="share">
+        <span class="share-lbl">Compartir</span>
+        <a class="sbtn" href="#">𝕏 Twitter</a>
+        <a class="sbtn" href="#">f Facebook</a>
+        <a class="sbtn" href="#">in LinkedIn</a>
+        <a class="sbtn" href="#">🔗 Enlace</a>
+      </div>
+
+      <!-- HERO -->
+      <figure>
+        <div class="hero-wrap">
+          <div class="hero-portrait">
+            <div class="chip-bg"></div>
+            <div class="circuit-lines">
+              <div class="cline" style="width:1px;height:100%;left:25%;top:0"></div>
+              <div class="cline" style="width:1px;height:100%;left:60%;top:0"></div>
+              <div class="cline" style="width:100%;height:1px;left:0;top:30%"></div>
+              <div class="cline" style="width:100%;height:1px;left:0;top:65%"></div>
+              <div class="cline" style="width:40%;height:1px;left:25%;top:48%"></div>
+            </div>
+            <div class="portrait-figure">
+              <div class="portrait-head"></div>
+              <div class="portrait-suit">
+                <div class="portrait-tie"></div>
+              </div>
+            </div>
+            <div class="hero-name-overlay">
+              <div class="hero-name">Kael Voss</div>
+              <div class="hero-title-sub">CEO · Nexacore Industries · Est. 2011</div>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat-item">
+              <div class="hstat-val">$34.8B</div>
+              <div class="hstat-lbl">Patrimonio estimado</div>
+              <div class="hstat-note">Fortuna 500 · Posición #38 global</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hstat-val">NXC-7</div>
+              <div class="hstat-lbl">Chip en el centro del conflicto</div>
+              <div class="hstat-note">Procesador de IA para sistemas de armas autónomas</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hstat-val">2</div>
+              <div class="hstat-lbl">Contratos militares activos</div>
+              <div class="hstat-note">Uno con Valdoria. Otro con subsidiaria en Kethara.</div>
+            </div>
+            <div class="hero-stat-item">
+              <div class="hstat-val">+18%</div>
+              <div class="hstat-lbl">Alza en bolsa desde enero</div>
+              <div class="hstat-note">Desde el inicio del conflicto armado (16 ene. 2026)</div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Kael Voss durante la presentación del chip NXC-7 en Nexus City (archivo, septiembre 2025). A su derecha, el prototipo del sistema de targeting autónomo que meses después aparecería en drones militares valdorianos. — Agencia Aldria Press</figcaption>
+      </figure>
+
+      <div class="warn-box">
+        <div class="warn-icon">⚠️</div>
+        <div class="warn-text">
+          <strong>Nota de la Redacción</strong>
+          Esta investigación se basa en documentos internos filtrados, registros mercantiles verificados, y declaraciones de cinco fuentes con conocimiento directo que solicitaron el anonimato por temor a represalias. Nexacore Industries respondió con un comunicado que niega "cualquier conflicto de interés". CronosMundial solicitó entrevista con Kael Voss; no hubo respuesta.
+        </div>
+      </div>
+
+      <!-- BODY -->
+      <div class="body">
+
+        <p>Todo empieza con una patente. El 14 de agosto de 2023, Nexacore Industries registró en la Oficina de Propiedad Intelectual de Terrath el diseño del procesador NXC-7: un chip neuronal de baja potencia capaz de procesar datos de sensores en tiempo real para "navegación autónoma en entornos hostiles". La descripción era técnica, casi aburrida. Lo que la patente no mencionaba era que el primer cliente interesado no era ninguna empresa de drones civiles. Era el Ministerio de Defensa de Valdoria.</p>
+
+        <p>Tres años después, el 4 de marzo de 2026, mientras los misiles de crucero valdorianos destruían el Puerto Mayor de Neth-Aldria, las acciones de Nexacore Industries subían un 8.3% en el índice bursátil de Nexus City. Era la décima vez que la acción registraba una ganancia significativa en una jornada en que el conflicto de Aldria escalaba. La correlación no se le escapó a nadie.</p>
+
+        <div class="infobox">
+          <div class="infobox-title">Perfil — Kael Voss</div>
+          <table>
+            <tr><td>Nombre completo</td><td>Kael Dmitri Voss</td></tr>
+            <tr><td>Nacimiento</td><td>1979, Nexus City (ciudadano de Estado Libre de Nexus)</td></tr>
+            <tr><td>Empresa</td><td>Nexacore Industries (fundada 2011)</td></tr>
+            <tr><td>Sede</td><td>Nexus City, Estado Libre de Nexus</td></tr>
+            <tr><td>Patrimonio estimado</td><td>$34.8 billones (Forbes Aldria, 2025)</td></tr>
+            <tr><td>Especializaciones</td><td>Microchips de IA, sistemas de targeting autónomo, reconocimiento de imagen en tiempo real</td></tr>
+            <tr><td>Contratos militares</td><td>Valdoria (directo) · Kethara (vía subsidiaria Greynode Ltd.)</td></tr>
+            <tr><td>Investigaciones abiertas</td><td>Senado de Terrath (en curso) · Interpol Aldria (preliminar)</td></tr>
+          </table>
+        </div>
+
+        <h2>El chip que ve en la oscuridad</h2>
+
+        <p>El NXC-7 no es un componente ordinario. Según los ingenieros que trabajaron en su desarrollo —dos de los cuales hablaron con CronosMundial bajo condición de anonimato— el chip fue diseñado desde sus inicios con un doble propósito: aplicaciones comerciales de robótica industrial y, en su configuración militar clasificada, procesamiento de datos para sistemas de armas autónomas.</p>
+
+        <p>En términos concretos: un dron equipado con NXC-7 puede identificar, seguir y neutralizar un objetivo sin intervención humana, usando únicamente los datos de sus propios sensores. No necesita conexión a satélite. No emite señal rastreable. Funciona bajo interferencia electromagnética total. Para cualquier ejército del mundo, ese perfil técnico equivale a un sueño operacional.</p>
+
+        <div class="pq">
+          <p>"Voss no vende chips. Vende decisiones de vida o muerte a una velocidad que ningún soldado puede alcanzar. Y lo hace sin ningún marco legal que lo regule."</p>
+          <cite>— Fuente anónima, ex ingeniero sénior de Nexacore Industries</cite>
+        </div>
+
+        <p>Los primeros drones equipados con NXC-7 aparecieron en el inventario de las Fuerzas Aéreas de Valdoria en octubre de 2025, tres meses antes del inicio del conflicto. Organismos independientes de verificación de armamento identificaron los procesadores al analizar los restos de drones abatidos en los primeros días de la guerra.</p>
+
+        <h2>El doble juego: <em>Greynode Ltd.</em></h2>
+
+        <p>Lo que distingue a Kael Voss de otros proveedores de tecnología militar es lo que sus abogados describen como "diversificación estratégica de clientes". Lo que sus críticos llaman, sin eufemismos, financiar los dos lados de una guerra.</p>
+
+        <p>Documentos mercantiles obtenidos por esta redacción muestran que en 2022 Nexacore registró en el paraíso fiscal de las Islas Mevra una filial denominada Greynode Ltd. Greynode firmó ese mismo año un contrato de "asesoría tecnológica avanzada" con el Centro de Investigación de Defensa de Kethara (CIDK), valorado en 340 millones de unidades de reserva. El contrato incluía transferencia de tecnología de procesadores y "acceso a arquitectura de software de reconocimiento autónomo".</p>
+
+        <p>Traducido del lenguaje corporativo: Kethara también tenía acceso a variantes del NXC-7. Una versión ligeramente diferente, con limitaciones artificiales en su capacidad de targeting, pero basada en el mismo núcleo arquitectónico. Dos ejércitos. Un mismo chip. Un mismo dueño.</p>
+
+        <!-- DIAGRAM -->
+        <div class="diagram">
+          <div class="diagram-head">Red de Conexiones — Nexacore Industries / Kael Voss <span>Reconstrucción CronosMundial</span></div>
+          <div class="diagram-body">
+            <svg class="diagram-svg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid meet">
+              <!-- Lines from center to nodes -->
+              <line x1="300" y1="110" x2="90" y2="45"  stroke="rgba(212,130,10,.5)" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="300" y1="110" x2="510" y2="45"  stroke="rgba(212,130,10,.5)" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <line x1="300" y1="110" x2="70"  y2="185" stroke="rgba(60,120,200,.4)" stroke-width="1" stroke-dasharray="4,3"/>
+              <line x1="300" y1="110" x2="530" y2="185" stroke="rgba(200,60,60,.4)"  stroke-width="1" stroke-dasharray="4,3"/>
+              <line x1="300" y1="110" x2="540" y2="108" stroke="rgba(40,160,200,.35)" stroke-width="1" stroke-dasharray="4,3"/>
+              <!-- Valdoria <-> Kethara dotted (conflict) -->
+              <line x1="90" y1="45" x2="510" y2="45" stroke="rgba(200,40,40,.3)" stroke-width="1" stroke-dasharray="6,4"/>
+            </svg>
+            <div class="nodes">
+              <div class="node n-center">
+                <div class="node-circle">🔲</div>
+                <div class="node-lbl" style="color:#d4a020;font-size:11px;font-weight:600">KAEL VOSS<br><span style="font-size:9px;color:rgba(212,130,10,.6)">Nexacore Industries</span></div>
+              </div>
+              <div class="node n-v">
+                <div class="node-circle">🟢</div>
+                <div class="node-lbl">VALDORIA<br>Contrato directo<br>NXC-7 Militar</div>
+              </div>
+              <div class="node n-k">
+                <div class="node-circle">🟤</div>
+                <div class="node-lbl">KETHARA<br>Vía Greynode Ltd.<br>NXC-7 Civil/Def.</div>
+              </div>
+              <div class="node n-fund">
+                <div class="node-circle">💼</div>
+                <div class="node-lbl">FONDOS<br>Mevra Capital<br>Paraíso fiscal</div>
+              </div>
+              <div class="node n-lab">
+                <div class="node-circle">🔬</div>
+                <div class="node-lbl">CIDK<br>Lab. Defensa<br>Kethara</div>
+              </div>
+              <div class="node n-onu">
+                <div class="node-circle">🔵</div>
+                <div class="node-lbl">ONU<br>Bajo<br>escrutinio</div>
+              </div>
+            </div>
+          </div>
+          <div class="diagram-legend">
+            <div class="dleg"><div class="dleg-line" style="background:rgba(212,130,10,.6)"></div>Contrato directo</div>
+            <div class="dleg"><div class="dleg-line" style="background:rgba(60,120,200,.5)"></div>Flujo financiero</div>
+            <div class="dleg"><div class="dleg-line" style="background:rgba(200,40,40,.5)"></div>Zona de conflicto activo</div>
+          </div>
+        </div>
+
+        <h2>La línea del tiempo que nadie quería ver</h2>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">Ago. 2023</div>
+            <div class="tl-content">
+              <strong>Patente del NXC-7</strong>
+              <p>Nexacore Industries registra el procesador en Terrath. El primer cliente ya estaba acordado: el Ministerio de Defensa de Valdoria.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Nov. 2023</div>
+            <div class="tl-content">
+              <strong>Creación de Greynode Ltd.</strong>
+              <p>Nexacore registra la filial en las Islas Mevra. Semanas después firma contrato con el Centro de Investigación de Defensa de Kethara.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Mar. 2024</div>
+            <div class="tl-content">
+              <strong>Descubrimiento geológico en el Estrecho</strong>
+              <p>Se confirman reservas de niobio en el fondo marino. Nexacore adquiere en los días siguientes participaciones en tres empresas extractoras.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Oct. 2025</div>
+            <div class="tl-content">
+              <strong>NXC-7 en inventario militar valdoriano</strong>
+              <p>Primeros drones con el procesador aparecen en maniobras militares en la frontera del Grahen, documentados por satélite.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">16 Ene. 2026</div>
+            <div class="tl-content">
+              <strong>Inicio del conflicto armado</strong>
+              <p>Tropas valdorianas cruzan el Grahen. Las acciones de Nexacore suben 4.1% ese día. Voss se encuentra en su yate privado en el Mediterráneo Aldrio.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">4 Mar. 2026</div>
+            <div class="tl-content">
+              <strong>Bombardeo del puerto. +8.3% en bolsa.</strong>
+              <p>El día más sangriento del conflicto es también el mejor día bursátil de Nexacore desde su salida a bolsa en 2019.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>¿Sabía lo que iba a pasar?</h2>
+
+        <p>La pregunta que recorre los pasillos del Senado de Terrath y las oficinas de la Unidad de Crímenes Económicos de Interpol Aldria es si Kael Voss no solo se benefició del conflicto, sino si lo anticipó — o, en el límite más oscuro de la investigación, si contribuyó a crearlo.</p>
+
+        <p>Lo que los investigadores han podido constatar hasta ahora: entre marzo y diciembre de 2024 —el año posterior al descubrimiento de las reservas de niobio en el Estrecho— Nexacore y entidades vinculadas a Voss realizaron 14 reuniones documentadas con funcionarios de defensa de Valdoria. En el mismo periodo, Greynode Ltd. transfirió 90 millones de reservas al CIDK ketharo bajo la rúbrica de "actualización de infraestructura tecnológica".</p>
+
+        <p>Para algunos analistas, la hipótesis es que Voss sabía que el conflicto era inevitable y se posicionó para ganar con cualquier resultado. Para otros, que su tecnología fue el catalizador que desequilibró la balanza de poder y convenció a Valorheim de que podía ganar una guerra corta. Ambas hipótesis son, a su manera, igualmente perturbadoras.</p>
+
+        <div class="pq">
+          <p>"Si se demuestra que Nexacore proveyó tecnología a ambos bandos simultáneamente, estaríamos ante el primer caso documentado de un privado que financió una guerra para rentabilizarla. No hay precedente legal para eso."</p>
+          <cite>— Dra. Oana Selva, cátedra de Derecho Internacional, Universidad de Terrath</cite>
+        </div>
+
+        <p>Kael Voss, a través de su oficina de comunicación, negó toda irregularidad. "Nexacore Industries opera en estricto cumplimiento de todas las regulaciones de exportación de tecnología vigentes. La empresa no toma posición en conflictos geopolíticos entre estados soberanos." El comunicado fue emitido a las 6:02 AM del martes — cuatro horas antes de que los misiles alcanzaran el puerto de Neth-Aldria.</p>
+
+      </div>
+    </article>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- PROFILE CARD -->
+      <div class="widget">
+        <div class="whead">Perfil del Protagonista</div>
+        <div class="profile-card-body">
+          <div class="profile-portrait-mini">🧑‍💼</div>
+          <div class="profile-name">Kael Voss</div>
+          <div class="profile-subtitle">CEO &amp; Fundador · Nexacore Industries</div>
+          <div class="profile-row"><span>Edad</span><span>46 años</span></div>
+          <div class="profile-row"><span>Sede</span><span>Nexus City</span></div>
+          <div class="profile-row"><span>Patrimonio</span><span style="color:var(--amber);font-weight:700">$34.8B</span></div>
+          <div class="profile-row"><span>Empleados</span><span>42,000 global</span></div>
+          <div class="profile-row"><span>Producto estrella</span><span>Chip NXC-7</span></div>
+          <div class="profile-row"><span>Estado legal</span><span style="color:var(--red-alert)">Bajo investigación</span></div>
+        </div>
+      </div>
+
+      <!-- STOCK WIDGET -->
+      <div class="widget">
+        <div class="whead">Nexacore Industries · Mercados</div>
+        <div class="stock-body">
+          <div class="stock-ticker">NXC · Nexus Stock Exchange</div>
+          <div class="stock-price">$482.30</div>
+          <div class="stock-change up">▲ +8.3% hoy (+$37.10)</div>
+          <div class="mini-chart">
+            <div class="bar" style="height:40%;background:#c8d0c8"></div>
+            <div class="bar" style="height:55%;background:#c8d0c8"></div>
+            <div class="bar" style="height:48%;background:#c8d0c8"></div>
+            <div class="bar" style="height:60%;background:#c8d0c8"></div>
+            <div class="bar" style="height:52%;background:#c8d0c8"></div>
+            <div class="bar" style="height:65%;background:#c8d0c8"></div>
+            <div class="bar" style="height:58%;background:#c8d0c8"></div>
+            <div class="bar" style="height:72%;background:#b8c8b8"></div>
+            <div class="bar" style="height:68%;background:#b8c8b8"></div>
+            <div class="bar" style="height:80%;background:#a8c0a8"></div>
+            <div class="bar" style="height:75%;background:#a8c0a8"></div>
+            <div class="bar" style="height:88%;background:#80aa80"></div>
+            <div class="bar" style="height:82%;background:#80aa80"></div>
+            <div class="bar" style="height:100%;background:#2a7a2a"></div>
+          </div>
+          <div class="chart-label"><span>16 Ene</span><span>Hoy</span></div>
+          <div class="stock-note">+18.4% desde inicio del conflicto armado (16 ene. 2026). Índice general del mercado: −1.2% en el mismo período.</div>
+        </div>
+      </div>
+
+      <!-- LIVE -->
+      <div class="widget">
+        <div class="whead" style="justify-content:space-between">
+          Últimas noticias del caso
+          <span style="color:#f04040;font-size:10px;display:flex;align-items:center;gap:4px"><span class="live-dot" style="width:5px;height:5px"></span>VIVO</span>
+        </div>
+        <div class="upd"><div class="upd-time">09:30</div><div class="upd-text"><strong>Interpol abre expediente</strong>La Unidad de Crímenes Económicos de Interpol Aldria confirmó investigación preliminar.</div></div>
+        <div class="upd"><div class="upd-time">08:55</div><div class="upd-text"><strong>Senado exige comparecencia</strong>Comisión de Seguridad de Terrath cita a Voss a declarar antes del 15 de marzo.</div></div>
+        <div class="upd"><div class="upd-time">07:12</div><div class="upd-text"><strong>Nexacore sube 8.3%</strong>Las acciones alcanzan máximo histórico tras el bombardeo del Puerto de Neth-Aldria.</div></div>
+        <div class="upd"><div class="upd-time">06:02</div><div class="upd-text"><strong>Comunicado de Voss</strong>La empresa niega irregularidades y "conflicto de interés de cualquier naturaleza".</div></div>
+      </div>
+
+      <!-- RELATED -->
+      <div class="widget">
+        <div class="whead">Relacionados</div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#1a2a3a,#2a3a4a)">⚔️</div>
+          <div><div class="rel-hl">Valdoria bombardea puertos de Kethara: el día más oscuro del conflicto</div><div class="rel-time">Hoy · 03:17 GMT</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#2a1a0a,#3a2a1a)">🛢</div>
+          <div><div class="rel-hl">El niobio del Estrecho: por qué todos quieren ese fondo marino</div><div class="rel-time">Ayer</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#0a1a0a,#1a2a1a)">🤖</div>
+          <div><div class="rel-hl">La era de los drones autónomos: cuándo una máquina decide matar</div><div class="rel-time">Hace 3 días</div></div>
+        </div>
+        <div class="rel">
+          <div class="rel-thumb" style="background:linear-gradient(135deg,#1a1a2a,#2a2a3a)">⚖️</div>
+          <div><div class="rel-hl">El vacío legal que permite vender tecnología de guerra a países en conflicto</div><div class="rel-time">Hace 5 días</div></div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">CRONOS<span>MUNDIAL</span></div>
+      <p class="footer-about">Periodismo de rigor, análisis profundo y cobertura internacional desde 1948. Sede central en Terrath · Corresponsalías en 40 países. Este artículo es una obra de ficción creada con fines de diseño.</p>
+    </div>
+    <div class="fcol">
+      <h4>Secciones</h4>
+      <a href="#">Internacional</a>
+      <a href="#">Política</a>
+      <a href="#">Economía</a>
+      <a href="#">Tecnología</a>
+      <a href="#">Opinión</a>
+    </div>
+    <div class="fcol">
+      <h4>Investigaciones</h4>
+      <a href="#">Guerra en Aldria</a>
+      <a href="#">El caso Voss</a>
+      <a href="#">Tecnología militar</a>
+      <a href="#">Paraísos fiscales</a>
+      <a href="#">Armas autónomas</a>
+    </div>
+    <div class="fcol">
+      <h4>CronosMundial</h4>
+      <a href="#">Sobre nosotros</a>
+      <a href="#">Política editorial</a>
+      <a href="#">Contacto</a>
+      <a href="#">Archivo</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CronosMundial. Todos los derechos reservados.</span>
+    <span>Ficción · Solo fines de diseño</span>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const el = document.documentElement;
+    const scrolled = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100;
+    document.getElementById('progress').style.width = scrolled + '%';
+  });
+</script>
+
+</body>
+</html>
