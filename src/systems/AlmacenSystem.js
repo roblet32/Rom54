@@ -147,7 +147,7 @@ export class AlmacenSystem {
         this.loadEmpleados();
         this.loadSistemas();
         this.updateCounter();
-        this.startSimulation();
+        // this.startSimulation(); // Deshabilitado para no mostrar notificaciones en modo TI
     }
 
     setupEventListeners() {

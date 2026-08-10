@@ -10,6 +10,8 @@ import { ChatPersonalSystem } from './systems/ChatPersonalSystem.js';
 import { SnakeGameSystem } from './systems/SnakeGameSystem.js';
 import { AlmacenSystem } from './systems/AlmacenSystem.js';
 import { ServerManager } from './systems/servers/ServerManager.js';
+import { ServerManagerApp } from './systems/ServerManagerApp.js';
+import { ITMissionManager } from './systems/ITMissionManager.js';
 import { EmailSystem } from './systems/EmailSystem.js';
 import { ProgressSystem } from './systems/ProgressSystem.js';
 import { QuickSettingsSystem } from './systems/QuickSettingsSystem.js';
@@ -36,6 +38,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2.5 Logic/Background Systems Initialization
     window.serverManager = new ServerManager();
+    window.serverManagerApp = new ServerManagerApp();
+    window.itMissionManager = new ITMissionManager();
     window.emailSystem = new EmailSystem();
     window.quickSettingsSystem = new QuickSettingsSystem();
 

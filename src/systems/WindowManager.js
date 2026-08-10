@@ -146,22 +146,22 @@ export class WindowManager {
         this.activeWindow = window;
     }
 
-    closeWindow(window) {
-        const appName = this.getAppNameFromWindow(window);
+    closeWindow(windowElement) {
+        const appName = this.getAppNameFromWindow(windowElement);
         if (appName && window.desktopSystem) {
             window.desktopSystem.closeApp(appName);
         }
     }
 
-    minimizeWindow(window) {
-        const appName = this.getAppNameFromWindow(window);
+    minimizeWindow(windowElement) {
+        const appName = this.getAppNameFromWindow(windowElement);
         if (appName && window.desktopSystem) {
             window.desktopSystem.minimizeApp(appName);
         }
     }
 
-    maximizeWindow(window) {
-        const appName = this.getAppNameFromWindow(window);
+    maximizeWindow(windowElement) {
+        const appName = this.getAppNameFromWindow(windowElement);
         if (appName && window.desktopSystem) {
             window.desktopSystem.maximizeApp(appName);
         }

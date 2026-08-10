@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="assets/styles/email.css">
     <link rel="stylesheet" href="assets/styles/login.css">
     <link rel="stylesheet" href="assets/styles/quicksettings.css">
+    <link rel="stylesheet" href="assets/styles/servermanager.css">
 
 </head>
 
@@ -81,17 +82,21 @@
                     <span>🌐</span>
                     <span>Navegador</span>
                 </div>
-                <div class="taskbar-app" data-app="chatpersonal">
+                <div class="taskbar-app" data-app="chatpersonal" style="display: none;">
                     <span>💕</span>
                     <span>ChatPersonal</span>
                 </div>
-                <div class="taskbar-app" data-app="almacen">
+                <div class="taskbar-app" data-app="almacen" style="display: none;">
                     <span>🏪</span>
                     <span>Almacén</span>
                 </div>
-                <div class="taskbar-app" data-app="snake">
+                <div class="taskbar-app" data-app="snake" style="display: none;">
                     <span>🐍</span>
                     <span>Snake</span>
+                </div>
+                <div class="taskbar-app" data-app="servermanager">
+                    <span>🖥️</span>
+                    <span>NOC</span>
                 </div>
                 <div class="taskbar-app" data-app="notepad">
                     <span>📝</span>
@@ -176,17 +181,21 @@
                 <div class="icon">🌐</div>
                 <div class="icon-label">Navegador</div>
             </div>
-            <div class="desktop-icon" data-app="chatpersonal">
+            <div class="desktop-icon" data-app="chatpersonal" style="display: none;">
                 <div class="icon">💕</div>
                 <div class="icon-label">ChatPersonal</div>
             </div>
-            <div class="desktop-icon" data-app="almacen">
+            <div class="desktop-icon" data-app="almacen" style="display: none;">
                 <div class="icon">🏪</div>
                 <div class="icon-label">Almacén</div>
             </div>
-            <div class="desktop-icon" data-app="snake">
+            <div class="desktop-icon" data-app="snake" style="display: none;">
                 <div class="icon">🐍</div>
                 <div class="icon-label">Snake</div>
+            </div>
+            <div class="desktop-icon" data-app="servermanager">
+                <div class="icon">🖥️</div>
+                <div class="icon-label">Gestor Servidores</div>
             </div>
             <div class="desktop-icon" data-app="notepad">
                 <div class="icon">📝</div>
@@ -223,6 +232,30 @@
                     <div class="console-input-line">
                         <span class="prompt">PS C:\Users\rosblet&gt;</span>
                         <input type="text" id="console-input" autocomplete="off" spellcheck="false" placeholder="">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ventana de Gestor de Servidores (NOC) -->
+            <div class="window" id="servermanager-window" style="display: none;">
+                <div class="window-header">
+                    <div class="window-title">🖥️ Centro de Operaciones de Red (NOC)</div>
+                    <div class="window-controls">
+                        <button class="minimize-btn">─</button>
+                        <button class="maximize-btn">□</button>
+                        <button class="close-btn">×</button>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <div class="servermanager-container">
+                        <!-- El contenido se cargará dinámicamente -->
+                        <div class="noc-header">
+                            <h2>Estado Global de Servidores</h2>
+                            <button id="noc-refresh-btn" class="noc-btn">🔄 Actualizar</button>
+                        </div>
+                        <div class="server-grid" id="noc-server-grid">
+                            <!-- Cards de servidores aquí -->
+                        </div>
                     </div>
                 </div>
             </div>
@@ -304,10 +337,7 @@
                                     <span>💻</span>
                                     <span>Mi PC</span>
                                 </div>
-                                <div class="drive-item" data-path="/archives/mi-PC/desktop">
-                                    <span>🖥️</span>
-                                    <span>Escritorio</span>
-                                </div>
+
                                 <div class="drive-item" data-path="/archives/mi-PC/documents">
                                     <span>📄</span>
                                     <span>Documentos</span>

@@ -172,12 +172,12 @@ Este proyecto utiliza **Vite** para el desarrollo y empaquetado.
 
 2. **Instala las dependencias**:
    ```bash
-   npm install
+   pnpm install
    ```
 
 3. **Inicia el servidor de desarrollo**:
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
 4. **Abre el navegador** en la dirección indicada (generalmente `http://localhost:5173`).

@@ -2,7 +2,7 @@ import { DEFAULT_FILE_SYSTEM, DEFAULT_FILE_CONTENTS } from './data/FileSystemDat
 
 export class FileManager {
     constructor() {
-        this.currentPath = '/';
+        this.currentPath = '/archives/mi-PC';
         this.history = [];
         this.historyIndex = -1;
         this.fileSystem = {};
@@ -14,6 +14,7 @@ export class FileManager {
         this.setupEventListeners();
         this.initializeFileSystem();
         this.loadCurrentDirectory();
+        this.updatePathDisplay();
     }
 
     setupEventListeners() {
@@ -50,12 +51,44 @@ export class FileManager {
                     if (!this.contentMap[fileName]) {
                         this.contentMap[fileName] = content;
 
-                        // Añadir a Documentos si existe la carpeta y no está ya allí
-                        if (this.fileSystem['/archives/mi-PC/documents'] && !this.fileSystem['/archives/mi-PC/documents'].items.includes(fileName)) {
-                            this.fileSystem['/archives/mi-PC/documents'].items.push(fileName);
+                        // Encontrar la carpeta correcta según DEFAULT_FILE_SYSTEM
+                        let targetFolder = '/archives/mi-PC/documents';
+                        for (const [folderPath, folderData] of Object.entries(DEFAULT_FILE_SYSTEM)) {
+                            if (folderData.items && folderData.items.includes(fileName)) {
+                                targetFolder = folderPath;
+                                break;
+                            }
+                        }
+                        
+                        if (this.fileSystem[targetFolder] && !this.fileSystem[targetFolder].items.includes(fileName)) {
+                            this.fileSystem[targetFolder].items.push(fileName);
                         }
                         changed = true;
                     }
+                }
+
+                // CORRECCIÓN AUTOMÁTICA: Asegurar que los archivos por defecto estén en la carpeta correcta
+                // Esto soluciona el problema si la versión anterior los guardó todos en Documentos.
+                for (const [folderPath, folderData] of Object.entries(DEFAULT_FILE_SYSTEM)) {
+                    folderData.items.forEach(fileName => {
+                        if (this.contentMap[fileName]) {
+                            // Añadir a la carpeta correcta si no está
+                            if (this.fileSystem[folderPath] && !this.fileSystem[folderPath].items.includes(fileName)) {
+                                this.fileSystem[folderPath].items.push(fileName);
+                                changed = true;
+                            }
+                            // Eliminar de las carpetas incorrectas
+                            Object.keys(this.fileSystem).forEach(otherPath => {
+                                if (otherPath !== folderPath && this.fileSystem[otherPath].type === 'folder') {
+                                    const index = this.fileSystem[otherPath].items.indexOf(fileName);
+                                    if (index !== -1) {
+                                        this.fileSystem[otherPath].items.splice(index, 1);
+                                        changed = true;
+                                    }
+                                }
+                            });
+                        }
+                    });
                 }
 
                 if (changed) {

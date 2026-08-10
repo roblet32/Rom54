@@ -149,8 +149,26 @@ export class DesktopSystem {
         if (window) {
             if (window.classList.contains('maximized')) {
                 window.classList.remove('maximized');
-                this.positionWindow(window);
+                
+                // Restaurar tamaño y posición anterior si existe
+                if (window.dataset.prevWidth) {
+                    window.style.width = window.dataset.prevWidth;
+                    window.style.height = window.dataset.prevHeight;
+                    window.style.left = window.dataset.prevLeft;
+                    window.style.top = window.dataset.prevTop;
+                } else {
+                    // Fallback si no había estado guardado
+                    window.style.width = '';
+                    window.style.height = '';
+                    this.positionWindow(window);
+                }
             } else {
+                // Guardar estado actual antes de maximizar
+                window.dataset.prevWidth = window.style.width;
+                window.dataset.prevHeight = window.style.height;
+                window.dataset.prevLeft = window.style.left;
+                window.dataset.prevTop = window.style.top;
+
                 window.classList.add('maximized');
                 window.style.left = '0';
                 window.style.top = '0';
